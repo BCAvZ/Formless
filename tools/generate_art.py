@@ -365,3 +365,20 @@ vent = ('<path d="M2,16 L8,4 L40,4 L46,16 Z" fill="#2A1C19"/><rect x="10" y="4" 
         '<rect x="14" y="5" width="20" height="2" fill="#FFB25C"/>')
 save("anger/vent.svg", 48, 16, vent)
 print("anger world art ok")
+
+# ---------------------------------------------------------------- Head layer (64×96, origin = centre (32,48))
+# Eyeless. A smooth pearl head on a short neck — it perceives, it doesn't see yet.
+head_defs = f'''<radialGradient id="h" cx="0.4" cy="0.35" r="0.7">
+  <stop offset="0" stop-color="{PEARL['core']}"/><stop offset="0.55" stop-color="{PEARL['mid']}"/>
+  <stop offset="1" stop-color="{PEARL['deep']}"/></radialGradient>'''
+head = ('<path d="M28,22 L36,22 L35,30 L29,30 Z" fill="#A992DE"/>'
+        f'<path d="{blob_path(32, 12, 11.5, 0.03, n=12, seed=21)}" fill="url(#h)"/>'
+        '<ellipse cx="28" cy="7" rx="3.5" ry="2.2" fill="#FFFFFF" opacity="0.8"/>'
+        '<path d="M26,14 Q32,15.5 38,14" stroke="#A992DE" stroke-width="0.9" fill="none" opacity="0.6"/>')
+save("player/blob_head.svg", 64, 96, head, head_defs)
+
+# Echo: the blob's silhouette in pale rain-blue (64×64)
+echo_defs = '''<radialGradient id="ec" cx="0.45" cy="0.4" r="0.7">
+  <stop offset="0" stop-color="#E8F1FF"/><stop offset="1" stop-color="#7FA6D6"/></radialGradient>'''
+save("player/echo.svg", 64, 64, f'<path d="{blob_path(32, 32, 21.5, 0.035)}" fill="url(#ec)"/>', echo_defs)
+print("head ok")

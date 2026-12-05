@@ -11,6 +11,8 @@ extends CharacterBody2D
 @onready var slam: Node = $Slam
 @onready var strike: Node = $Strike
 @onready var arms: Node = $Arms
+@onready var linger: Node = $Linger
+@onready var head: Node = $Head
 
 # --- Movement constants ---
 const SPEED = 200.0
@@ -41,6 +43,10 @@ var lock_breakable := true
 
 # After a wall jump, steering is ignored for a moment so the kick-off sticks.
 var _steer_lock := 0.0
+
+# Outside forces (currents) add to this every frame; it's applied for one
+# move_and_slide and then cleared.
+var push := Vector2.ZERO
 
 
 func suppress_steering(seconds: float) -> void:
@@ -143,7 +149,9 @@ func _physics_process(delta: float) -> void:
 		squash_stretch.on_land()
 
 	# --- Squash & stretch (recovery + scale lerp) ---
-	squash_stretch.update(delta, is_on_floor())
+	# (Linger's pirouette animates the scale itself while it turns.)
+	if not linger.is_turning():
+		squash_stretch.update(delta, is_on_floor())
 
 	# --- Swipe ---
 	swipe.update(delta)
@@ -161,13 +169,16 @@ func _physics_process(delta: float) -> void:
 	strike.update(delta)
 	arms.update(delta)
 
+	# --- Linger (echo + snap back) ---
+	linger.update(delta)
+
 	# --- Horizontal movement ---
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction != 0:
 		facing = int(sign(direction))
 	var target_speed: float = direction * SPEED
-	# Crouched for a charged Legs jump: stay put.
-	if legs.is_charging:
+	# Crouched for a charged Legs jump, or mid-pirouette: stay put.
+	if legs.is_charging or linger.is_turning():
 		target_speed = 0.0
 	var accel: float
 	if is_on_floor():
@@ -186,6 +197,11 @@ func _physics_process(delta: float) -> void:
 	was_on_floor = is_on_floor()
 
 	move_and_slide()
+
+	# Currents: shove the blob directly (it never builds up in its own velocity).
+	if push != Vector2.ZERO:
+		move_and_collide(push * delta)
+		push = Vector2.ZERO
 
 	# Update last safe position whenever we're grounded.
 	if is_on_floor():

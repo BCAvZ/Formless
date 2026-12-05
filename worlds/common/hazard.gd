@@ -14,6 +14,7 @@ const MAGMA_WALK_GRACE = 2.5
 @export var size := Vector2(128, 24):
 	set(value):
 		size = value
+		_update_shape()
 		queue_redraw()
 @export var hot := true
 @export var color := Color("#FF6A2B"):
@@ -25,15 +26,23 @@ var _t := 0.0
 var _exposure := 0.0
 
 
+var _shape: CollisionShape2D = null
+
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	var shape := RectangleShape2D.new()
-	shape.size = size - Vector2(4, 4)
-	var c := CollisionShape2D.new()
-	c.shape = shape
-	c.position = size / 2.0 + Vector2(0, 2)
-	add_child(c)
+	_shape = CollisionShape2D.new()
+	_shape.shape = RectangleShape2D.new()
+	add_child(_shape)
+	_update_shape()
+
+
+func _update_shape() -> void:
+	if _shape == null:
+		return
+	(_shape.shape as RectangleShape2D).size = size - Vector2(4, 4)
+	_shape.position = size / 2.0 + Vector2(0, 2)
 
 
 func _physics_process(delta: float) -> void:

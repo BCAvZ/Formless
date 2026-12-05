@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://worlds/common/false_wall.gd" id="1_f"]
+
+[node name="FalseWall" type="Node2D"]
+script = ExtResource("1_f")
