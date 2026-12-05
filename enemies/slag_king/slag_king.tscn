@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://enemies/slag_king/slag_king.gd" id="1_sk"]
+[ext_resource type="Texture2D" path="res://art/enemies/slag_core.svg" id="2_core"]
+[ext_resource type="Texture2D" path="res://art/enemies/slag_plate.svg" id="3_plate"]
+
+[sub_resource type="RectangleShape2D" id="R_block"]
+size = Vector2(200, 260)
+
+[sub_resource type="CircleShape2D" id="C_core"]
+radius = 48.0
+
+[sub_resource type="CircleShape2D" id="C_plate"]
+radius = 20.0
+
+[node name="SlagKing" type="Node2D"]
+script = ExtResource("1_sk")
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+
+[node name="Shape" type="CollisionShape2D" parent="Blocker"]
+position = Vector2(60, -70)
+shape = SubResource("R_block")
+
+[node name="Core" type="Sprite2D" parent="."]
+texture = ExtResource("2_core")
+
+[node name="CoreHurtbox" type="Area2D" parent="." groups=["enemy_hurtbox"]]
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="CoreHurtbox"]
+position = Vector2(-20, 0)
+shape = SubResource("C_core")
+
+[node name="Plates" type="Node2D" parent="."]
+
+[node name="Plate1" type="Area2D" parent="Plates" groups=["enemy_hurtbox"]]
+position = Vector2(-50, -34)
+
+[node name="Sprite" type="Sprite2D" parent="Plates/Plate1"]
+texture = ExtResource("3_plate")
+
+[node name="Shape" type="CollisionShape2D" parent="Plates/Plate1"]
+shape = SubResource("C_plate")
+
+[node name="Plate2" type="Area2D" parent="Plates" groups=["enemy_hurtbox"]]
+position = Vector2(-58, 4)
+rotation = 0.6
+
+[node name="Sprite" type="Sprite2D" parent="Plates/Plate2"]
+texture = ExtResource("3_plate")
+
+[node name="Shape" type="CollisionShape2D" parent="Plates/Plate2"]
+shape = SubResource("C_plate")
+
+[node name="Plate3" type="Area2D" parent="Plates" groups=["enemy_hurtbox"]]
+position = Vector2(-46, 40)
+rotation = -0.4
+
+[node name="Sprite" type="Sprite2D" parent="Plates/Plate3"]
+texture = ExtResource("3_plate")
+
+[node name="Shape" type="CollisionShape2D" parent="Plates/Plate3"]
+shape = SubResource("C_plate")

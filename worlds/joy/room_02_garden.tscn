@@ -1,14 +1,14 @@
 [gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
-[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="3_room_cam"]
-[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="4_room_tra"]
-[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
-[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
-[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
-[ext_resource type="PackedScene" path="res://enemies/hugger/hugger.tscn" id="8_hugger"]
-[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="9_joy_back"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://enemies/hugger/hugger.tscn" id="7_hugger"]
+[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="8_joy_back"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="9_platform"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="10_pickup"]
 [ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="11_breakabl"]
 
@@ -23,7 +23,7 @@ size = Vector2(520, 60)
 
 [node name="Room02Garden" type="Node2D"]
 
-[node name="Backdrop" parent="." instance=ExtResource("9_joy_back")]
+[node name="Backdrop" parent="." instance=ExtResource("8_joy_back")]
 
 [node name="Level" type="Node2D" parent="."]
 
@@ -35,45 +35,45 @@ size = Vector2(520, 60)
 
 [node name="Entries" type="Node2D" parent="."]
 
-[node name="Floor" parent="Level" instance=ExtResource("2_platform")]
+[node name="Floor" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(-32, 560)
 size = Vector2(1532, 120)
 one_way = false
 
-[node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
+[node name="WallLeft" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(-32, -200)
 size = Vector2(32, 900)
 one_way = false
 
-[node name="Deco1" parent="Level" instance=ExtResource("2_platform")]
+[node name="Deco1" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(300, 530)
 size = Vector2(90, 10)
 
-[node name="Deco2" parent="Level" instance=ExtResource("2_platform")]
+[node name="Deco2" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(620, 530)
 size = Vector2(90, 10)
 
-[node name="Step1" parent="Level" instance=ExtResource("2_platform")]
+[node name="Step1" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(1560, 515)
 size = Vector2(80, 200)
 one_way = false
 
-[node name="Step2" parent="Level" instance=ExtResource("2_platform")]
+[node name="Step2" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(1710, 470)
 size = Vector2(80, 250)
 one_way = false
 
-[node name="Step3" parent="Level" instance=ExtResource("2_platform")]
+[node name="Step3" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(1860, 515)
 size = Vector2(80, 200)
 one_way = false
 
-[node name="ExitLedge" parent="Level" instance=ExtResource("2_platform")]
+[node name="ExitLedge" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(2010, 520)
 size = Vector2(326, 200)
 one_way = false
 
-[node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
+[node name="WallRight" parent="Level" instance=ExtResource("9_platform")]
 position = Vector2(2304, -200)
 size = Vector2(32, 560)
 one_way = false
@@ -117,7 +117,7 @@ position = Vector2(1332, 512)
 
 [node name="ToWake" type="Area2D" parent="Transitions"]
 position = Vector2(10, 480)
-script = ExtResource("4_room_tra")
+script = ExtResource("3_room_tra")
 target_scene = "res://worlds/joy/room_01_wake.tscn"
 target_entry = "from_east"
 
@@ -126,7 +126,7 @@ shape = SubResource("RectangleShape2D_1")
 
 [node name="ToClimb" type="Area2D" parent="Transitions"]
 position = Vector2(2304, 440)
-script = ExtResource("4_room_tra")
+script = ExtResource("3_room_tra")
 target_scene = "res://worlds/joy/room_03_climb.tscn"
 target_entry = "from_west"
 
@@ -135,18 +135,18 @@ shape = SubResource("RectangleShape2D_2")
 
 [node name="From_West" type="Marker2D" parent="Entries"]
 position = Vector2(100, 540)
-script = ExtResource("5_room_ent")
+script = ExtResource("4_room_ent")
 entry_name = "from_west"
 
 [node name="From_East" type="Marker2D" parent="Entries"]
 position = Vector2(2200, 500)
-script = ExtResource("5_room_ent")
+script = ExtResource("4_room_ent")
 entry_name = "from_east"
 face_left = true
 
 [node name="KillZone" type="Area2D" parent="."]
 position = Vector2(1760, 750)
-script = ExtResource("6_kill_zon")
+script = ExtResource("5_kill_zon")
 
 [node name="KillZoneShape" type="CollisionShape2D" parent="KillZone"]
 shape = SubResource("RectangleShape2D_3")
@@ -156,10 +156,10 @@ position = Vector2(90, 540)
 
 [node name="RoomCamera" type="Camera2D" parent="."]
 position = Vector2(90, 540)
-script = ExtResource("3_room_cam")
+script = ExtResource("2_room_cam")
 room_size = Vector2(2304, 648)
 
-[node name="HUD" parent="." instance=ExtResource("7_hud")]
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
 
-[node name="Hugger" parent="." instance=ExtResource("8_hugger")]
+[node name="Hugger" parent="." instance=ExtResource("7_hugger")]
 position = Vector2(900, 549)

@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://enemies/charger/charger.gd" id="1_ch"]
+[ext_resource type="Texture2D" path="res://art/enemies/charger.svg" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="R_body"]
+size = Vector2(80, 44)
+
+[sub_resource type="RectangleShape2D" id="R_hurt"]
+size = Vector2(88, 52)
+
+[sub_resource type="RectangleShape2D" id="R_contact"]
+size = Vector2(84, 46)
+
+[node name="Charger" type="CharacterBody2D"]
+collision_layer = 0
+script = ExtResource("1_ch")
+max_hp = 4
+burst_color = Color(0.43, 0.29, 0.24, 1)
+
+[node name="Model" type="Sprite2D" parent="."]
+position = Vector2(0, -6)
+texture = ExtResource("2_tex")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("R_body")
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["enemy_hurtbox"]]
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("R_hurt")
+
+[node name="ContactArea" type="Area2D" parent="." groups=["damage"]]
+
+[node name="Shape" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("R_contact")
+disabled = true

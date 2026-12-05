@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://worlds/common/slam_plate.gd" id="1_p"]
+
+[sub_resource type="RectangleShape2D" id="R_p"]
+size = Vector2(64, 30)
+
+[node name="SlamPlate" type="Area2D"]
+script = ExtResource("1_p")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("R_p")
+
+[node name="Base" type="Polygon2D" parent="."]
+color = Color(0.16, 0.11, 0.1, 1)
+polygon = PackedVector2Array(-34, 0, 34, 0, 30, -6, -30, -6)
+
+[node name="Top" type="Polygon2D" parent="."]
+color = Color(0.55, 0.4, 0.33, 1)
+polygon = PackedVector2Array(-28, -6, 28, -6, 24, -12, -24, -12)

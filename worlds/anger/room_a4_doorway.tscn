@@ -1,0 +1,116 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://worlds/anger/anger_backdrop.tscn" id="7_anger_ba"]
+[ext_resource type="PackedScene" path="res://worlds/anger/platform_anger.tscn" id="8_platform"]
+[ext_resource type="PackedScene" path="res://worlds/anger/vent.tscn" id="9_vent"]
+[ext_resource type="PackedScene" path="res://enemies/slag_king/slag_king.tscn" id="10_slag_kin"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="11_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 160)
+
+[node name="RoomA4Doorway" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("7_anger_ba")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, 560)
+size = Vector2(1564, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="Lintel" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(1220, -200)
+size = Vector2(312, 520)
+one_way = false
+
+[node name="Vent1" parent="Level" instance=ExtResource("9_vent")]
+position = Vector2(420, 560)
+period = 3.0
+offset = 0.0
+height = 150
+
+[node name="Vent2" parent="Level" instance=ExtResource("9_vent")]
+position = Vector2(680, 560)
+period = 3.0
+offset = 1.0
+height = 150
+
+[node name="Vent3" parent="Level" instance=ExtResource("9_vent")]
+position = Vector2(940, 560)
+period = 3.0
+offset = 2.0
+height = 150
+
+[node name="SlagKing" parent="." instance=ExtResource("10_slag_kin")]
+position = Vector2(1290, 500)
+wave_floor_y = 560
+
+[node name="Bigheal1" parent="Pickups" instance=ExtResource("11_pickup")]
+position = Vector2(200, 546)
+kind = 4
+pickup_id = "a4_bigheal_1"
+
+[node name="ToVents" type="Area2D" parent="Transitions"]
+position = Vector2(10, 480)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/anger/room_a3_vents.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToVents"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ToAshRun" type="Area2D" parent="Transitions"]
+position = Vector2(1500, 480)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/anger/room_a5_ash_run.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToAshRun"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(100, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(1420, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_east"
+face_left = true
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(100, 540)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1500, 648)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

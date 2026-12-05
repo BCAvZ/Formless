@@ -1,0 +1,122 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://enemies/furnace/furnace.tscn" id="7_furnace"]
+[ext_resource type="PackedScene" path="res://worlds/still_point.tscn" id="8_still_po"]
+[ext_resource type="Script" path="res://enemies/joy_boss/reward_sequence.gd" id="9_reward_s"]
+[ext_resource type="Script" path="res://worlds/arena_door.gd" id="10_arena_do"]
+[ext_resource type="Script" path="res://worlds/boss_entry_trigger.gd" id="11_boss_ent"]
+[ext_resource type="PackedScene" path="res://worlds/anger/anger_backdrop.tscn" id="12_anger_ba"]
+[ext_resource type="PackedScene" path="res://worlds/anger/platform_anger.tscn" id="13_platform"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(1800, 60)
+
+[node name="ArenaFurnace" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("12_anger_ba")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("13_platform")]
+position = Vector2(-32, 600)
+collision_layer = 9
+size = Vector2(1664, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("13_platform")]
+position = Vector2(-64, -400)
+collision_layer = 9
+size = Vector2(64, 1100)
+one_way = false
+
+[node name="WallRight" parent="Level" instance=ExtResource("13_platform")]
+position = Vector2(1600, -400)
+collision_layer = 9
+size = Vector2(64, 1100)
+one_way = false
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(80, 580)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(800, 790)
+script = ExtResource("5_kill_zon")
+
+[node name="KillZoneShape" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(80, 580)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(80, 580)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1600, 648)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="Furnace" parent="." instance=ExtResource("7_furnace")]
+position = Vector2(1460, 390)
+floor_y = 600.0
+
+[node name="StillPoint" parent="." instance=ExtResource("8_still_po")]
+position = Vector2(640, 600)
+mode = 1
+start_hidden = true
+next_scene = "res://ui/title_screen.tscn"
+color = Color(1, 0.6, 0.35, 1)
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(12, 520)
+script = ExtResource("10_arena_do")
+
+[node name="Visual" type="Polygon2D" parent="Door"]
+color = Color(0.42, 0.29, 0.26, 1)
+polygon = PackedVector2Array(-12, -80, 12, -80, 12, 80, -12, 80)
+
+[node name="Shape" type="CollisionShape2D" parent="Door"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="EntryTrigger" type="Area2D" parent="." node_paths=PackedStringArray("boss", "door")]
+position = Vector2(220, 450)
+script = ExtResource("11_boss_ent")
+boss = NodePath("../Furnace")
+door = NodePath("../Door")
+
+[node name="Shape" type="CollisionShape2D" parent="EntryTrigger"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="RewardSequence" type="Node" parent="." node_paths=PackedStringArray("boss", "player", "still_point", "post_boss_music")]
+script = ExtResource("9_reward_s")
+reward_ability = "strike"
+reveal_component = "Arms"
+boss = NodePath("../Furnace")
+player = NodePath("../Player")
+still_point = NodePath("../StillPoint")
+post_boss_music = NodePath("../PostBossMusic")
+
+[node name="PostBossMusic" type="AudioStreamPlayer" parent="."]

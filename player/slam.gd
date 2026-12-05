@@ -18,7 +18,7 @@ extends Node
 const DASH_SPEED = 620.0
 const DASH_TIME = 0.17
 const DASH_COOLDOWN = 0.3
-const CARRY_SPEED = 380.0        # horizontal speed kept when jumping out of a dash
+const CARRY_SPEED = 400.0        # horizontal speed kept when jumping out of a dash
 const STOMP_SPEED = 950.0
 const STOMP_DIAGONAL = 300.0     # sideways speed of a diagonal stomp
 const DASH_DAMAGE = 2

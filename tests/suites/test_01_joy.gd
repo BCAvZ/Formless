@@ -198,8 +198,8 @@ func test_boss_fight_and_reward() -> void:
 	var sp = node("StillPoint")
 	check(sp.active, "still point is active")
 	await walk_to_x(sp.global_position.x, 15.0)
-	var ok := await wait_until(func(): return scene() != null and scene().scene_file_path.ends_with("title_screen.tscn"), 8.0)
-	check(ok, "resting at the still point returns to the title")
+	var ok := await wait_until(func(): return scene() != null and scene().scene_file_path.ends_with("room_a1_kiln_gate.tscn"), 8.0)
+	check(ok, "resting at the still point carries the dream on into Anger")
 
 
 func test_boss_damage_only_while_panting() -> void:

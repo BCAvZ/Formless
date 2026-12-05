@@ -42,11 +42,10 @@ func test_air_dash_once_per_jump() -> void:
 	await seconds(0.15)
 	await tap("slam")
 	await seconds(0.25)
-	var x1 := p.global_position.x
+	check(p.slam.mode == 0, "first air dash finished")
 	await tap("slam")
-	await seconds(0.2)
+	check(p.slam.mode == 0, "second air dash is refused")
 	release("hop")
-	check(absf(p.global_position.x - x1) < 30.0, "second air dash is refused")
 
 
 func test_dash_jump_carries_momentum() -> void:

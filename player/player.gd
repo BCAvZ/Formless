@@ -22,7 +22,7 @@ const AIR_ACCEL = 1800.0
 const AIR_DECEL = 1200.0
 # Momentum carry: when moving faster than SPEED in the air (a dash-jump),
 # holding the same direction only bleeds speed off slowly.
-const AIR_OVERSPEED_DECEL = 260.0
+const AIR_OVERSPEED_DECEL = 120.0
 
 # --- Variable declarations ---
 var was_on_floor := false

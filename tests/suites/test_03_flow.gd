@@ -138,6 +138,6 @@ func test_arena_still_point_ends_world() -> void:
 	sp.reveal(0.1)
 	sp.activate()
 	await walk_to_x(sp.global_position.x, 15.0)
-	var ok := await wait_until(func(): return _in_scene("title_screen.tscn"), 8.0)
-	check(ok, "world-end rest leads on to the next scene")
+	var ok := await wait_until(func(): return _in_scene("room_a1_kiln_gate.tscn"), 8.0)
+	check(ok, "world-end rest leads on to the next world")
 	check(SaveGame.has_save(), "world-end rest saves")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://worlds/anger/vent.gd" id="1_v"]
+[ext_resource type="Texture2D" path="res://art/anger/vent.svg" id="2_tex"]
+
+[node name="Vent" type="Node2D"]
+script = ExtResource("1_v")
+
+[node name="Nozzle" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(0, -2)
+texture = ExtResource("2_tex")
+
+[node name="Column" type="Area2D" parent="." groups=["damage"]]
+
+[node name="Shape" type="CollisionShape2D" parent="Column"]
