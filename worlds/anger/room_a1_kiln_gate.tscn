@@ -1,0 +1,125 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://worlds/anger/anger_backdrop.tscn" id="7_anger_ba"]
+[ext_resource type="PackedScene" path="res://worlds/anger/platform_anger.tscn" id="8_platform"]
+[ext_resource type="PackedScene" path="res://worlds/common/hazard.tscn" id="9_hazard"]
+[ext_resource type="PackedScene" path="res://worlds/anger/brittle_block.tscn" id="10_brittle_"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="11_pickup"]
+[ext_resource type="PackedScene" path="res://enemies/ember/ember.tscn" id="12_ember"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(40, 160)
+
+[node name="RoomA1KilnGate" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("7_anger_ba")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor1" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, 560)
+size = Vector2(672, 120)
+one_way = false
+
+[node name="Floor2" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(760, 560)
+size = Vector2(872, 120)
+one_way = false
+
+[node name="PitBottom" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(640, 606)
+size = Vector2(120, 74)
+one_way = false
+
+[node name="Lava" parent="Level" instance=ExtResource("9_hazard")]
+position = Vector2(640, 566)
+size = Vector2(120, 40)
+
+[node name="WallLeft" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="CacheRoof" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(40, 450)
+size = Vector2(120, 16)
+one_way = false
+
+[node name="Brittle1" parent="Breakables" instance=ExtResource("10_brittle_")]
+position = Vector2(176, 544)
+
+[node name="Brittle2" parent="Breakables" instance=ExtResource("10_brittle_")]
+position = Vector2(176, 512)
+
+[node name="Brittle3" parent="Breakables" instance=ExtResource("10_brittle_")]
+position = Vector2(176, 480)
+
+[node name="Med1" parent="Pickups" instance=ExtResource("11_pickup")]
+position = Vector2(80, 538)
+kind = 1
+pickup_id = "a1_med_1"
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("11_pickup")]
+position = Vector2(420, 540)
+kind = 0
+pickup_id = "a1_frag_1"
+
+[node name="Frag2" parent="Pickups" instance=ExtResource("11_pickup")]
+position = Vector2(900, 540)
+kind = 0
+pickup_id = "a1_frag_2"
+
+[node name="Frag3" parent="Pickups" instance=ExtResource("11_pickup")]
+position = Vector2(1300, 540)
+kind = 0
+pickup_id = "a1_frag_3"
+
+[node name="Ember1" parent="Enemies" instance=ExtResource("12_ember")]
+position = Vector2(980, 548)
+
+[node name="Ember2" parent="Enemies" instance=ExtResource("12_ember")]
+position = Vector2(1060, 548)
+
+[node name="Ember3" parent="Enemies" instance=ExtResource("12_ember")]
+position = Vector2(1140, 548)
+
+[node name="ToCorridor" type="Area2D" parent="Transitions"]
+position = Vector2(1600, 480)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/anger/room_a2_corridor.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToCorridor"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(1500, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_east"
+face_left = true
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(300, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(300, 540)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1600, 648)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

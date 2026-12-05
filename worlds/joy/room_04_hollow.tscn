@@ -1,16 +1,16 @@
 [gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
-[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
-[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="3_room_cam"]
-[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="4_room_tra"]
-[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
-[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
-[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
-[ext_resource type="Script" path="res://worlds/joy/specter_encounter.gd" id="8_specter_"]
-[ext_resource type="Texture2D" path="res://art/enemies/specter_body.svg" id="9_specter_"]
-[ext_resource type="Texture2D" path="res://art/enemies/specter_head.svg" id="10_specter_"]
-[ext_resource type="Texture2D" path="res://art/enemies/specter_claw.svg" id="11_specter_"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://worlds/joy/specter_encounter.gd" id="7_specter_"]
+[ext_resource type="Texture2D" path="res://art/enemies/specter_body.svg" id="8_specter_"]
+[ext_resource type="Texture2D" path="res://art/enemies/specter_head.svg" id="9_specter_"]
+[ext_resource type="Texture2D" path="res://art/enemies/specter_claw.svg" id="10_specter_"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="11_platform"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="12_pickup"]
 [ext_resource type="Texture2D" path="res://art/joy/tile_ground_fill.svg" id="13_tile_gro"]
 [ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="14_tint_tri"]
@@ -58,22 +58,22 @@ color = Color(0.93, 0.86, 0.7, 1)
 
 [node name="Entries" type="Node2D" parent="."]
 
-[node name="Floor" parent="Level" instance=ExtResource("2_platform")]
+[node name="Floor" parent="Level" instance=ExtResource("11_platform")]
 position = Vector2(-32, 560)
 size = Vector2(2368, 120)
 one_way = false
 
-[node name="WallLeftLow" parent="Level" instance=ExtResource("2_platform")]
+[node name="WallLeftLow" parent="Level" instance=ExtResource("11_platform")]
 position = Vector2(-32, 400)
 size = Vector2(32, 160)
 one_way = false
 
-[node name="WallLeftHigh" parent="Level" instance=ExtResource("2_platform")]
+[node name="WallLeftHigh" parent="Level" instance=ExtResource("11_platform")]
 position = Vector2(-32, -200)
 size = Vector2(32, 520)
 one_way = false
 
-[node name="CacheShelf" parent="Level" instance=ExtResource("2_platform")]
+[node name="CacheShelf" parent="Level" instance=ExtResource("11_platform")]
 position = Vector2(1930, 515)
 size = Vector2(90, 12)
 
@@ -82,7 +82,7 @@ position = Vector2(1975, 490)
 kind = 2
 pickup_id = "r04_cache_1"
 
-[node name="UpperExit" parent="Level" instance=ExtResource("2_platform")]
+[node name="UpperExit" parent="Level" instance=ExtResource("11_platform")]
 position = Vector2(0, 480)
 size = Vector2(200, 12)
 
@@ -147,7 +147,7 @@ shape = SubResource("RectangleShape2D_6")
 
 [node name="ToClimb" type="Area2D" parent="Transitions"]
 position = Vector2(2304, 480)
-script = ExtResource("4_room_tra")
+script = ExtResource("3_room_tra")
 target_scene = "res://worlds/joy/room_03_climb.tscn"
 target_entry = "from_specter_cave"
 
@@ -156,7 +156,7 @@ shape = SubResource("RectangleShape2D_7")
 
 [node name="From_East" type="Marker2D" parent="Entries"]
 position = Vector2(2220, 540)
-script = ExtResource("5_room_ent")
+script = ExtResource("4_room_ent")
 entry_name = "from_east"
 face_left = true
 
@@ -165,10 +165,10 @@ position = Vector2(2220, 540)
 
 [node name="RoomCamera" type="Camera2D" parent="."]
 position = Vector2(2220, 540)
-script = ExtResource("3_room_cam")
+script = ExtResource("2_room_cam")
 room_size = Vector2(2304, 648)
 
-[node name="HUD" parent="." instance=ExtResource("7_hud")]
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
 
 [node name="Specter" type="Node2D" parent="."]
 position = Vector2(880, 560)
@@ -178,17 +178,17 @@ position = Vector2(0, -130)
 
 [node name="Body" type="Sprite2D" parent="Specter/Figure"]
 position = Vector2(0, 60)
-texture = ExtResource("9_specter_")
+texture = ExtResource("8_specter_")
 
 [node name="ClawBack" type="Sprite2D" parent="Specter/Figure"]
 position = Vector2(10, 46)
-texture = ExtResource("11_specter_")
+texture = ExtResource("10_specter_")
 offset = Vector2(-31, 0)
 flip_h = true
 
 [node name="ClawFront" type="Sprite2D" parent="Specter/Figure"]
 position = Vector2(-16, 52)
-texture = ExtResource("11_specter_")
+texture = ExtResource("10_specter_")
 offset = Vector2(-31, 0)
 flip_h = true
 
@@ -196,7 +196,7 @@ flip_h = true
 
 [node name="Sprite" type="Sprite2D" parent="Specter/Figure/Head"]
 position = Vector2(0, -22)
-texture = ExtResource("10_specter_")
+texture = ExtResource("9_specter_")
 
 [node name="EncounterTrigger" type="Area2D" parent="Triggers"]
 position = Vector2(760, 410)
@@ -227,7 +227,7 @@ polygon = PackedVector2Array(-15, -200, 15, -200, 15, 200, -15, 200)
 shape = SubResource("RectangleShape2D_4")
 
 [node name="SpecterEncounter" type="Node" parent="." node_paths=PackedStringArray("specter", "head", "claws", "encounter_trigger", "run_zone", "engage_zone", "entry_seal", "gloom")]
-script = ExtResource("8_specter_")
+script = ExtResource("7_specter_")
 specter = NodePath("../Specter")
 head = NodePath("../Specter/Figure/Head")
 claws = [NodePath("../Specter/Figure/ClawBack"), NodePath("../Specter/Figure/ClawFront")]

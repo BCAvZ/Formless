@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://enemies/furnace/furnace.gd" id="1_f"]
+[ext_resource type="Texture2D" path="res://art/enemies/furnace.svg" id="2_tex"]
+[ext_resource type="PackedScene" path="res://enemies/spitter/glob.tscn" id="3_glob"]
+
+[sub_resource type="RectangleShape2D" id="R_block"]
+size = Vector2(300, 420)
+
+[sub_resource type="CircleShape2D" id="C_core"]
+radius = 30.0
+
+[node name="Furnace" type="Node2D"]
+script = ExtResource("1_f")
+glob_scene = ExtResource("3_glob")
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+collision_layer = 9
+
+[node name="Shape" type="CollisionShape2D" parent="Blocker"]
+shape = SubResource("R_block")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="Gash" type="Polygon2D" parent="."]
+position = Vector2(0, -40)
+color = Color(1, 0.75, 0.4, 1)
+polygon = PackedVector2Array(62.0, 0.0, 57.3, 4.6, 43.8, 8.5, 23.7, 11.1, 0.0, 12.0, -23.7, 11.1, -43.8, 8.5, -57.3, 4.6, -62.0, 0.0, -57.3, -4.6, -43.8, -8.5, -23.7, -11.1, -0.0, -12.0, 23.7, -11.1, 43.8, -8.5, 57.3, -4.6)
+
+[node name="Core" type="Node2D" parent="."]
+position = Vector2(-168, 168)
+
+[node name="Glow" type="Polygon2D" parent="Core"]
+color = Color(1, 0.55, 0.2, 1)
+polygon = PackedVector2Array(26.0, 0.0, 24.0, 11.5, 18.4, 21.2, 9.9, 27.7, 0.0, 30.0, -9.9, 27.7, -18.4, 21.2, -24.0, 11.5, -26.0, 0.0, -24.0, -11.5, -18.4, -21.2, -9.9, -27.7, -0.0, -30.0, 9.9, -27.7, 18.4, -21.2, 24.0, -11.5)
+
+[node name="Heart" type="Polygon2D" parent="Core"]
+color = Color(1, 0.93, 0.75, 1)
+polygon = PackedVector2Array(12.0, 0.0, 11.1, 5.7, 8.5, 10.6, 4.6, 13.9, 0.0, 15.0, -4.6, 13.9, -8.5, 10.6, -11.1, 5.7, -12.0, 0.0, -11.1, -5.7, -8.5, -10.6, -4.6, -13.9, -0.0, -15.0, 4.6, -13.9, 8.5, -10.6, 11.1, -5.7)
+
+[node name="Hurtbox" type="Area2D" parent="Core" groups=["enemy_hurtbox"]]
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Core/Hurtbox"]
+shape = SubResource("C_core")

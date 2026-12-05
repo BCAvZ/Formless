@@ -263,3 +263,105 @@ rein = ('<rect x="1" y="1" width="30" height="30" rx="2" fill="#3A2622"/>'
         '<path d="M12,14 L16,18 L14,20" stroke="#FF6A2B" stroke-width="1" fill="none" opacity="0.7"/>')
 save("anger/reinforced_block.svg", 32, 32, rein)
 print("anger blocks ok")
+
+# ---------------------------------------------------------------- Anger tiles
+fill = (f'<rect width="32" height="32" fill="{ANG["basalt"]}"/>'
+        + dots(17, 32, 32, 6, [ANG["deep"], ANG["basalt2"], ANG["ash"]], 1.2, 2.6)
+        + '<path d="M3,26 L9,22 L12,24" stroke="#6E2A1E" stroke-width="0.9" fill="none" opacity="0.8"/>')
+save("anger/tile_ground_fill.svg", 32, 32, fill)
+top_defs = f'''<linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFB25C"/><stop offset="0.12" stop-color="#C2501F"/>
+  <stop offset="0.3" stop-color="{ANG["ash"]}"/><stop offset="0.5" stop-color="{ANG["basalt"]}"/></linearGradient>'''
+crag = "M0,5 " + " ".join(f"L{x+3},{3 + (x*7)%4} L{x+6},{6 - (x*3)%3}" for x in range(0, 32, 6)) + " L32,5 L32,0 L0,0 Z"
+top = (f'<rect width="32" height="32" fill="url(#t)"/>'
+       + dots(19, 32, 32, 4, [ANG["deep"], ANG["basalt2"]], 1.0, 2.0, y0=14)
+       + f'<path d="{crag}" fill="#7A3A22"/><rect width="32" height="1.4" fill="#FF8A3D"/>')
+save("anger/tile_ground_top.svg", 32, 32, top, top_defs)
+grate = ('<rect width="32" height="12" fill="#2A1C19"/><rect width="32" height="3" fill="#8C5A48"/>'
+         '<rect y="10" width="32" height="2" fill="#1A100E"/>'
+         + "".join(f'<rect x="{x}" y="3" width="2" height="7" fill="#6B4A3E"/>' for x in (3, 11, 19, 27))
+         + '<rect width="32" height="1" fill="#FF8A3D" opacity="0.7"/>')
+save("anger/plank.svg", 32, 12, grate)
+
+# ---------------------------------------------------------------- Anger backdrops
+sky_defs = '''<linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1E0F12"/><stop offset="0.55" stop-color="#4A1A16"/><stop offset="1" stop-color="#8C2E1A"/></linearGradient>
+<radialGradient id="g" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#FF6A2B" stop-opacity="0.55"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient>'''
+smoke = ""
+rnd = random.Random(41)
+for i in range(9):
+    cx, cy = rnd.uniform(0, W), rnd.uniform(40, 300); s_ = rnd.uniform(0.8, 1.8)
+    for dx, dy, r in [(-40, 8, 34), (-8, -10, 44), (30, 2, 38), (60, 12, 26)]:
+        smoke += f'<circle cx="{cx+dx*s_:.0f}" cy="{cy+dy*s_:.0f}" r="{r*s_:.0f}" fill="#2A1416" opacity="0.45"/>'
+save("anger/bg_sky.svg", W, H, f'<rect width="{W}" height="{H}" fill="url(#s)"/><ellipse cx="300" cy="640" rx="520" ry="200" fill="url(#g)"/>' + smoke, sky_defs)
+far, _ = hills(51, 470, 160, 3, "#2A1213")
+# a couple of volcano cones with glowing tips on the far layer
+cones = ""
+for x in (260, 820):
+    cones += (f'<path d="M{x-150},648 L{x-30},300 L{x+30},300 L{x+150},648 Z" fill="#2A1213"/>'
+              f'<path d="M{x-30},300 L{x+30},300 L{x+12},318 L{x-12},318 Z" fill="#FF6A2B" opacity="0.8"/>')
+save("anger/bg_hills_far.svg", W, H, far + cones)
+near, pts = hills(57, 560, 90, 3, "#160B0C")
+seams = ""
+rnd = random.Random(7)
+for i in range(10):
+    x = rnd.uniform(20, W - 20); y = min(p[1] for p in pts if abs(p[0] - x) < 8)
+    seams += f'<path d="M{x:.0f},{y+6:.0f} L{x+rnd.uniform(-20,20):.0f},{y+40:.0f} L{x+rnd.uniform(-10,10):.0f},{y+80:.0f}" stroke="#FF6A2B" stroke-width="2" fill="none" opacity="0.6"/>'
+save("anger/bg_hills_near.svg", W, H, near + seams)
+emb_bg = ""
+rnd = random.Random(23)
+for i in range(60):
+    x, y = rnd.uniform(0, W), rnd.uniform(0, 600); r = rnd.uniform(0.8, 2.2)
+    emb_bg += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.1f}" fill="{rnd.choice(["#FF8A3D", "#FFB25C", "#FF6A2B"])}" opacity="{rnd.uniform(0.4, 0.9):.2f}"/>'
+save("anger/bg_embers.svg", W, H, emb_bg)
+
+# ---------------------------------------------------------------- The Charger (96×64, origin centre, faces +x)
+ch_defs = '''<linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#6E4A3E"/><stop offset="1" stop-color="#3A2622"/></linearGradient>'''
+charger = ('<rect x="20" y="44" width="9" height="16" rx="3" fill="#2A1C19"/><rect x="36" y="46" width="9" height="14" rx="3" fill="#2A1C19"/>'
+           '<rect x="56" y="44" width="9" height="16" rx="3" fill="#2A1C19"/><rect x="70" y="46" width="9" height="14" rx="3" fill="#2A1C19"/>'
+           '<path d="M12,40 C10,22 30,14 52,16 C70,18 80,24 82,40 C82,50 70,52 50,52 C30,52 14,52 12,40 Z" fill="url(#c)"/>'
+           '<path d="M22,22 L30,30 L40,20 L48,30 L58,20 L66,28" stroke="#FF6A2B" stroke-width="1.6" fill="none" opacity="0.7"/>'
+           # head lowered, horns forward
+           '<path d="M70,30 C80,26 92,32 92,42 C92,50 84,54 76,52 C70,50 68,40 70,30 Z" fill="#4A302A"/>'
+           '<path d="M80,30 C88,22 94,18 95,12" stroke="#D8C3A8" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+           '<path d="M76,32 C80,26 82,22 81,18" stroke="#BFA98E" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+           '<circle cx="85" cy="40" r="2" fill="#FFB25C"/>'
+           '<path d="M88,48 Q90,50 92,48" stroke="#1A100E" stroke-width="1.2" fill="none"/>')
+save("enemies/charger.svg", 96, 64, charger, ch_defs)
+
+# Spitter (48×48, mounted on a wall to its left, faces +x)
+sp = ('<path d="M0,6 C14,4 26,10 30,22 C34,34 24,44 0,42 Z" fill="#4A302A"/>'
+      '<path d="M0,10 C10,10 18,14 22,22" stroke="#6E4A3E" stroke-width="2" fill="none"/>'
+      '<circle cx="30" cy="26" r="10" fill="#FF6A2B"/><circle cx="30" cy="26" r="6" fill="#FFB25C"/>'
+      '<circle cx="31" cy="24" r="2.4" fill="#FFF3D1"/>')
+save("enemies/spitter.svg", 48, 48, sp)
+
+# Slag-king crust plate (40×40) and core (120×110)
+plate = ('<path d="M4,10 L18,2 L36,6 L38,24 L30,38 L10,36 L2,24 Z" fill="#3A2622"/>'
+         '<path d="M4,10 L18,2 L36,6" stroke="#7A5248" stroke-width="2" fill="none"/>'
+         '<path d="M10,16 L20,22 L30,16 M20,22 L18,32" stroke="#FF6A2B" stroke-width="1.4" fill="none" opacity="0.8"/>')
+save("enemies/slag_plate.svg", 40, 40, plate)
+core_defs = '''<radialGradient id="k" cx="0.5" cy="0.55" r="0.6">
+  <stop offset="0" stop-color="#FFF3D1"/><stop offset="0.35" stop-color="#FFB25C"/><stop offset="0.75" stop-color="#FF6A2B"/><stop offset="1" stop-color="#8C2E1A"/></radialGradient>'''
+core = f'<path d="{blob_path(60, 58, 50, 0.08, n=14, seed=12, squash=0.9)}" fill="url(#k)"/>'
+save("enemies/slag_core.svg", 120, 110, core, core_defs)
+
+# The Furnace (320×420, origin centre). Iron mass, faceless, a glowing gash.
+fur_defs = '''<linearGradient id="f" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#2A1C19"/><stop offset="0.5" stop-color="#4A3A36"/><stop offset="1" stop-color="#1E1412"/></linearGradient>
+<radialGradient id="fg" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#FFF3D1"/><stop offset="0.4" stop-color="#FFB25C"/><stop offset="1" stop-color="#C2361C"/></radialGradient>'''
+furnace = ('<path d="M40,420 L30,180 C30,80 90,20 160,20 C230,20 290,80 290,180 L280,420 Z" fill="url(#f)"/>'
+           + "".join(f'<rect x="{30+i*2}" y="{120+i*70}" width="{260-i*4}" height="10" fill="#6B5A55" opacity="0.7"/>' for i in range(4))
+           + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#1A100E"/>' for x in (50, 270) for y in (125, 195, 265, 335))
+           + '<path d="M90,170 Q160,150 230,170 Q160,200 90,170 Z" fill="url(#fg)"/>'     # the gash
+           + '<path d="M60,240 L110,300 L90,360 M220,250 L180,310 L200,380" stroke="#FF6A2B" stroke-width="3" fill="none" opacity="0.7"/>')
+save("enemies/furnace.svg", 320, 420, furnace, fur_defs)
+
+# Vent nozzle in the floor (48×16)
+vent = ('<path d="M2,16 L8,4 L40,4 L46,16 Z" fill="#2A1C19"/><rect x="10" y="4" width="28" height="4" fill="#FF6A2B"/>'
+        '<rect x="14" y="5" width="20" height="2" fill="#FFB25C"/>')
+save("anger/vent.svg", 48, 16, vent)
+print("anger world art ok")

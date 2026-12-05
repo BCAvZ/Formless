@@ -37,6 +37,10 @@ var _hit_by: Dictionary = {}          # one hit per attack instance
 func _ready() -> void:
 	hp = max_hp
 	player = get_tree().get_first_node_in_group("player")
+	# Enemies and the blob never physically shove each other — only damage
+	# areas matter. (Both bodies sit on physics layer 1 with the floor.)
+	if player:
+		add_collision_exception_with(player)
 	hurtbox.area_entered.connect(_on_hurtbox_area_entered)
 
 

@@ -29,6 +29,11 @@ const T_MUSIC_FADE_START = 6.5
 const T_MUSIC_FADE_DURATION = 2.0
 const T_CONTROL_RETURN_AT = 7.0
 
+# What this boss gives. Joy: "legs" grown by the Legs component.
+# Anger: "strike" with the Arms component revealing the arms.
+@export var reward_ability := "legs"
+@export var reveal_component := "Legs"
+
 # --- Refs (wired in the editor) ---
 @export var boss: Node
 @export var player: Node                      # the Player instance in the arena
@@ -52,18 +57,18 @@ func _on_boss_defeated() -> void:
 	t.tween_callback(_dissolve).set_delay(T_DISSOLVE_START)
 	t.tween_callback(_reveal_still_point).set_delay(T_STILLPOINT_REVEAL_AT)
 	t.tween_callback(_grow_legs).set_delay(T_LEGS_FADE_START)
-	t.tween_callback(func(): AbilityManager.unlock("legs")).set_delay(T_LEGS_UNLOCK_AT)
+	t.tween_callback(func(): AbilityManager.unlock(reward_ability)).set_delay(T_LEGS_UNLOCK_AT)
 	t.tween_callback(_fade_in_post_boss_music).set_delay(T_MUSIC_FADE_START)
 	t.tween_callback(_return_control).set_delay(T_CONTROL_RETURN_AT)
 
 
 func _grin_slip() -> void:
-	if is_instance_valid(boss):
+	if is_instance_valid(boss) and boss.has_method("start_grin_slip"):
 		boss.start_grin_slip(T_GRIN_SLIP_DURATION)
 
 
 func _dissolve() -> void:
-	if is_instance_valid(boss):
+	if is_instance_valid(boss) and boss.has_method("start_dissolve"):
 		boss.start_dissolve(T_DISSOLVE_DURATION)
 
 
@@ -73,8 +78,8 @@ func _reveal_still_point() -> void:
 
 
 func _grow_legs() -> void:
-	# Legs owns its own visuals — we just ask it to grow them.
-	player.get_node("Legs").reveal(T_LEGS_FADE_DURATION)
+	# The body-part component owns its own visuals — we just ask it to grow.
+	player.get_node(reveal_component).reveal(T_LEGS_FADE_DURATION)
 
 
 func _return_control() -> void:

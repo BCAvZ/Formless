@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://worlds/joy/breakable_block.gd" id="1_b"]
+[ext_resource type="Texture2D" path="res://art/anger/brittle_block.svg" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="R_solid"]
+size = Vector2(32, 176)
+
+[sub_resource type="RectangleShape2D" id="R_hurt"]
+size = Vector2(44, 180)
+
+[node name="BrittleWall" type="StaticBody2D"]
+z_index = 1
+script = ExtResource("1_b")
+breaks_on = PackedStringArray("slam", "strike_heavy")
+shard_color = Color(1, 0.42, 0.17, 1)
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 176)
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("R_solid")
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["enemy_hurtbox"]]
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("R_hurt")
