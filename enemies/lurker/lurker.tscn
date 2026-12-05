@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://enemies/lurker/lurker.gd" id="1_l"]
+[ext_resource type="Texture2D" path="res://art/enemies/lurker.svg" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="C_l"]
+radius = 17.0
+
+[node name="Lurker" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_l")
+max_hp = 2
+burst_color = Color(0.91, 0.89, 1, 1)
+
+[node name="Model" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["enemy_hurtbox"]]
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("C_l")
+
+[node name="ContactArea" type="Area2D" parent="." groups=["damage", "seen_damage"]]
+
+[node name="Shape" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("C_l")

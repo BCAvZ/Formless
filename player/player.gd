@@ -13,6 +13,9 @@ extends CharacterBody2D
 @onready var arms: Node = $Arms
 @onready var linger: Node = $Linger
 @onready var head: Node = $Head
+@onready var unmake: Node = $Unmake
+@onready var stillness: Node = $Stillness
+@onready var voice: Node = $Voice
 
 # --- Movement constants ---
 const SPEED = 200.0
@@ -134,7 +137,9 @@ func _physics_process(delta: float) -> void:
 		return
 
 	# --- Slam owns the body while dashing / stomping ---
-	slam.update(delta)
+	# (No new Slam while Unmade — but one already in flight finishes.)
+	if not unmake.active or slam.is_active():
+		slam.update(delta)
 	if slam.is_active():
 		legs.update(delta)          # jumping out of a dash is allowed (momentum carry)
 		was_on_floor = is_on_floor()
@@ -153,8 +158,13 @@ func _physics_process(delta: float) -> void:
 	if not linger.is_turning():
 		squash_stretch.update(delta, is_on_floor())
 
+	# --- Unmake (Fear): while faded, the blob can't attack ---
+	unmake.update(delta)
+	var can_attack: bool = not unmake.active
+
 	# --- Swipe ---
-	swipe.update(delta)
+	if can_attack:
+		swipe.update(delta)
 
 	# --- Hop (silent once Legs is unlocked) ---
 	hop.update(delta)
@@ -166,11 +176,16 @@ func _physics_process(delta: float) -> void:
 	buoyant.update(delta)
 
 	# --- Strike (melee) and Arms (wall cling / wall jump) ---
-	strike.update(delta)
+	if can_attack:
+		strike.update(delta)
 	arms.update(delta)
 
 	# --- Linger (echo + snap back) ---
 	linger.update(delta)
+
+	# --- Stillness glyph and Voice ---
+	stillness.update(delta)
+	voice.update(delta)
 
 	# --- Horizontal movement ---
 	var direction = Input.get_axis("ui_left", "ui_right")
@@ -203,6 +218,7 @@ func _physics_process(delta: float) -> void:
 		move_and_collide(push * delta)
 		push = Vector2.ZERO
 
-	# Update last safe position whenever we're grounded.
-	if is_on_floor():
+	# Update last safe position whenever we're grounded — but not while
+	# Unmade (that ground may be inside a gaze barrier or over gaze spikes).
+	if is_on_floor() and not is_in_group("unmade"):
 		last_safe_position = global_position

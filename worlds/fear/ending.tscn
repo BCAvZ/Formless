@@ -1,0 +1,97 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="Texture2D" path="res://art/fear/dreamer.svg" id="7_dreamer"]
+[ext_resource type="Script" path="res://worlds/fear/ending.gd" id="8_ending"]
+[ext_resource type="PackedScene" path="res://worlds/fear/platform_fear.tscn" id="9_platform"]
+
+[node name="Ending" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -30
+offset_right = 1152
+offset_bottom = 648
+color = Color(0.05, 0.04, 0.08, 1)
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(-32, 560)
+size = Vector2(1216, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="WallRight" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(1152, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(120, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(120, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(120, 540)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1152, 648)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="Glow" type="Polygon2D" parent="."]
+color = Color(1, 0.95, 0.85, 0.12)
+polygon = PackedVector2Array(780, 560, 900, 330, 1020, 560)
+
+[node name="Dreamer" type="Sprite2D" parent="."]
+position = Vector2(900, 522)
+texture = ExtResource("7_dreamer")
+
+[node name="Hint" type="Label" parent="."]
+text = "[E]"
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="White" type="ColorRect" parent="Overlay"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.98, 0.97, 1, 1)
+
+[node name="Credits" type="Label" parent="Overlay"]
+offset_left = 276.0
+offset_right = 876.0
+offset_bottom = 900.0
+theme_override_colors/font_color = Color(0.26, 0.19, 0.37, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="EndingDirector" type="Node2D" parent="." node_paths=PackedStringArray("dreamer", "hint", "white", "credits")]
+script = ExtResource("8_ending")
+dreamer = NodePath("../Dreamer")
+hint = NodePath("../Hint")
+white = NodePath("../Overlay/White")
+credits = NodePath("../Overlay/Credits")

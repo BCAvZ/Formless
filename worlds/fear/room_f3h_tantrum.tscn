@@ -1,0 +1,89 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://enemies/tantrum/tantrum.tscn" id="7_tantrum"]
+[ext_resource type="Script" path="res://worlds/boss_entry_trigger.gd" id="8_boss_ent"]
+[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="9_joy_back"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="10_platform"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20, 160)
+
+[node name="RoomF3HTantrum" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("9_joy_back")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("10_platform")]
+position = Vector2(-32, 560)
+size = Vector2(1216, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("10_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="WallRight" parent="Level" instance=ExtResource("10_platform")]
+position = Vector2(1152, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="Ceiling" parent="Level" instance=ExtResource("10_platform")]
+position = Vector2(-32, -200)
+size = Vector2(1216, 360)
+one_way = false
+
+[node name="ToStair" type="Area2D" parent="Transitions"]
+position = Vector2(10, 480)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/fear/room_f3_stair.tscn"
+target_entry = "from_tantrum"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToStair"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(90, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(90, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(90, 540)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1152, 648)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="Tantrum" parent="." instance=ExtResource("7_tantrum")]
+position = Vector2(820, 540)
+
+[node name="StartTrigger" type="Area2D" parent="." node_paths=PackedStringArray("boss")]
+position = Vector2(340, 420)
+script = ExtResource("8_boss_ent")
+boss = NodePath("../Tantrum")
+
+[node name="Shape" type="CollisionShape2D" parent="StartTrigger"]
+shape = SubResource("RectangleShape2D_1")

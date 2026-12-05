@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://enemies/watcher/watcher.gd" id="1_w"]
+[ext_resource type="Texture2D" path="res://art/enemies/watcher.svg" id="2_tex"]
+
+[node name="Watcher" type="Node2D"]
+script = ExtResource("1_w")
+
+[node name="Model" type="Sprite2D" parent="."]
+position = Vector2(-120, -96)
+texture = ExtResource("2_tex")

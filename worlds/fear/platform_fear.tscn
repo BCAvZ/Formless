@@ -1,0 +1,13 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://art/fear/tile_ground_top.svg" id="2_top"]
+[ext_resource type="Texture2D" path="res://art/fear/tile_ground_fill.svg" id="3_fill"]
+[ext_resource type="Texture2D" path="res://art/fear/plank.svg" id="4_plank"]
+
+[node name="Platform" instance=ExtResource("1_base")]
+top_texture = ExtResource("2_top")
+fill_texture = ExtResource("3_fill")
+plank_texture = ExtResource("4_plank")
+color = Color(0.17, 0.13, 0.25, 1)
+lip_color = Color(0.66, 0.57, 0.87, 1)

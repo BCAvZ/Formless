@@ -381,7 +381,7 @@ tail = [
     f'[node name="DrowningOne" parent="." node_paths=PackedStringArray("water") instance=ExtResource("{dr}")]\nposition = Vector2(1300, 600)\n'
     'arena_left = 40.0\narena_right = 1290.0\nfloor_y = 600.0\nwater = NodePath("../Water")\n',
     f'[node name="StillPoint" parent="." instance=ExtResource("{still}")]\nposition = Vector2(640, 600)\n'
-    'mode = 1\nstart_hidden = true\nnext_scene = "res://ui/title_screen.tscn"\ncolor = Color(0.75, 0.85, 1, 1)\n',
+    'mode = 1\nstart_hidden = true\nnext_scene = "res://worlds/fear/room_f1_threshold.tscn"\ncolor = Color(0.75, 0.85, 1, 1)\n',
     f'[node name="Door" type="StaticBody2D" parent="."]\nposition = Vector2(12, 520)\nscript = ExtResource("{door}")\n',
     '[node name="Visual" type="Polygon2D" parent="Door"]\ncolor = Color(0.24, 0.29, 0.36, 1)\npolygon = PackedVector2Array(-12, -80, 12, -80, 12, 80, -12, 80)\n',
     f'[node name="Shape" type="CollisionShape2D" parent="Door"]\nshape = SubResource("{door_shape}")\n',

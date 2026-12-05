@@ -1,0 +1,209 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://worlds/fear/fear_backdrop.tscn" id="7_fear_bac"]
+[ext_resource type="PackedScene" path="res://worlds/fear/platform_fear.tscn" id="8_platform"]
+[ext_resource type="PackedScene" path="res://worlds/fear/gaze_barrier.tscn" id="9_gaze_bar"]
+[ext_resource type="PackedScene" path="res://enemies/lurker/lurker.tscn" id="10_lurker"]
+[ext_resource type="PackedScene" path="res://worlds/common/false_wall.tscn" id="11_false_wa"]
+[ext_resource type="PackedScene" path="res://worlds/common/glyph.tscn" id="12_glyph"]
+[ext_resource type="PackedScene" path="res://worlds/common/hazard.tscn" id="13_hazard"]
+[ext_resource type="PackedScene" path="res://worlds/still_point.tscn" id="14_still_po"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="15_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(40, 160)
+
+[node name="RoomF3Stair" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("7_fear_bac")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, 1240)
+size = Vector2(1216, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 1600)
+one_way = false
+
+[node name="WallRightTop" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(1152, -200)
+size = Vector2(32, 680)
+one_way = false
+
+[node name="WallRightBottom" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(1152, 620)
+size = Vector2(32, 460)
+one_way = false
+
+[node name="L0" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(0, 320)
+size = Vector2(300, 24)
+one_way = false
+
+[node name="L1" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(380, 440)
+size = Vector2(180, 12)
+
+[node name="L2" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(640, 560)
+size = Vector2(200, 12)
+
+[node name="L3" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(900, 620)
+size = Vector2(252, 12)
+
+[node name="L4" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(520, 760)
+size = Vector2(340, 12)
+
+[node name="L5" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(240, 900)
+size = Vector2(220, 12)
+
+[node name="L6" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(560, 1060)
+size = Vector2(220, 12)
+
+[node name="TantrumBarrier" parent="Level" instance=ExtResource("9_gaze_bar")]
+position = Vector2(1112, 480)
+size = Vector2(40, 140)
+
+[node name="Lurker1" parent="Enemies" instance=ExtResource("10_lurker")]
+position = Vector2(760, 440)
+
+[node name="Lurker2" parent="Enemies" instance=ExtResource("10_lurker")]
+position = Vector2(400, 1000)
+
+[node name="CacheRoof" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(0, 1100)
+size = Vector2(140, 20)
+one_way = false
+
+[node name="FalseWall" parent="Level" instance=ExtResource("11_false_wa")]
+position = Vector2(140, 1100)
+size = Vector2(32, 140)
+color = Color(0.17, 0.13, 0.25, 1)
+
+[node name="StillnessGlyph" parent="Pickups" instance=ExtResource("12_glyph")]
+position = Vector2(60, 1212)
+ability_name = "stillness"
+
+[node name="CacheSpikes" parent="Level" instance=ExtResource("13_hazard")]
+position = Vector2(260, 1218)
+size = Vector2(200, 22)
+hot = false
+seen = true
+
+[node name="StillPoint" parent="." instance=ExtResource("14_still_po")]
+position = Vector2(700, 1240)
+color = Color(0.78, 0.7, 1, 1)
+
+[node name="From_Still_Point" type="Marker2D" parent="Entries"]
+position = Vector2(780, 1220)
+script = ExtResource("4_room_ent")
+entry_name = "from_still_point"
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(470, 420)
+kind = 0
+pickup_id = "f3_frag_1"
+
+[node name="Frag2" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(740, 540)
+kind = 0
+pickup_id = "f3_frag_2"
+
+[node name="Frag3" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(1000, 600)
+kind = 0
+pickup_id = "f3_frag_3"
+
+[node name="Frag4" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(600, 740)
+kind = 0
+pickup_id = "f3_frag_4"
+
+[node name="Frag5" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(330, 880)
+kind = 0
+pickup_id = "f3_frag_5"
+
+[node name="ToWatcher" type="Area2D" parent="Transitions"]
+position = Vector2(10, 240)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/fear/room_f2_watcher.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToWatcher"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ToTantrum" type="Area2D" parent="Transitions"]
+position = Vector2(1170, 550)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/fear/room_f3h_tantrum.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToTantrum"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="ToAudience" type="Area2D" parent="Transitions"]
+position = Vector2(1152, 1160)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/fear/room_f4_audience.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToAudience"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(100, 300)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="From_Tantrum" type="Marker2D" parent="Entries"]
+position = Vector2(1060, 600)
+script = ExtResource("4_room_ent")
+entry_name = "from_tantrum"
+face_left = true
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(1080, 1220)
+script = ExtResource("4_room_ent")
+entry_name = "from_east"
+face_left = true
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 300)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(100, 300)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1152, 1296)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
