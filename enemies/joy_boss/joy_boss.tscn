@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://enemies/joy_boss/joy_boss.gd" id="1_boss"]
 [ext_resource type="PackedScene" path="res://enemies/joy_boss/confetti.tscn" id="2_confetti"]
 [ext_resource type="PackedScene" path="res://enemies/joy_boss/slam_shockwave.tscn" id="3_slam"]
+[ext_resource type="Texture2D" path="res://art/enemies/reveler_body.svg" id="4_body"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 50.0
@@ -33,40 +34,36 @@ position = Vector2(0, 50)
 position = Vector2(0, -50)
 
 [node name="LegLeft" type="Polygon2D" parent="Model/Spin"]
-color = Color(0.85, 0.55, 0.12, 1)
+color = Color(0.84, 0.5, 0.1, 1)
 polygon = PackedVector2Array(-21.4, 27.1, -27.4, 49.1, -20.6, 50.9, -14.6, 28.9)
 
 [node name="LegRight" type="Polygon2D" parent="Model/Spin"]
-color = Color(0.85, 0.55, 0.12, 1)
+color = Color(0.84, 0.5, 0.1, 1)
 polygon = PackedVector2Array(14.0, 28.5, 18.0, 50.5, 24.0, 49.5, 20.0, 27.5)
 
 [node name="FootLeft" type="Polygon2D" parent="Model/Spin"]
-color = Color(0.85, 0.55, 0.12, 1)
+color = Color(0.84, 0.5, 0.1, 1)
 polygon = PackedVector2Array(-16.0, 49.0, -17.7, 51.4, -22.2, 52.8, -27.8, 52.8, -32.3, 51.4, -34.0, 49.0, -32.3, 46.6, -27.8, 45.2, -22.2, 45.2, -17.7, 46.6)
 
 [node name="FootRight" type="Polygon2D" parent="Model/Spin"]
-color = Color(0.85, 0.55, 0.12, 1)
+color = Color(0.84, 0.5, 0.1, 1)
 polygon = PackedVector2Array(30.0, 49.0, 28.5, 51.4, 24.5, 52.8, 19.5, 52.8, 15.5, 51.4, 14.0, 49.0, 15.5, 46.6, 19.5, 45.2, 24.5, 45.2, 28.5, 46.6)
 
 [node name="ArmLeft" type="Polygon2D" parent="Model/Spin"]
 visible = false
 position = Vector2(-50, -6)
-color = Color(0.85, 0.55, 0.12, 1)
+color = Color(0.84, 0.5, 0.1, 1)
 polygon = PackedVector2Array(2.0, -2.3, -28.0, -28.3, -32.0, -23.7, -2.0, 2.3)
 
 [node name="ArmRight" type="Polygon2D" parent="Model/Spin"]
 visible = false
 position = Vector2(50, -6)
-color = Color(0.85, 0.55, 0.12, 1)
+color = Color(0.84, 0.5, 0.1, 1)
 polygon = PackedVector2Array(2.0, 2.3, 32.0, -23.7, 28.0, -28.3, -2.0, -2.3)
 
-[node name="Body" type="Polygon2D" parent="Model/Spin"]
-color = Color(0.96, 0.69, 0.18, 1)
-polygon = PackedVector2Array(56.0, -6.0, 54.1, 5.4, 48.5, 16.0, 39.6, 25.1, 28.0, 32.1, 14.5, 36.5, 0.0, 38.0, -14.5, 36.5, -28.0, 32.1, -39.6, 25.1, -48.5, 16.0, -54.1, 5.4, -56.0, -6.0, -54.1, -17.4, -48.5, -28.0, -39.6, -37.1, -28.0, -44.1, -14.5, -48.5, -0.0, -50.0, 14.5, -48.5, 28.0, -44.1, 39.6, -37.1, 48.5, -28.0, 54.1, -17.4)
-
-[node name="Shine" type="Polygon2D" parent="Model/Spin"]
-color = Color(1, 0.95, 0.82, 0.55)
-polygon = PackedVector2Array(-10.0, -28.0, -11.6, -24.5, -16.0, -21.9, -22.0, -21.0, -28.0, -21.9, -32.4, -24.5, -34.0, -28.0, -32.4, -31.5, -28.0, -34.1, -22.0, -35.0, -16.0, -34.1, -11.6, -31.5)
+[node name="Body" type="Sprite2D" parent="Model/Spin"]
+position = Vector2(0, -6)
+texture = ExtResource("4_body")
 
 [node name="EyeLeft" type="Polygon2D" parent="Model/Spin"]
 position = Vector2(-18, -20)

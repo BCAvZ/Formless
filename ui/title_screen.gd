@@ -23,19 +23,13 @@ const FADE_OUT = 0.8
 @onready var background: ColorRect = $Background
 @onready var fade: ColorRect = $Fade
 @onready var prompt: Label = $Prompt
-@onready var blob: Polygon2D = $Blob
+@onready var blob: Sprite2D = $Blob
 
 var _starting := false
 var _t := 0.0
 
 
 func _ready() -> void:
-	# Same blob shape as player.gd, scaled up.
-	blob.polygon = PackedVector2Array([
-		Vector2(0, -22), Vector2(10, -18), Vector2(18, -10), Vector2(21, 0),
-		Vector2(18, 11), Vector2(10, 19), Vector2(0, 22), Vector2(-11, 19),
-		Vector2(-19, 11), Vector2(-22, 0), Vector2(-19, -10), Vector2(-11, -18),
-	])
 	background.color = WORLD_COLORS[0]
 	_start_drift()
 	# Fade in from black.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -7,8 +7,9 @@
 [ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
 [ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
 [ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
-[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="8_pickup"]
-[ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="9_tint_tri"]
+[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="8_joy_back"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="9_pickup"]
+[ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="10_tint_tri"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(40, 300)
@@ -21,11 +22,7 @@ size = Vector2(60, 160)
 
 [node name="Room06Approach" type="Node2D"]
 
-[node name="Background" type="ColorRect" parent="."]
-z_index = -10
-offset_right = 1728
-offset_bottom = 648
-color = Color(1, 0.85, 0.55, 1)
+[node name="Backdrop" parent="." instance=ExtResource("8_joy_back")]
 
 [node name="Glare" type="CanvasModulate" parent="."]
 
@@ -45,19 +42,16 @@ color = Color(1, 0.85, 0.55, 1)
 position = Vector2(-32, 560)
 size = Vector2(1792, 120)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(-32, -200)
 size = Vector2(32, 900)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(1728, -200)
 size = Vector2(32, 900)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="Deco1" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(380, 515)
@@ -105,19 +99,19 @@ z_index = -1
 color = Color(1, 0.9, 0.6, 0.3)
 polygon = PackedVector2Array(1630, 560, 1630, 380, 1689, 355, 1748, 380, 1748, 560)
 
-[node name="Bigheal1" parent="Pickups" instance=ExtResource("8_pickup")]
+[node name="Bigheal1" parent="Pickups" instance=ExtResource("9_pickup")]
 position = Vector2(860, 546)
 kind = 4
 pickup_id = "r06_bigheal_1"
 
-[node name="Frag1" parent="Pickups" instance=ExtResource("8_pickup")]
+[node name="Frag1" parent="Pickups" instance=ExtResource("9_pickup")]
 position = Vector2(1550, 540)
 kind = 0
 pickup_id = "r06_frag_1"
 
 [node name="Oversweet" type="Area2D" parent="Triggers" node_paths=PackedStringArray("canvas_modulate")]
 position = Vector2(700, 410)
-script = ExtResource("9_tint_tri")
+script = ExtResource("10_tint_tri")
 canvas_modulate = NodePath("../../Glare")
 target_color = Color(1.08, 1.02, 0.86, 1)
 fade_time = 4.0

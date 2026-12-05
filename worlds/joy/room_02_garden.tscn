@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -8,8 +8,9 @@
 [ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
 [ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
 [ext_resource type="PackedScene" path="res://enemies/hugger/hugger.tscn" id="8_hugger"]
-[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="9_pickup"]
-[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="10_breakabl"]
+[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="9_joy_back"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="10_pickup"]
+[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="11_breakabl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(20, 160)
@@ -22,11 +23,7 @@ size = Vector2(520, 60)
 
 [node name="Room02Garden" type="Node2D"]
 
-[node name="Background" type="ColorRect" parent="."]
-z_index = -10
-offset_right = 2304
-offset_bottom = 648
-color = Color(1, 0.937, 0.77, 1)
+[node name="Backdrop" parent="." instance=ExtResource("9_joy_back")]
 
 [node name="Level" type="Node2D" parent="."]
 
@@ -42,13 +39,11 @@ color = Color(1, 0.937, 0.77, 1)
 position = Vector2(-32, 560)
 size = Vector2(1532, 120)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(-32, -200)
 size = Vector2(32, 900)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="Deco1" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(300, 530)
@@ -62,67 +57,62 @@ size = Vector2(90, 10)
 position = Vector2(1560, 515)
 size = Vector2(80, 200)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="Step2" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(1710, 470)
 size = Vector2(80, 250)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="Step3" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(1860, 515)
 size = Vector2(80, 200)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="ExitLedge" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(2010, 520)
 size = Vector2(326, 200)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(2304, -200)
 size = Vector2(32, 560)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
-[node name="Frag1" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag1" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(220, 540)
 kind = 0
 pickup_id = "r02_frag_1"
 
-[node name="Frag2" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag2" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(380, 540)
 kind = 0
 pickup_id = "r02_frag_2"
 
-[node name="Frag3" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag3" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(540, 540)
 kind = 0
 pickup_id = "r02_frag_3"
 
-[node name="Heal1" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Heal1" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(1100, 538)
 kind = 3
 pickup_id = "r02_heal_1"
 
-[node name="Heal2" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Heal2" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(1316, 528)
 kind = 3
 pickup_id = "r02_heal_2"
 
-[node name="Block1" parent="Breakables" instance=ExtResource("10_breakabl")]
+[node name="Block1" parent="Breakables" instance=ExtResource("11_breakabl")]
 position = Vector2(1300, 544)
 
-[node name="Block2" parent="Breakables" instance=ExtResource("10_breakabl")]
+[node name="Block2" parent="Breakables" instance=ExtResource("11_breakabl")]
 position = Vector2(1300, 512)
 
-[node name="Block3" parent="Breakables" instance=ExtResource("10_breakabl")]
+[node name="Block3" parent="Breakables" instance=ExtResource("11_breakabl")]
 position = Vector2(1332, 544)
 
-[node name="Block4" parent="Breakables" instance=ExtResource("10_breakabl")]
+[node name="Block4" parent="Breakables" instance=ExtResource("11_breakabl")]
 position = Vector2(1332, 512)
 
 [node name="ToWake" type="Area2D" parent="Transitions"]

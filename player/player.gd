@@ -35,21 +35,6 @@ var lock_breakable := true
 
 
 func _ready() -> void:
-	blob.polygon = PackedVector2Array([
-		Vector2(0, -22),
-		Vector2(10, -18),
-		Vector2(18, -10),
-		Vector2(21, 0),
-		Vector2(18, 11),
-		Vector2(10, 19),
-		Vector2(0, 22),
-		Vector2(-11, 19),
-		Vector2(-19, 11),
-		Vector2(-22, 0),
-		Vector2(-19, -10),
-		Vector2(-11, -18),
-	])
-	blob.color = Color(0.85, 0.85, 1.0)
 	last_safe_position = global_position
 	swipe.fired.connect(_on_swipe_fired)
 	Health.died.connect(_on_died)

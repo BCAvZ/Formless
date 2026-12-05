@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://cwdshpsycrn2v" path="res://player/hop.gd" id="6_g6k8r"]
 [ext_resource type="Script" path="res://player/legs.gd" id="7_legs"]
 [ext_resource type="Script" path="res://player/air.gd" id="8_air"]
+[ext_resource type="Texture2D" path="res://art/player/blob_body.svg" id="10_body"]
+[ext_resource type="Texture2D" path="res://art/player/blob_legs.svg" id="11_legs"]
 [ext_resource type="Script" path="res://player/buoyant.gd" id="9_buoy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
@@ -22,20 +24,12 @@ script = ExtResource("1_4flbx")
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=180202402]
 shape = SubResource("CircleShape2D_sh265")
 
-[node name="LegLeft" type="Polygon2D" parent="."]
+[node name="LegsModel" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0)
-color = Color(0.66, 0.57, 0.87, 1)
-polygon = PackedVector2Array(-11, 6, -6, 6, -7, 15, -9, 23, -15, 24, -14, 21, -11, 20, -10, 14)
+texture = ExtResource("11_legs")
 
-[node name="LegRight" type="Polygon2D" parent="."]
-modulate = Color(1, 1, 1, 0)
-color = Color(0.66, 0.57, 0.87, 1)
-polygon = PackedVector2Array(5, 6, 10, 6, 10, 13, 12, 21, 17, 22, 16, 25, 9, 25, 7, 14)
-
-[node name="PlayerModel" type="Polygon2D" parent="." unique_id=1810115422]
-position = Vector2(1, 2)
-color = Color(0.6392157, 0.08235294, 1, 1)
-polygon = PackedVector2Array(1, 11, 9, -6, 2, -18, -14, 1)
+[node name="PlayerModel" type="Sprite2D" parent="." unique_id=1810115422]
+texture = ExtResource("10_body")
 
 [node name="SquashStretch" type="Node" parent="." unique_id=262868716]
 script = ExtResource("2_onrkg")
@@ -57,12 +51,11 @@ script = ExtResource("6_g6k8r")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
 
-[node name="Legs" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "leg_left", "leg_right", "body_model")]
+[node name="Legs" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "legs_model", "body_model")]
 script = ExtResource("7_legs")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
-leg_left = NodePath("../LegLeft")
-leg_right = NodePath("../LegRight")
+legs_model = NodePath("../LegsModel")
 body_model = NodePath("../PlayerModel")
 
 [node name="Air" type="Node" parent="." node_paths=PackedStringArray("body")]

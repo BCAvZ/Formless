@@ -8,7 +8,7 @@
 #   Hold Down + A  → charge on the ground; let go of A to launch a big jump
 #                    (~2× height at full charge, with a dust burst).
 #
-# Also owns the leg visuals (LegLeft / LegRight under the Player) so that
+# Also owns the leg visuals (the LegsModel sprite under the Player) so that
 # the legs stay visible after a death reload or a room change.
 extends Node
 
@@ -21,7 +21,7 @@ const BUFFER_TIME = 0.1
 const CHARGE_TIME = 0.6          # seconds to reach full charge
 const CHARGED_VELOCITY = 735.0   # ≈ 225px peak — ~2× the normal jump
 const DUST_THRESHOLD = 0.8       # charge fraction needed for the dust burst
-const BODY_LIFT = 8.0            # how far the body sits up once it has legs
+const BODY_LIFT = 6.0            # how far the body sits up once it has legs
 # Ledge mantle (Silksong's quick climb): if a jump falls just short of a ledge
 # while pushing into the wall, the blob pulls itself up and over.
 const MANTLE_HEIGHT = 36.0       # how far below the ledge top we can still catch it
@@ -31,8 +31,7 @@ const MANTLE_RISE_LIMIT = -140.0 # don't mantle while still rising fast
 # --- Refs (wired in editor) ---
 @export var body: CharacterBody2D
 @export var squash_stretch: Node
-@export var leg_left: Polygon2D
-@export var leg_right: Polygon2D
+@export var legs_model: CanvasItem    # LegsModel sprite — hidden until Legs
 @export var body_model: Node2D        # PlayerModel — lifted up a little on legs
 
 signal fired
@@ -51,8 +50,7 @@ var _just_launched := false
 func _ready() -> void:
 	_model_base_y = body_model.position.y
 	var has_legs := AbilityManager.has("legs")
-	leg_left.modulate.a = 1.0 if has_legs else 0.0
-	leg_right.modulate.a = 1.0 if has_legs else 0.0
+	legs_model.modulate.a = 1.0 if has_legs else 0.0
 	if has_legs:
 		body_model.position.y = _model_base_y - BODY_LIFT
 
@@ -60,8 +58,7 @@ func _ready() -> void:
 # Called by the reward sequence during the silent beat: the legs grow in.
 func reveal(duration: float) -> void:
 	var t = create_tween().set_parallel(true)
-	t.tween_property(leg_left, "modulate:a", 1.0, duration)
-	t.tween_property(leg_right, "modulate:a", 1.0, duration)
+	t.tween_property(legs_model, "modulate:a", 1.0, duration)
 	t.tween_property(body_model, "position:y", _model_base_y - BODY_LIFT, duration)
 
 

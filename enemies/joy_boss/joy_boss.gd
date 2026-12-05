@@ -40,8 +40,9 @@ const TELEGRAPH_BOUNCE = [0.6, 0.4, 0.3]
 const TELEGRAPH_CONFETTI = [0.8, 0.7, 0.6]
 const TELEGRAPH_EMBRACE = [0.5, 0.4, 0.3]
 
-# Colour per phase: amber-gold → orange-gold → red-orange.
-const PHASE_COLORS = [Color("#F5B02E"), Color("#F5902A"), Color("#F0602E")]
+# Tint per phase, multiplied over the amber body art:
+# amber-gold → orange-gold → red-orange.
+const PHASE_COLORS = [Color(1, 1, 1), Color(1, 0.82, 0.68), Color(1, 0.62, 0.5)]
 # How fast the idle bob runs per phase (the "hum" becomes a "laugh").
 const BOB_SPEED = [4.0, 8.0, 14.0]
 
@@ -83,7 +84,7 @@ var player: CharacterBody2D = null
 # --- Refs ---
 @onready var model: Node2D = $Model                 # pivot at the feet → squash/stretch
 @onready var spin: Node2D = $Model/Spin             # pivot at the centre → spin/lean
-@onready var body_poly: Polygon2D = $Model/Spin/Body
+@onready var body_sprite: Sprite2D = $Model/Spin/Body
 @onready var mouth: Polygon2D = $Model/Spin/Mouth
 @onready var eyes: Array = [$Model/Spin/EyeLeft, $Model/Spin/EyeRight]
 @onready var arms: Array = [$Model/Spin/ArmLeft, $Model/Spin/ArmRight]
@@ -465,7 +466,7 @@ func _set_damage_areas(contact_on: bool, embrace_on: bool) -> void:
 
 
 func _apply_phase_look() -> void:
-	body_poly.color = PHASE_COLORS[phase]
+	body_sprite.self_modulate = PHASE_COLORS[phase]
 	# Arms emerge in phase 2.
 	for arm in arms:
 		arm.visible = phase >= 1

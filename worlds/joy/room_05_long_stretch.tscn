@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -7,9 +7,10 @@
 [ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
 [ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
 [ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
-[ext_resource type="PackedScene" path="res://worlds/common/glyph.tscn" id="8_glyph"]
-[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="9_breakabl"]
-[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="10_pickup"]
+[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="8_joy_back"]
+[ext_resource type="PackedScene" path="res://worlds/common/glyph.tscn" id="9_glyph"]
+[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="10_breakabl"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="11_pickup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(20, 160)
@@ -22,11 +23,7 @@ size = Vector2(870, 60)
 
 [node name="Room05LongStretch" type="Node2D"]
 
-[node name="Background" type="ColorRect" parent="."]
-z_index = -10
-offset_right = 3456
-offset_bottom = 972
-color = Color(1, 0.87, 0.63, 1)
+[node name="Backdrop" parent="." instance=ExtResource("8_joy_back")]
 
 [node name="Level" type="Node2D" parent="."]
 
@@ -42,13 +39,11 @@ color = Color(1, 0.87, 0.63, 1)
 position = Vector2(-32, -200)
 size = Vector2(32, 1300)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="StartGround" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(-32, 500)
 size = Vector2(332, 532)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="A1" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(370, 500)
@@ -74,7 +69,6 @@ size = Vector2(90, 12)
 position = Vector2(1170, 500)
 size = Vector2(330, 532)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="U1" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(160, 455)
@@ -116,7 +110,7 @@ size = Vector2(60, 12)
 position = Vector2(1280, 230)
 size = Vector2(100, 12)
 
-[node name="Buoyant" parent="Pickups" instance=ExtResource("8_glyph")]
+[node name="Buoyant" parent="Pickups" instance=ExtResource("9_glyph")]
 position = Vector2(1330, 205)
 ability_name = "buoyant"
 
@@ -128,41 +122,39 @@ size = Vector2(60, 12)
 position = Vector2(1250, 410)
 size = Vector2(200, 16)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="CacheWall" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(1430, 330)
 size = Vector2(20, 80)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
-[node name="CacheBlock1" parent="Breakables" instance=ExtResource("9_breakabl")]
+[node name="CacheBlock1" parent="Breakables" instance=ExtResource("10_breakabl")]
 position = Vector2(1330, 394)
 
-[node name="CacheBlock2" parent="Breakables" instance=ExtResource("9_breakabl")]
+[node name="CacheBlock2" parent="Breakables" instance=ExtResource("10_breakabl")]
 position = Vector2(1330, 362)
 
-[node name="Cachefrag1" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Cachefrag1" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1360, 390)
 kind = 0
 pickup_id = "r05_cachefrag_1"
 
-[node name="Cachefrag2" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Cachefrag2" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1380, 390)
 kind = 0
 pickup_id = "r05_cachefrag_2"
 
-[node name="Cachefrag3" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Cachefrag3" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1400, 390)
 kind = 0
 pickup_id = "r05_cachefrag_3"
 
-[node name="Cachemed1" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Cachemed1" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1408, 382)
 kind = 1
 pickup_id = "r05_cachemed_1"
 
-[node name="Med1" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Med1" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1560, 700)
 kind = 1
 pickup_id = "r05_med_1"
@@ -171,18 +163,17 @@ pickup_id = "r05_med_1"
 position = Vector2(1500, 900)
 size = Vector2(1610, 132)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
-[node name="GateBlock1" parent="Breakables" instance=ExtResource("9_breakabl")]
+[node name="GateBlock1" parent="Breakables" instance=ExtResource("10_breakabl")]
 position = Vector2(2260, 884)
 
-[node name="GateBlock2" parent="Breakables" instance=ExtResource("9_breakabl")]
+[node name="GateBlock2" parent="Breakables" instance=ExtResource("10_breakabl")]
 position = Vector2(2260, 852)
 
-[node name="GateBlock3" parent="Breakables" instance=ExtResource("9_breakabl")]
+[node name="GateBlock3" parent="Breakables" instance=ExtResource("10_breakabl")]
 position = Vector2(2292, 884)
 
-[node name="Heal1" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Heal1" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(2310, 878)
 kind = 3
 pickup_id = "r05_heal_1"
@@ -215,40 +206,38 @@ size = Vector2(90, 12)
 position = Vector2(3110, 590)
 size = Vector2(378, 442)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(3456, -200)
 size = Vector2(32, 650)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
-[node name="Frag1" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Frag1" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(150, 480)
 kind = 0
 pickup_id = "r05_frag_1"
 
-[node name="Frag2" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Frag2" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(415, 480)
 kind = 0
 pickup_id = "r05_frag_2"
 
-[node name="Frag3" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Frag3" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(735, 470)
 kind = 0
 pickup_id = "r05_frag_3"
 
-[node name="Frag4" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Frag4" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1055, 470)
 kind = 0
 pickup_id = "r05_frag_4"
 
-[node name="Frag5" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Frag5" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(1800, 880)
 kind = 0
 pickup_id = "r05_frag_5"
 
-[node name="Frag6" parent="Pickups" instance=ExtResource("10_pickup")]
+[node name="Frag6" parent="Pickups" instance=ExtResource("11_pickup")]
 position = Vector2(2050, 880)
 kind = 0
 pickup_id = "r05_frag_6"
