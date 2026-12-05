@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dym5nbneqwtkd"]
 
 [ext_resource type="Script" uid="uid://c3foj85totfgb" path="res://hud/UI.gd" id="1_6ca3a"]
+[ext_resource type="Texture2D" path="res://art/ui/pip.svg" id="2_pip"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1919047739]
 script = ExtResource("1_6ca3a")
@@ -10,19 +11,19 @@ offset_left = 20.0
 offset_top = 20.0
 offset_right = 60.0
 offset_bottom = 60.0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="Pip1" type="ColorRect" parent="Pips" unique_id=205143801]
-custom_minimum_size = Vector2(20, 20)
+[node name="Pip1" type="TextureRect" parent="Pips" unique_id=205143801]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-color = Color(0.9309246, 0.9309246, 1, 1)
+texture = ExtResource("2_pip")
 
-[node name="Pip2" type="ColorRect" parent="Pips" unique_id=1216628298]
-custom_minimum_size = Vector2(20, 20)
+[node name="Pip2" type="TextureRect" parent="Pips" unique_id=1216628298]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-color = Color(0.9309246, 0.9309246, 1, 1)
+texture = ExtResource("2_pip")
 
-[node name="Pip3" type="ColorRect" parent="Pips" unique_id=1788985282]
-custom_minimum_size = Vector2(20, 20)
+[node name="Pip3" type="TextureRect" parent="Pips" unique_id=1788985282]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
-color = Color(0.9309246, 0.9309246, 1, 1)
+texture = ExtResource("2_pip")

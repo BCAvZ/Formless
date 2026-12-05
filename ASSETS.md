@@ -1,0 +1,23 @@
+# Asset provenance
+
+Every visual asset in `art/` is original work made for Formless. Nothing is
+downloaded, traced or derived from third-party art, stock libraries or other
+games.
+
+| Asset | How it was made |
+|---|---|
+| `art/**/*.svg` | Drawn as vector code by `tools/generate_art.py`, written for this project with AI assistance (Claude) and directed, reviewed and selected by Bart |
+| In-game shapes (pickups, still point, confetti, shockwaves, boss face) | Drawn at runtime by the scripts that own them |
+| Palettes | From the project's own art-style notes (Joy pass 1) |
+
+The generator script is the source for the art: change a colour or shape there,
+re-run `python3 tools/generate_art.py`, and Godot re-imports the SVGs.
+
+Fonts: Godot's built-in default font only. Audio: none yet.
+
+Movement feel takes inspiration from Hollow Knight: Silksong (acceleration,
+apex hang, ledge mantle, cloak drift). That's game-design inspiration only:
+no code, art, audio or other material from Silksong is used.
+
+Keep this file updated whenever assets are added, especially third-party ones
+(record source, author and licence).

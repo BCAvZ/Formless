@@ -4,7 +4,7 @@
 # only the colours would change.
 #
 # Scene: StaticBody2D (solid, the blob can't walk through it)
-#   ├── Visual (Polygon2D)
+#   ├── Visual (Sprite2D, art/joy/breakable_block.svg)
 #   ├── Collider (CollisionShape2D)
 #   └── Hurtbox (Area2D, group "enemy_hurtbox") — listens for "player_attack"
 extends StaticBody2D
@@ -14,7 +14,7 @@ const SHARD_SPEED = 120.0
 const SHARD_LIFETIME = 0.45
 
 @onready var hurtbox: Area2D = $Hurtbox
-@onready var visual: Polygon2D = $Visual
+const SHARD_COLOR = Color("#F5B02E")
 
 var _broken := false
 
@@ -37,7 +37,7 @@ func _burst() -> void:
 	for i in range(SHARD_COUNT):
 		var shard := Polygon2D.new()
 		shard.polygon = PackedVector2Array([Vector2(-4, -3), Vector2(4, -2), Vector2(0, 4)])
-		shard.color = visual.color.lightened(randf_range(0.0, 0.3))
+		shard.color = SHARD_COLOR.lightened(randf_range(0.0, 0.4))
 		get_tree().current_scene.add_child(shard)
 		shard.global_position = global_position
 		var dir := Vector2.RIGHT.rotated(TAU * i / SHARD_COUNT + randf_range(-0.3, 0.3))

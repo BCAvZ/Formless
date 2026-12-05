@@ -1,0 +1,196 @@
+"""Original SVG art for Formless (drawn in code). 1 world unit = 1 px.
+Canvas centre = node origin for every player/enemy layer."""
+import math, random, os
+import pathlib
+ROOT = str(pathlib.Path(__file__).resolve().parent.parent / "art") + "/"
+
+def save(path, w, h, body, defs=""):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+           f'<defs>{defs}</defs>{body}</svg>\n')
+    os.makedirs(os.path.dirname(ROOT + path), exist_ok=True)
+    open(ROOT + path, "w").write(svg)
+
+def blob_path(cx, cy, r, wob, n=14, seed=3, squash=1.0):
+    """Organic closed shape as smooth cubic Béziers through jittered points."""
+    rnd = random.Random(seed)
+    pts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n - math.pi / 2
+        rr = r * (1 + rnd.uniform(-wob, wob))
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a) * squash))
+    d = f"M{(pts[0][0]+pts[1][0])/2:.2f},{(pts[0][1]+pts[1][1])/2:.2f} "
+    for i in range(n):
+        p1 = pts[(i + 1) % n]; p2 = pts[(i + 2) % n]
+        mid = ((p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2)
+        d += f"Q{p1[0]:.2f},{p1[1]:.2f} {mid[0]:.2f},{mid[1]:.2f} "
+    return d + "Z"
+
+# ---------------------------------------------------------------- Blob (all worlds)
+PEARL = dict(core="#FBF8FF", mid="#D9CCF7", deep="#A992DE", rim="#8570C4")
+defs = f'''
+<radialGradient id="b" cx="0.4" cy="0.35" r="0.7">
+  <stop offset="0" stop-color="{PEARL['core']}"/><stop offset="0.45" stop-color="{PEARL['mid']}"/>
+  <stop offset="0.85" stop-color="{PEARL['deep']}"/><stop offset="1" stop-color="{PEARL['rim']}"/></radialGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0.55" stop-color="#8570C4" stop-opacity="0"/><stop offset="1" stop-color="#6A55AE" stop-opacity="0.35"/></linearGradient>'''
+body = (f'<path d="{blob_path(32, 32, 21.5, 0.035)}" fill="url(#b)"/>'
+        f'<path d="{blob_path(32, 32, 21.5, 0.035)}" fill="url(#belly)"/>'
+        f'<ellipse cx="25" cy="22" rx="8" ry="5" fill="url(#glow)" transform="rotate(-25 25 22)"/>'
+        f'<circle cx="21.5" cy="19.5" r="1.8" fill="#FFFFFF" opacity="0.95"/>'
+        f'<path d="M14,38 Q20,47 32,49" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.5" fill="none" stroke-linecap="round"/>')
+save("player/blob_body.svg", 64, 64, body, defs)
+
+# Legs — wobbly, slightly too long, a little mismatched. Feet at collider bottom (y=52).
+leg_defs = '''<linearGradient id="l" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#C3B2EE"/><stop offset="1" stop-color="#8570C4"/></linearGradient>'''
+legs = ('<path d="M24,36 C23,42 25,46 22,51" stroke="url(#l)" stroke-width="4.2" fill="none" stroke-linecap="round"/>'
+        '<path d="M39,37 C41,42 38,47 41,52" stroke="url(#l)" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+        '<ellipse cx="19.5" cy="52.3" rx="4.6" ry="2.2" fill="#8570C4"/>'
+        '<ellipse cx="43.5" cy="53" rx="4" ry="2" fill="#8570C4"/>'
+        '<ellipse cx="18.6" cy="51.6" rx="1.6" ry="0.8" fill="#D9CCF7"/>')
+save("player/blob_legs.svg", 64, 64, legs, leg_defs)
+
+# ---------------------------------------------------------------- Joy tiles
+JOY = dict(lip="#FFE49A", lip2="#FFF3D1", gold="#F2B84B", ground="#E8A233",
+           dot_d="#D0891E", dot_l="#F5C25E", deep="#B8701C",
+           coral="#F2745B", teal="#6FC7C0", pink="#F7A1B8")
+
+def dots(seed, w, h, n, colors, rmin, rmax, y0=0):
+    rnd = random.Random(seed); out = ""
+    for _ in range(n):
+        x, y = rnd.uniform(0, w), rnd.uniform(y0, h); r = rnd.uniform(rmin, rmax)
+        c = rnd.choice(colors)
+        for dx in (-w, 0, w):  # wrap horizontally so the tile is seamless
+            for dy in (-h, 0, h) if y0 == 0 else (0,):
+                out += f'<circle cx="{x+dx:.1f}" cy="{y+dy:.1f}" r="{r:.1f}" fill="{c}"/>'
+    return out
+
+fill = f'<rect width="32" height="32" fill="{JOY["ground"]}"/>' + dots(7, 32, 32, 7, [JOY["dot_d"], JOY["dot_d"], JOY["dot_l"]], 1.0, 2.0)
+save("joy/tile_ground_fill.svg", 32, 32, fill)
+
+top_defs = f'''<linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="{JOY["lip2"]}"/><stop offset="0.18" stop-color="{JOY["lip"]}"/>
+  <stop offset="0.3" stop-color="{JOY["gold"]}"/><stop offset="0.45" stop-color="{JOY["ground"]}"/></linearGradient>'''
+scallop = "M0,6 " + " ".join(f"Q{x+4},{9.5} {x+8},6" for x in range(0, 32, 8)) + " L32,0 L0,0 Z"
+top = (f'<rect width="32" height="32" fill="url(#t)"/>'
+       + dots(11, 32, 32, 5, [JOY["dot_d"], JOY["dot_l"]], 1.0, 1.8, y0=14)
+       + f'<path d="{scallop}" fill="{JOY["lip"]}"/>'
+       + f'<rect y="0" width="32" height="1.5" fill="{JOY["lip2"]}"/>')
+save("joy/tile_ground_top.svg", 32, 32, top, top_defs)
+
+# Jump-through plank (tiles horizontally): sunlit lip, gold body, soft underside.
+plank_defs = f'''<linearGradient id="p" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="{JOY["lip2"]}"/><stop offset="0.25" stop-color="{JOY["lip"]}"/>
+  <stop offset="0.45" stop-color="{JOY["gold"]}"/><stop offset="1" stop-color="{JOY["deep"]}"/></linearGradient>'''
+plank = (f'<rect width="32" height="12" fill="url(#p)"/>'
+         f'<circle cx="8" cy="7.5" r="1" fill="{JOY["dot_l"]}"/><circle cx="24" cy="8.5" r="0.9" fill="{JOY["dot_d"]}"/>')
+save("joy/plank.svg", 32, 12, plank, plank_defs)
+
+# ---------------------------------------------------------------- Joy backdrops (1152×648, seamless in x)
+W, H = 1152, 648
+sky_defs = '''<linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFEFC4"/><stop offset="0.6" stop-color="#FFDDA0"/><stop offset="1" stop-color="#FFC77A"/></linearGradient>
+<radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0" stop-color="#FFFBEA" stop-opacity="1"/><stop offset="0.25" stop-color="#FFF3D1" stop-opacity="0.8"/>
+  <stop offset="1" stop-color="#FFE49A" stop-opacity="0"/></radialGradient>'''
+clouds = ""
+rnd = random.Random(5)
+for i in range(6):
+    cx, cy = rnd.uniform(60, W - 60), rnd.uniform(60, 260); s = rnd.uniform(0.7, 1.4)
+    for dx, dy, r in [(-34, 6, 22), (-10, -6, 30), (18, 0, 26), (40, 8, 18)]:
+        clouds += f'<circle cx="{cx+dx*s:.0f}" cy="{cy+dy*s:.0f}" r="{r*s:.0f}" fill="#FFF8E6" opacity="0.55"/>'
+sky = f'<rect width="{W}" height="{H}" fill="url(#s)"/><circle cx="860" cy="150" r="190" fill="url(#sun)"/>' + clouds
+save("joy/bg_sky.svg", W, H, sky, sky_defs)
+
+def hills(seed, base, amp, n, color, extra=""):
+    rnd = random.Random(seed)
+    # sum of sines with integer frequencies → seamless at x=0 and x=W
+    comps = [(rnd.randint(1, 4), rnd.uniform(0, 6.28), rnd.uniform(0.3, 1.0)) for _ in range(n)]
+    pts = []
+    for x in range(0, W + 1, 8):
+        y = base - sum(a * amp * math.sin(2 * math.pi * f * x / W + ph) for f, ph, a in comps) / n
+        pts.append((x, y))
+    d = f"M0,{H} " + " ".join(f"L{x},{y:.1f}" for x, y in pts) + f" L{W},{H} Z"
+    return f'<path d="{d}" fill="{color}"/>' + extra, pts
+
+far, _ = hills(21, 500, 90, 3, "#F9D28A")
+save("joy/bg_hills_far.svg", W, H, far)
+
+near_path, pts = hills(33, 570, 70, 3, "#EFB45C")
+trees = ""
+rnd = random.Random(9)
+for i in range(9):
+    x = rnd.uniform(20, W - 20)
+    y = min(p[1] for p in pts if abs(p[0] - x) < 8)
+    r = rnd.uniform(14, 24)
+    trees += (f'<rect x="{x-2:.0f}" y="{y-r:.0f}" width="4" height="{r+6:.0f}" fill="#D99A3E"/>'
+              f'<circle cx="{x:.0f}" cy="{y-r-r*0.7:.0f}" r="{r:.0f}" fill="#F2B84B"/>'
+              f'<circle cx="{x-r*0.3:.0f}" cy="{y-r-r:.0f}" r="{r*0.35:.0f}" fill="#FFE49A" opacity="0.8"/>')
+save("joy/bg_hills_near.svg", W, H, near_path + trees)
+
+conf = ""
+rnd = random.Random(13)
+for i in range(46):
+    x, y = rnd.uniform(0, W), rnd.uniform(20, 520)
+    c = rnd.choice([JOY["coral"], JOY["teal"], JOY["pink"], "#FFE49A"])
+    a = rnd.uniform(0, 180); w = rnd.uniform(4, 8)
+    conf += f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.1f}" height="{w*0.45:.1f}" rx="1" fill="{c}" opacity="0.7" transform="rotate({a:.0f} {x:.0f} {y:.0f})"/>'
+save("joy/bg_confetti.svg", W, H, conf)
+
+# ---------------------------------------------------------------- Breakable amber-glass block (32×32)
+blk_defs = '''<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FFE49A"/><stop offset="0.5" stop-color="#F5B02E"/><stop offset="1" stop-color="#C77A1A"/></linearGradient>'''
+blk = ('<rect x="1" y="1" width="30" height="30" rx="4" fill="url(#g)"/>'
+       '<path d="M1,12 L12,1 L20,1 L1,20 Z" fill="#FFF3D1" opacity="0.55"/>'
+       '<path d="M31,22 L22,31" stroke="#FFF3D1" stroke-width="1.5" opacity="0.6"/>'
+       '<path d="M9,24 L15,17 L20,19 L26,11" stroke="#9E5E12" stroke-width="1" fill="none" opacity="0.55"/>'
+       '<rect x="1" y="1" width="30" height="30" rx="4" fill="none" stroke="#B8701C" stroke-width="1.2" opacity="0.6"/>')
+save("joy/breakable_block.svg", 32, 32, blk, blk_defs)
+
+# ---------------------------------------------------------------- The Hugger — a sad teddy (64×64, origin = centre)
+bear_defs = '''<radialGradient id="fur" cx="0.45" cy="0.35" r="0.75">
+  <stop offset="0" stop-color="#F6D0C6"/><stop offset="0.7" stop-color="#E3A99C"/><stop offset="1" stop-color="#C98577"/></radialGradient>'''
+F = "url(#fur)"
+bear = (
+    # small legs
+    f'<ellipse cx="25" cy="52" rx="6" ry="4.5" fill="#C98577"/><ellipse cx="40" cy="52" rx="6" ry="4.5" fill="#C98577"/>'
+    # body
+    f'<ellipse cx="32" cy="42" rx="14" ry="11" fill="{F}"/><ellipse cx="32" cy="45" rx="7.5" ry="6" fill="#F9E2DA"/>'
+    # oversized hands reaching forward (to +x)
+    f'<path d="M40,38 Q50,34 55,36" stroke="#D99A8D" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    f'<circle cx="56" cy="36" r="6" fill="{F}"/>'
+    f'<path d="M24,39 Q16,37 12,41" stroke="#D99A8D" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    f'<circle cx="11" cy="42" r="5.5" fill="{F}"/>'
+    # big head, small ears
+    f'<circle cx="21" cy="12" r="5" fill="#E3A99C"/><circle cx="21" cy="12" r="2.4" fill="#C98577"/>'
+    f'<circle cx="41" cy="12" r="5" fill="#E3A99C"/><circle cx="41" cy="12" r="2.4" fill="#C98577"/>'
+    f'<circle cx="31" cy="23" r="13" fill="{F}"/>'
+    f'<ellipse cx="32" cy="28" rx="5.5" ry="4" fill="#F9E2DA"/><ellipse cx="32" cy="26.5" rx="2" ry="1.4" fill="#5A3A36"/>'
+    # dark eye dots, a little downturned — sad
+    f'<circle cx="26" cy="21" r="1.9" fill="#3B2523"/><circle cx="37" cy="21" r="1.9" fill="#3B2523"/>'
+    f'<path d="M23,18.6 L28,16.9" stroke="#8E5A52" stroke-width="1" stroke-linecap="round"/>'
+    f'<path d="M40,18.6 L35,16.9" stroke="#8E5A52" stroke-width="1" stroke-linecap="round"/>'
+    f'<path d="M30,31 Q32,29.8 34,31" stroke="#5A3A36" stroke-width="0.9" fill="none" stroke-linecap="round"/>')
+save("enemies/hugger.svg", 64, 64, bear, bear_defs)
+
+# ---------------------------------------------------------------- The Reveler's body (128×112, origin = centre)
+rev_defs = '''<radialGradient id="r" cx="0.4" cy="0.32" r="0.75">
+  <stop offset="0" stop-color="#FFF6D8"/><stop offset="0.35" stop-color="#FFD268"/>
+  <stop offset="0.8" stop-color="#F5A623"/><stop offset="1" stop-color="#D9821A"/></radialGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+  <stop offset="0.6" stop-color="#FFE49A" stop-opacity="0.45"/><stop offset="1" stop-color="#FFE49A" stop-opacity="0"/></radialGradient>'''
+rev = (f'<ellipse cx="64" cy="54" rx="64" ry="56" fill="url(#halo)"/>'
+       f'<path d="{blob_path(64, 52, 52, 0.03, n=16, seed=8, squash=0.82)}" fill="url(#r)"/>'
+       '<ellipse cx="44" cy="30" rx="15" ry="8" fill="#FFFBEA" opacity="0.7" transform="rotate(-20 44 30)"/>'
+       '<ellipse cx="40" cy="58" rx="6" ry="3.5" fill="#F7A1B8" opacity="0.55"/>'
+       '<ellipse cx="88" cy="58" rx="6" ry="3.5" fill="#F7A1B8" opacity="0.55"/>')
+save("enemies/reveler_body.svg", 128, 112, rev, rev_defs)
+
+# ---------------------------------------------------------------- HUD pip (blob icon) + title blob reuse
+pip = (f'<path d="{blob_path(12, 12, 9.5, 0.04, n=10)}" fill="#FBF8FF"/>'
+       f'<path d="{blob_path(12, 12, 9.5, 0.04, n=10)}" fill="none" stroke="#8570C4" stroke-width="1.6"/>'
+       '<circle cx="9" cy="8.5" r="1.6" fill="#FFFFFF"/>')
+save("ui/pip.svg", 24, 24, pip)
+print("art ok")

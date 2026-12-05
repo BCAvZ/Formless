@@ -8,6 +8,9 @@
 extends Camera2D
 
 @export var room_size := Vector2(1152, 648)
+# 1.5× zoom: the screen shows 768×432 world pixels, so the 40px blob reads
+# clearly (close to Silksong's framing) while rooms still feel open.
+@export var zoom_level := 1.5
 
 const FOLLOW_SPEED = 6.0      # higher = snappier follow
 
@@ -19,6 +22,7 @@ var _first_frame := true
 
 func _ready() -> void:
 	add_to_group("room_camera")
+	zoom = Vector2(zoom_level, zoom_level)
 	limit_left = 0
 	limit_top = 0
 	limit_right = int(room_size.x)

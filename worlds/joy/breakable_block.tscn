@@ -1,6 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://worlds/joy/breakable_block.gd" id="1_block"]
+[ext_resource type="Texture2D" path="res://art/joy/breakable_block.svg" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
 size = Vector2(32, 32)
@@ -12,13 +13,8 @@ size = Vector2(36, 36)
 z_index = 1
 script = ExtResource("1_block")
 
-[node name="Visual" type="Polygon2D" parent="."]
-color = Color(0.96, 0.69, 0.25, 0.92)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
-
-[node name="Glint" type="Polygon2D" parent="Visual"]
-color = Color(1, 0.95, 0.82, 0.7)
-polygon = PackedVector2Array(-12, -12, -2, -12, -12, -2)
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
 
 [node name="Collider" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_solid")

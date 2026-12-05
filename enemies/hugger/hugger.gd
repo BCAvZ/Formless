@@ -19,7 +19,7 @@ var hugged_player: CharacterBody2D = null
 
 # --- Refs ---
 @onready var hug_area: Area2D = $HugArea
-@onready var sprite: Polygon2D = $HuggerModel
+@onready var sprite: Sprite2D = $HuggerModel
 
 # Set in editor or via export — drag the player in, or find at runtime.
 var player: CharacterBody2D = null
@@ -52,6 +52,8 @@ func _physics_process(delta: float) -> void:
 			if player:
 				var dir = sign(player.global_position.x - global_position.x)
 				velocity.x = dir * APPROACH_SPEED
+				# The art reaches toward +x; flip it to face the blob.
+				sprite.flip_h = dir < 0
 
 		State.HUGGING:
 			velocity.x = 0

@@ -193,7 +193,7 @@ func test_boss_fight_and_reward() -> void:
 	await seconds(3.5)
 	check(AbilityManager.has("legs"), "Legs unlocked by the reward sequence")
 	check(player().locked_by == null, "control returns after ~7s")
-	check(player().get_node("LegLeft").modulate.a > 0.9, "legs are visible")
+	check(player().get_node("LegsModel").modulate.a > 0.9, "legs are visible")
 	await shot("reward_legs")
 	var sp = node("StillPoint")
 	check(sp.active, "still point is active")

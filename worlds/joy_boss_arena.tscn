@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://enemies/joy_boss/reward_sequence.gd" id="10_reward_s"]
 [ext_resource type="Script" path="res://worlds/arena_door.gd" id="11_arena_do"]
 [ext_resource type="Script" path="res://worlds/boss_entry_trigger.gd" id="12_boss_ent"]
+[ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="13_joy_back"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(24, 160)
@@ -24,11 +25,7 @@ size = Vector2(2504, 60)
 
 [node name="JoyBossArena" type="Node2D"]
 
-[node name="Background" type="ColorRect" parent="."]
-z_index = -10
-offset_right = 2304
-offset_bottom = 648
-color = Color(1, 0.92, 0.7, 1)
+[node name="Backdrop" parent="." instance=ExtResource("13_joy_back")]
 
 [node name="Level" type="Node2D" parent="."]
 
@@ -45,21 +42,18 @@ position = Vector2(-32, 600)
 collision_layer = 9
 size = Vector2(2368, 120)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(-64, -400)
 collision_layer = 9
 size = Vector2(64, 1100)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(2304, -400)
 collision_layer = 9
 size = Vector2(64, 1100)
 one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="PlatformLeft" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(708, 555)
