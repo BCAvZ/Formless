@@ -16,6 +16,13 @@ func take_damage(amount: int) -> void:
 	if current == 0:
 		died.emit()
 
+func heal(amount: int) -> void:
+	# Used by heal pickups. Can't heal past MAX_HP, and can't revive the dead.
+	if current <= 0:
+		return
+	current = min(MAX_HP, current + amount)
+	health_changed.emit(current, MAX_HP)
+
 func heal_full() -> void:
 	current = MAX_HP
 	health_changed.emit(current, MAX_HP)

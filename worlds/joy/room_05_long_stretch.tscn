@@ -1,0 +1,251 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="3_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="4_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="8_breakabl"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="9_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(870, 60)
+
+[node name="Room05LongStretch" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 3456
+offset_bottom = 972
+color = Color(1, 0.87, 0.63, 1)
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 1300)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="StartGround" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, 500)
+size = Vector2(332, 532)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="A1" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(370, 500)
+size = Vector2(90, 12)
+
+[node name="A2" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(530, 500)
+size = Vector2(90, 12)
+
+[node name="A3" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(690, 490)
+size = Vector2(90, 12)
+
+[node name="A4" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(850, 500)
+size = Vector2(90, 12)
+
+[node name="A5" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1010, 490)
+size = Vector2(90, 12)
+
+[node name="Landing" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1170, 500)
+size = Vector2(330, 532)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="CacheShelf" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1200, 455)
+size = Vector2(200, 45)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="CachePillar" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1400, 340)
+size = Vector2(32, 160)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="CacheBlock1" parent="Breakables" instance=ExtResource("8_breakabl")]
+position = Vector2(1290, 439)
+
+[node name="CacheBlock2" parent="Breakables" instance=ExtResource("8_breakabl")]
+position = Vector2(1290, 407)
+
+[node name="Cachefrag1" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1320, 435)
+kind = 0
+pickup_id = "r05_cachefrag_1"
+
+[node name="Cachefrag2" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1345, 435)
+kind = 0
+pickup_id = "r05_cachefrag_2"
+
+[node name="Cachefrag3" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1370, 435)
+kind = 0
+pickup_id = "r05_cachefrag_3"
+
+[node name="Cachemed1" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1360, 400)
+kind = 1
+pickup_id = "r05_cachemed_1"
+
+[node name="Med1" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1560, 700)
+kind = 1
+pickup_id = "r05_med_1"
+
+[node name="LowGround" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1500, 900)
+size = Vector2(1610, 132)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="GateBlock1" parent="Breakables" instance=ExtResource("8_breakabl")]
+position = Vector2(2260, 884)
+
+[node name="GateBlock2" parent="Breakables" instance=ExtResource("8_breakabl")]
+position = Vector2(2260, 852)
+
+[node name="GateBlock3" parent="Breakables" instance=ExtResource("8_breakabl")]
+position = Vector2(2260, 820)
+
+[node name="Heal1" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(2310, 878)
+kind = 3
+pickup_id = "r05_heal_1"
+
+[node name="C1" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2460, 855)
+size = Vector2(90, 12)
+
+[node name="C2" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2610, 810)
+size = Vector2(90, 12)
+
+[node name="C3" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2640, 765)
+size = Vector2(90, 12)
+
+[node name="C4" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2790, 720)
+size = Vector2(90, 12)
+
+[node name="C5" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2810, 675)
+size = Vector2(90, 12)
+
+[node name="C6" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2960, 630)
+size = Vector2(90, 12)
+
+[node name="ExitGround" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(3110, 590)
+size = Vector2(378, 442)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(3456, -200)
+size = Vector2(32, 650)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(150, 480)
+kind = 0
+pickup_id = "r05_frag_1"
+
+[node name="Frag2" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(415, 480)
+kind = 0
+pickup_id = "r05_frag_2"
+
+[node name="Frag3" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(735, 470)
+kind = 0
+pickup_id = "r05_frag_3"
+
+[node name="Frag4" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1055, 470)
+kind = 0
+pickup_id = "r05_frag_4"
+
+[node name="Frag5" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(1800, 880)
+kind = 0
+pickup_id = "r05_frag_5"
+
+[node name="Frag6" parent="Pickups" instance=ExtResource("9_pickup")]
+position = Vector2(2050, 880)
+kind = 0
+pickup_id = "r05_frag_6"
+
+[node name="ToClimb" type="Area2D" parent="Transitions"]
+position = Vector2(10, 420)
+script = ExtResource("4_room_tra")
+target_scene = "res://worlds/joy/room_03_climb.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToClimb"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ToApproach" type="Area2D" parent="Transitions"]
+position = Vector2(3456, 520)
+script = ExtResource("4_room_tra")
+target_scene = "res://worlds/joy/room_06_approach.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToApproach"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(100, 480)
+script = ExtResource("5_room_ent")
+entry_name = "from_west"
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(3380, 570)
+script = ExtResource("5_room_ent")
+entry_name = "from_east"
+face_left = true
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(735, 1030)
+script = ExtResource("6_kill_zon")
+
+[node name="KillZoneShape" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 480)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(100, 480)
+script = ExtResource("3_room_cam")
+room_size = Vector2(3456, 972)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

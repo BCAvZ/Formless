@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://enemies/joy_boss/confetti.gd" id="1_conf"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_conf"]
+radius = 6.0
+
+[node name="Confetti" type="Area2D" groups=["damage"]]
+script = ExtResource("1_conf")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_conf")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-7.0, -3.0, 0.0, -5.0, 7.0, -3.0, 5.0, 0.0, 7.0, 3.0, 0.0, 5.0, -7.0, 3.0, -5.0, 0.0)

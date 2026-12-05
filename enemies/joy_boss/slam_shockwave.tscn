@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://enemies/joy_boss/slam_shockwave.gd" id="1_slam"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slam"]
+size = Vector2(160, 24)
+
+[node name="SlamShockwave" type="Area2D" groups=["damage"]]
+script = ExtResource("1_slam")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_slam")

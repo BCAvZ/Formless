@@ -22,3 +22,5 @@ Thumbs.db
 /exports/
 *.exe
 *.pck
+# Test screenshots
+/tests/shots/

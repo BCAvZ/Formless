@@ -1,0 +1,127 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="3_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="4_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://enemies/joy_boss/joy_boss.tscn" id="8_joy_boss"]
+[ext_resource type="PackedScene" path="res://worlds/still_point.tscn" id="9_still_po"]
+[ext_resource type="Script" path="res://enemies/joy_boss/reward_sequence.gd" id="10_reward_s"]
+[ext_resource type="Script" path="res://worlds/arena_door.gd" id="11_arena_do"]
+[ext_resource type="Script" path="res://worlds/boss_entry_trigger.gd" id="12_boss_ent"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(2504, 60)
+
+[node name="JoyBossArena" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 2304
+offset_bottom = 648
+color = Color(1, 0.92, 0.7, 1)
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, 600)
+collision_layer = 9
+size = Vector2(2368, 120)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-64, -400)
+collision_layer = 9
+size = Vector2(64, 1100)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(2304, -400)
+collision_layer = 9
+size = Vector2(64, 1100)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="PlatformLeft" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(708, 555)
+size = Vector2(120, 12)
+
+[node name="PlatformRight" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1476, 555)
+size = Vector2(120, 12)
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(80, 580)
+script = ExtResource("5_room_ent")
+entry_name = "from_west"
+
+[node name="KillZone" type="Area2D" parent="."]
+position = Vector2(1152, 790)
+script = ExtResource("6_kill_zon")
+
+[node name="KillZoneShape" type="CollisionShape2D" parent="KillZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(80, 580)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(80, 580)
+script = ExtResource("3_room_cam")
+room_size = Vector2(2304, 648)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="JoyBoss" parent="." instance=ExtResource("8_joy_boss")]
+position = Vector2(1152, -200)
+
+[node name="StillPoint" parent="." instance=ExtResource("9_still_po")]
+position = Vector2(1152, 600)
+
+[node name="Door" type="StaticBody2D" parent="."]
+position = Vector2(12, 520)
+script = ExtResource("11_arena_do")
+
+[node name="Visual" type="Polygon2D" parent="Door"]
+color = Color(0.96, 0.69, 0.18, 1)
+polygon = PackedVector2Array(-12, -80, 12, -80, 12, 80, -12, 80)
+
+[node name="Shape" type="CollisionShape2D" parent="Door"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="EntryTrigger" type="Area2D" parent="." node_paths=PackedStringArray("boss", "door")]
+position = Vector2(220, 450)
+script = ExtResource("12_boss_ent")
+boss = NodePath("../JoyBoss")
+door = NodePath("../Door")
+
+[node name="Shape" type="CollisionShape2D" parent="EntryTrigger"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="RewardSequence" type="Node" parent="." node_paths=PackedStringArray("boss", "player", "still_point", "post_boss_music")]
+script = ExtResource("10_reward_s")
+boss = NodePath("../JoyBoss")
+player = NodePath("../Player")
+still_point = NodePath("../StillPoint")
+post_boss_music = NodePath("../PostBossMusic")
+
+[node name="PostBossMusic" type="AudioStreamPlayer" parent="."]

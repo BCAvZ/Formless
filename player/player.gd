@@ -5,10 +5,10 @@ extends CharacterBody2D
 @onready var swipe: Node = $Swipe
 @onready var blob = $PlayerModel
 @onready var hop: Node = $Hop
+@onready var legs: Node = $Legs
 
 # --- Movement constants ---
 const SPEED = 200.0
-const JUMP_VELOCITY = -450.0
 const GRAVITY = 1200.0
 
 # --- Variable declarations ---
@@ -17,10 +17,14 @@ var is_dead := false
 var last_safe_position: Vector2 = Vector2.ZERO
 var facing := 1  # +1 right, -1 left
 
-# --- Hug lock state ---
-# When non-null, the player's movement is locked by another node (e.g. a Hugger).
-# The locked branch in _physics_process gates input until the player breaks free.
+# --- Lock state ---
+# When non-null, the player's movement is locked by another node.
+# Two kinds of lock:
+#   breakable  (Hugger) — Hop/Swipe still run and pressing them breaks free.
+#   unbreakable (boss cinematic, still point) — no abilities at all until
+#                the locker calls unlock_movement().
 var locked_by: Node = null
+var lock_breakable := true
 
 
 func _ready() -> void:
@@ -46,14 +50,18 @@ func _ready() -> void:
 
 
 func _on_swipe_fired() -> void:
-	if locked_by != null:
-		locked_by.release_and_fade()
-		unlock_movement()
+	_try_break_lock()
 
 func _on_hop_fired() -> void:
-	if locked_by != null:
+	_try_break_lock()
+
+func _try_break_lock() -> void:
+	# Only grab-style lockers (they have release_and_fade) can be escaped.
+	if locked_by == null or not lock_breakable:
+		return
+	if locked_by.has_method("release_and_fade"):
 		locked_by.release_and_fade()
-		unlock_movement()
+	unlock_movement()
 
 func recover_from_fall() -> void:
 	# Called by KillZone areas when the player falls into a pit.
@@ -65,15 +73,17 @@ func recover_from_fall() -> void:
 		velocity = Vector2.ZERO
 
 
-# --- Public API: called by Hugger (or any future grab-style enemy) ---
+# --- Public API: called by Hugger, boss cinematic, still point ---
 
-func lock_movement(by: Node) -> void:
+func lock_movement(by: Node, breakable: bool = true) -> void:
 	locked_by = by
+	lock_breakable = breakable
 	velocity = Vector2.ZERO
 
 
 func unlock_movement() -> void:
 	locked_by = null
+	lock_breakable = true
 	hop.was_on_floor = false  # reset so hop re-syncs next frame
 
 
@@ -94,14 +104,16 @@ func _physics_process(delta: float) -> void:
 		get_tree().reload_current_scene()
 		return
 
-	# --- Locked branch: only gravity + Swipe input processed ---
-	# The player is held by something (Hugger). Gravity still applies so they
-	# stay grounded; Swipe input is allowed so the player can break free.
+	# --- Locked branch: gravity always; abilities only if the lock is breakable ---
+	# Hugger lock: Swipe/Hop input is allowed so the player can break free.
+	# Cinematic lock: nothing — the blob just stands there.
 	if locked_by != null:
 		if not is_on_floor():
 			velocity.y += GRAVITY * delta
-		swipe.update(delta)
-		hop.update(delta)
+		velocity.x = 0
+		if lock_breakable:
+			swipe.update(delta)
+			hop.update(delta)
 		move_and_slide()
 		was_on_floor = is_on_floor()
 		return
@@ -119,15 +131,21 @@ func _physics_process(delta: float) -> void:
 
 	# --- Swipe ---
 	swipe.update(delta)
-	
-	# --- Hop ---
+
+	# --- Hop (silent once Legs is unlocked) ---
 	hop.update(delta)
+
+	# --- Legs (silent until unlocked) ---
+	legs.update(delta)
 
 	# --- Horizontal movement ---
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction != 0:
 		facing = int(sign(direction))
 	velocity.x = direction * SPEED
+	# Crouched for a charged Legs jump: stay put.
+	if legs.is_charging:
+		velocity.x = 0
 
 	# --- Store floor state (must be BEFORE move_and_slide) ---
 	was_on_floor = is_on_floor()
