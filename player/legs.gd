@@ -22,6 +22,11 @@ const CHARGE_TIME = 0.6          # seconds to reach full charge
 const CHARGED_VELOCITY = 735.0   # ≈ 225px peak — ~2× the normal jump
 const DUST_THRESHOLD = 0.8       # charge fraction needed for the dust burst
 const BODY_LIFT = 8.0            # how far the body sits up once it has legs
+# Ledge mantle (Silksong's quick climb): if a jump falls just short of a ledge
+# while pushing into the wall, the blob pulls itself up and over.
+const MANTLE_HEIGHT = 36.0       # how far below the ledge top we can still catch it
+const MANTLE_STEP = 4.0
+const MANTLE_RISE_LIMIT = -140.0 # don't mantle while still rising fast
 
 # --- Refs (wired in editor) ---
 @export var body: CharacterBody2D
@@ -40,6 +45,7 @@ var is_charging := false              # player.gd reads this to stop walking
 var _charge := 0.0
 var _charged_air := false             # true while airborne from a charged launch
 var _model_base_y := 0.0
+var _just_launched := false
 
 
 func _ready() -> void:
@@ -87,7 +93,12 @@ func update(delta: float) -> void:
 		else:
 			_charge = minf(_charge + delta, CHARGE_TIME)
 			squash_stretch.on_charge(_charge / CHARGE_TIME)
-		was_on_floor = on_floor
+		_end_frame(on_floor)
+		return
+
+	# --- Ledge mantle ---
+	if not on_floor and _try_mantle():
+		_end_frame(on_floor)
 		return
 
 	# --- Coyote time: a moment of grace after walking off a ledge ---
@@ -110,13 +121,45 @@ func update(delta: float) -> void:
 	if Input.is_action_just_released("hop") and body.velocity.y < 0 and not _charged_air:
 		body.velocity.y *= JUMP_CUT
 
-	was_on_floor = on_floor
+	_end_frame(on_floor)
+
+
+# Floor bookkeeping for coyote time. Skipped on the frame we launch a jump:
+# we left the ground on purpose, so coyote time must not re-arm (that
+# allowed a sneaky double jump).
+func _end_frame(on_floor: bool) -> void:
+	if not _just_launched:
+		was_on_floor = on_floor
+	_just_launched = false
+
+
+func _try_mantle() -> bool:
+	var dir := Input.get_axis("ui_left", "ui_right")
+	if dir == 0 or not body.is_on_wall() or body.velocity.y < MANTLE_RISE_LIMIT:
+		return false
+	var side := Vector2(signf(dir) * 18.0, 0)
+	# Is there really a wall in the way right now?
+	if not body.test_move(body.global_transform, side):
+		return false
+	# Find the smallest lift that clears the wall.
+	var h := MANTLE_STEP
+	while h <= MANTLE_HEIGHT:
+		var lifted := body.global_transform.translated(Vector2(0, -h))
+		if not body.test_move(body.global_transform, Vector2(0, -h)) and not body.test_move(lifted, side):
+			body.global_position += Vector2(side.x * 0.6, -h - 1.0)
+			body.velocity = Vector2(dir * 200.0, 0)
+			squash_stretch.on_land()
+			return true
+		h += MANTLE_STEP
+	return false
 
 
 func _launch(speed: float) -> void:
 	body.velocity.y = -speed
 	buffer_timer = 0.0
 	coyote_timer = 0.0
+	was_on_floor = false
+	_just_launched = true
 	squash_stretch.on_jump()
 	fired.emit()
 

@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://dqkciw7hdjlfr" path="res://player/hurtbox.gd" id="5_qjkh3"]
 [ext_resource type="Script" uid="uid://cwdshpsycrn2v" path="res://player/hop.gd" id="6_g6k8r"]
 [ext_resource type="Script" path="res://player/legs.gd" id="7_legs"]
+[ext_resource type="Script" path="res://player/air.gd" id="8_air"]
+[ext_resource type="Script" path="res://player/buoyant.gd" id="9_buoy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
 radius = 20.0
@@ -62,3 +64,12 @@ squash_stretch = NodePath("../SquashStretch")
 leg_left = NodePath("../LegLeft")
 leg_right = NodePath("../LegRight")
 body_model = NodePath("../PlayerModel")
+
+[node name="Air" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("8_air")
+body = NodePath("..")
+
+[node name="Buoyant" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch")]
+script = ExtResource("9_buoy")
+body = NodePath("..")
+squash_stretch = NodePath("../SquashStretch")

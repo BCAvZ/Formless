@@ -37,5 +37,9 @@ func update(delta: float) -> void:
 		coyote_timer  = 0.0
 		squash_stretch.on_jump()
 		emit_signal("fired")
+		# Jumped on purpose — skip the floor bookkeeping this frame so
+		# coyote time doesn't re-arm (that allowed a sneaky double hop).
+		was_on_floor = false
+		return
 
 	was_on_floor = body.is_on_floor()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -8,8 +8,9 @@
 [ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
 [ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
 [ext_resource type="Script" path="res://worlds/joy/cave_entrance.gd" id="8_cave_ent"]
-[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="9_pickup"]
-[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="10_breakabl"]
+[ext_resource type="PackedScene" path="res://worlds/common/glyph.tscn" id="9_glyph"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="10_pickup"]
+[ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="11_breakabl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(26, 60)
@@ -102,6 +103,26 @@ size = Vector2(100, 12)
 position = Vector2(700, 411)
 size = Vector2(100, 12)
 
+[node name="G1" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(400, 410)
+size = Vector2(70, 12)
+
+[node name="G2" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(270, 362)
+size = Vector2(60, 12)
+
+[node name="G3" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(140, 314)
+size = Vector2(60, 12)
+
+[node name="G4" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(32, 268)
+size = Vector2(58, 12)
+
+[node name="Feather" parent="Pickups" instance=ExtResource("9_glyph")]
+position = Vector2(62, 240)
+ability_name = "feather"
+
 [node name="CaveLedge" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(32, 781)
 size = Vector2(228, 12)
@@ -110,45 +131,45 @@ size = Vector2(228, 12)
 position = Vector2(850, 371)
 size = Vector2(302, 12)
 
-[node name="Frag1" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag1" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(200, 851)
 kind = 0
 pickup_id = "r03_frag_1"
 
-[node name="Frag2" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag2" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(360, 801)
 kind = 0
 pickup_id = "r03_frag_2"
 
-[node name="Frag3" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag3" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(600, 616)
 kind = 0
 pickup_id = "r03_frag_3"
 
-[node name="Frag4" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag4" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(905, 526)
 kind = 0
 pickup_id = "r03_frag_4"
 
-[node name="Frag5" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Frag5" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(590, 436)
 kind = 0
 pickup_id = "r03_frag_5"
 
-[node name="Med1" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Med1" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(380, 711)
 kind = 1
 pickup_id = "r03_med_1"
 
-[node name="Heal1" parent="Pickups" instance=ExtResource("9_pickup")]
+[node name="Heal1" parent="Pickups" instance=ExtResource("10_pickup")]
 position = Vector2(1060, 351)
 kind = 3
 pickup_id = "r03_heal_1"
 
-[node name="Block1" parent="Breakables" instance=ExtResource("10_breakabl")]
+[node name="Block1" parent="Breakables" instance=ExtResource("11_breakabl")]
 position = Vector2(1000, 355)
 
-[node name="Block2" parent="Breakables" instance=ExtResource("10_breakabl")]
+[node name="Block2" parent="Breakables" instance=ExtResource("11_breakabl")]
 position = Vector2(1000, 323)
 
 [node name="ToGarden" type="Area2D" parent="Transitions"]
