@@ -41,11 +41,14 @@ size = Vector2(32, 900)
 one_way = false
 color = Color(0.91, 0.635, 0.2, 1)
 
-[node name="Bump" parent="Level" instance=ExtResource("2_platform")]
-position = Vector2(520, 530)
-size = Vector2(60, 30)
-one_way = false
+[node name="Bump" type="StaticBody2D" parent="Level"]
+
+[node name="Shape" type="CollisionPolygon2D" parent="Level/Bump"]
+polygon = PackedVector2Array(500, 560, 510, 552.235, 520, 545, 530, 538.787, 540, 534.019, 550, 531.022, 560, 530, 570, 531.022, 580, 534.019, 590, 538.787, 600, 545, 610, 552.235, 620, 560, 620, 564, 500, 564)
+
+[node name="Visual" type="Polygon2D" parent="Level/Bump"]
 color = Color(0.91, 0.635, 0.2, 1)
+polygon = PackedVector2Array(500, 560, 510, 552.235, 520, 545, 530, 538.787, 540, 534.019, 550, 531.022, 560, 530, 570, 531.022, 580, 534.019, 590, 538.787, 600, 545, 610, 552.235, 620, 560, 620, 564, 500, 564)
 
 [node name="Frag1" parent="Pickups" instance=ExtResource("7_pickup")]
 position = Vector2(330, 540)

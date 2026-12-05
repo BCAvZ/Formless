@@ -58,9 +58,7 @@ color = Color(0.91, 0.635, 0.2, 1)
 
 [node name="CacheShelf" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(1930, 515)
-size = Vector2(90, 45)
-one_way = false
-color = Color(0.91, 0.635, 0.2, 1)
+size = Vector2(90, 12)
 
 [node name="Cache1" parent="Pickups" instance=ExtResource("8_pickup")]
 position = Vector2(1975, 490)
