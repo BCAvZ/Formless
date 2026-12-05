@@ -14,7 +14,13 @@ games.
 The generator script is the source for the art: change a colour or shape there,
 re-run `python3 tools/generate_art.py` (or `generate_fear_art.py`), and Godot re-imports the SVGs.
 
-Fonts: Godot's built-in default font only. Audio: none yet.
+Fonts: Godot's built-in default font only.
+
+**Audio** (`audio/music/*.ogg`, `audio/sfx/*.ogg`): every track and sound is
+synthesized from scratch (oscillators, envelopes, filtered noise, a simple
+convolution reverb) by `tools/generate_audio.py`, written for this project
+with AI assistance (Claude). No samples, loops or third-party audio of any
+kind. Re-run the script to regenerate.
 
 Movement feel takes inspiration from Hollow Knight: Silksong (acceleration,
 apex hang, ledge mantle, cloak drift). That's game-design inspiration only:

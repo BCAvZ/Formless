@@ -34,6 +34,7 @@ func open(instant: bool = false) -> void:
 	if instant:
 		position.y -= size.y
 		return
+	Audio.sfx("door", 0.05, -3.0)
 	var t := create_tween()
 	t.tween_property(self, "position:y", position.y - size.y, open_time).set_ease(Tween.EASE_OUT)
 

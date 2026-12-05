@@ -63,6 +63,14 @@ Each verb only works once the blob has learned it.
 - **Persistence:** Autoloads for cross-scene state (ability unlocks, world progress)
 - **Scene references:** `@export var: PackedScene` wired in editor — no hardcoded `preload()` paths
 
+## Sound & settings
+
+Music and sound effects are original and synthesized (`tools/generate_audio.py`). Each world has its own track and boss track. The pause menu has music/sound volume and fullscreen, saved between sessions.
+
+## Building a release
+
+`export_presets.cfg` has Windows, Linux and Web presets (tests and tools are excluded). In the editor: *Project → Export…* (install the export templates once when Godot asks), pick a preset, *Export Project*.
+
 ## Running locally
 
 1. Clone the repo

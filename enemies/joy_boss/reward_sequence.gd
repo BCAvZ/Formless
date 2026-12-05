@@ -89,12 +89,14 @@ func _return_control() -> void:
 
 
 func _kill_music_immediately() -> void:
-	# Hard cut, not a fade. Any AudioStreamPlayer in the "music" group stops.
-	# (No music exists yet — this is ready for when it does.)
+	# Hard cut, not a fade.
+	Audio.stop_music(0.0)
+	Audio.sfx("boss_hit", 0.0)
 	get_tree().call_group("music", "stop")
 
 
 func _fade_in_post_boss_music() -> void:
+	Audio.world_music()       # the world's calm track comes back
 	if post_boss_music == null or post_boss_music.stream == null:
 		return
 	post_boss_music.volume_db = -40

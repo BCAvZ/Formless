@@ -1,6 +1,7 @@
 # ui/pause_menu.gd
 # Autoload "PauseMenu". Esc (or Start on a gamepad) pauses gameplay and shows
-# three choices: Resume, Restart room, Quit to title.
+# three choices: Resume, Restart room, Quit to title — plus settings:
+# music volume, sound volume, fullscreen (kept by the Audio autoload).
 # Built in code so there's no scene to keep in sync.
 extends CanvasLayer
 
@@ -48,6 +49,38 @@ func _build() -> void:
 		b.custom_minimum_size = Vector2(260, 40)
 		box.add_child(b)
 		_buttons.append(b)
+		b.focus_entered.connect(func(): Audio.sfx("ui_move", 0.0))
+
+	# --- Settings (arrow keys / stick left-right change a slider) ---
+	box.add_child(_slider("music", Audio.music_volume, Audio.set_music_volume))
+	box.add_child(_slider("sound", Audio.sfx_volume, func(v):
+		Audio.set_sfx_volume(v)
+		Audio.sfx("ui_select", 0.0)))
+	var fs := CheckButton.new()
+	fs.text = "fullscreen"
+	fs.button_pressed = Audio.fullscreen
+	fs.toggled.connect(Audio.set_fullscreen)
+	box.add_child(fs)
+
+
+# A labelled 0–100% slider row.
+func _slider(label_text: String, value: float, on_change: Callable) -> Control:
+	var row := HBoxContainer.new()
+	var l := Label.new()
+	l.text = label_text
+	l.custom_minimum_size = Vector2(70, 0)
+	l.add_theme_color_override("font_color", Color("#D9CCF7"))
+	row.add_child(l)
+	var sl := HSlider.new()
+	sl.min_value = 0.0
+	sl.max_value = 1.0
+	sl.step = 0.1
+	sl.value = value
+	sl.custom_minimum_size = Vector2(180, 24)
+	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sl.value_changed.connect(on_change)
+	row.add_child(sl)
+	return row
 
 
 func _unhandled_input(event: InputEvent) -> void:
