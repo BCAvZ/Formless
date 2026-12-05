@@ -36,6 +36,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if target and is_instance_valid(target):
 		global_position = target.global_position
+		if not is_nan(_locked_x):
+			global_position.x = _locked_x
 	if _first_frame:
 		# RoomEntry may have just moved the player — snap instead of panning.
 		_first_frame = false
@@ -46,6 +48,18 @@ func _process(delta: float) -> void:
 		offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake_strength
 	else:
 		offset = Vector2.ZERO
+
+
+# Stop following the player sideways and hold the view centred on world x.
+# Used by encounters that pin the camera (the Specter).
+var _locked_x := NAN
+
+func lock_x(world_x: float) -> void:
+	_locked_x = world_x
+
+
+func unlock_x() -> void:
+	_locked_x = NAN
 
 
 func shake(strength: float, duration: float) -> void:

@@ -7,7 +7,6 @@ size = Vector2(60, 40)
 
 [node name="StillPoint" type="Area2D"]
 script = ExtResource("1_still")
-return_scene = "res://ui/title_screen.tscn"
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -20)

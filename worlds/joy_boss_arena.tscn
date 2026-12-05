@@ -90,6 +90,9 @@ position = Vector2(1152, -200)
 
 [node name="StillPoint" parent="." instance=ExtResource("9_still_po")]
 position = Vector2(1152, 600)
+mode = 1
+start_hidden = true
+next_scene = "res://ui/title_screen.tscn"
 
 [node name="Door" type="StaticBody2D" parent="."]
 position = Vector2(12, 520)

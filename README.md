@@ -36,7 +36,7 @@ Files are grouped by feature, not by type. See `MetriodDreamiaArchitecture.html`
 
 ## Controls
 
-Arrows move · A = Hop (Legs: jump, hold for height) · Down + A = charged Legs jump · X = Swipe · Esc = restart room
+Arrows move · A = Hop (Legs: jump, hold for height) · Down + A = charged Legs jump · hold Down in the air = fast-fall · X = Swipe · Esc = pause. Gamepad: A jump, X Swipe, Start pause.
 
 ## Tech
 

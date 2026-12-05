@@ -111,7 +111,6 @@ size = Vector2(60, 40)
 
 [node name="StillPoint" type="Area2D"]
 script = ExtResource("1_still")
-return_scene = "res://ui/title_screen.tscn"
 
 [node name="Shape" type="CollisionShape2D" parent="."]
 position = Vector2(0, -20)
@@ -191,6 +190,10 @@ class Room:
     def glyph(self, name, ability, x, y, parent="Pickups"):
         gid = self.need("PackedScene", "res://worlds/common/glyph.tscn")
         self.node(f'[node name="{name}" parent="{parent}" instance=ExtResource("{gid}")]\nposition = {v(x, y)}\nability_name = "{ability}"\n')
+
+    def still_point(self, name, x, floor_y, extra=""):
+        sid = self.need("PackedScene", "res://worlds/still_point.tscn")
+        self.node(f'[node name="{name}" parent="." instance=ExtResource("{sid}")]\nposition = {v(x, floor_y)}\n{extra}')
 
     def block(self, name, x, y, parent="Breakables"):
         bid = self.need("PackedScene", "res://worlds/joy/breakable_block.tscn")
@@ -340,6 +343,9 @@ def room3(r):
     r.entry("From_West", 110, F - 20)
     r.entry("From_East", 1100, 351, face_left=True)
     r.entry("From_Specter_Cave", 110, 761)
+    # Mid-world rest: heals and saves. Continue resumes at From_Still_Point.
+    r.still_point("StillPoint", 700, F)
+    r.entry("From_Still_Point", 790, F - 20)
     r.killzone(-100, 1040, W + 200, 60)
 
 def cave_nodes(r):
@@ -363,30 +369,77 @@ r = Room("Room03Climb", "worlds/joy/room_03_climb.tscn", 1152, 972, JOY_BG)
 r.write([], (110, 896), room3, cave_nodes(r))
 
 # ---------------------------------------------------------------- Room 4
+# The Hollow (MetriodDreamiaSpecterImpl.html). Entry lower-right from Room 3.
+# Walking left: the palette drains (T1, T2). In the left third the encounter
+# trigger fires (T3). The Specter rises between the blob and the way back;
+# the only other way out is the upper-left ledge — which needs a Hop.
 def room4(r):
     F = 560
     r.ground("Floor", -32, F, 2368, 120, parent="Level")
-    r.ground("WallLeft", -32, -200, 32, 900, parent="Level")
+    r.ground("WallLeftLow", -32, 400, 32, 160, parent="Level")
+    r.ground("WallLeftHigh", -32, -200, 32, 520, parent="Level")
     r.platform("CacheShelf", 1930, F - 45, 90, 12, parent="Level")
     r.pickup("cache", "r04_cache_1", 1975, F - 70)
+    # Upper exit: a ledge 80px up, reachable only by Hopping off the ramp.
+    r.platform("UpperExit", 0, F - 80, 200, 12, parent="Level")
+    r.mound("Ramp", 200, F, 140, 26)
+    r.poly("ExitMouth", [(0, 400), (26, 392), (40, 420), (40, 480), (0, 480)], (0.3, 0.22, 0.18, 1), parent="Level")
+    # (No transition here on purpose: the ledge looks like an exit, but Fear
+    # doesn't let you leave that way. Standing on it just means the Specter
+    # comes to you.)
     # Ceiling pressing down as you go deeper — claustrophobic by Joy standards.
-    r.poly("Ceiling", [(0, 0), (2304, 0), (2304, 120), (1600, 170), (900, 260), (300, 330), (0, 340)],
+    r.poly("Ceiling", [(0, 0), (2304, 0), (2304, 120), (1600, 170), (900, 250), (300, 300), (0, 310)],
            (0.55, 0.42, 0.3, 1), parent="Level")
+    for i, x in enumerate([500, 1050, 1500, 1950]):
+        r.poly(f"Stalactite{i+1}", [(x - 22, 140 + i * 8 + (300 - x / 8)), (x + 22, 140 + i * 8 + (300 - x / 8)), (x + 2, 230 + i * 8 + (300 - x / 8))],
+               (0.5, 0.38, 0.27, 1), parent="Level")
     tt = r.need("Script", "res://worlds/common/tint_trigger.gd")
-    for i, (x, c) in enumerate([(1700, (0.88, 0.86, 0.84, 1)), (1100, (0.7, 0.69, 0.72, 1)), (500, (0.52, 0.52, 0.58, 1))]):
+    for i, (x, c) in enumerate([(1700, (0.85, 0.83, 0.8, 1)), (1100, (0.66, 0.65, 0.68, 1))]):
         sid = r.sub_rect(40, 300)
         r.node(f'[node name="Desaturate{i+1}" type="Area2D" parent="Triggers" node_paths=PackedStringArray("canvas_modulate")]\n'
                f'position = Vector2({x}, {F - 150})\nscript = ExtResource("{tt}")\ncanvas_modulate = NodePath("../../Gloom")\n'
                f'target_color = {col(c)}\nfade_time = 2.0\n')
         r.node(f'[node name="Shape" type="CollisionShape2D" parent="Triggers/Desaturate{i+1}"]\nshape = SubResource("{sid}")\n')
-    r.node('[node name="SpecterEncounterStub" type="Marker2D" parent="."]\nposition = Vector2(260, 540)\n'
-           'editor_description = "Session 11: the Specter encounter coordinator goes here (see MetriodDreamiaSpecterImpl.html). On resolve it calls WorldState.seal_specter_cave() and sends the player back to Room 3 via from_specter_cave."\n')
     r.transition("ToClimb", 2284, F - 160, 40, 160, R + "room_03_climb.tscn", "from_specter_cave")
     r.entry("From_East", 2220, F - 20, face_left=True)
+
+def specter_nodes(r):
+    F = 560
+    enc = r.need("Script", "res://worlds/joy/specter_encounter.gd")
+    tb = r.need("Texture2D", "res://art/enemies/specter_body.svg")
+    th = r.need("Texture2D", "res://art/enemies/specter_head.svg")
+    tc = r.need("Texture2D", "res://art/enemies/specter_claw.svg")
+    trig = r.sub_rect(40, 300); run = r.sub_rect(400, 300); eng = r.sub_rect(160, 300); seal = r.sub_rect(30, 400)
+    return [
+        # The Specter: root at its feet so scaling keeps it standing on the floor.
+        f'[node name="Specter" type="Node2D" parent="."]\nposition = Vector2(880, {F})\n',
+        '[node name="Figure" type="Node2D" parent="Specter"]\nposition = Vector2(0, -130)\n',
+        f'[node name="Body" type="Sprite2D" parent="Specter/Figure"]\nposition = Vector2(0, 60)\ntexture = ExtResource("{tb}")\n',
+        f'[node name="ClawBack" type="Sprite2D" parent="Specter/Figure"]\nposition = Vector2(10, 46)\ntexture = ExtResource("{tc}")\noffset = Vector2(-31, 0)\nflip_h = true\n',
+        f'[node name="ClawFront" type="Sprite2D" parent="Specter/Figure"]\nposition = Vector2(-16, 52)\ntexture = ExtResource("{tc}")\noffset = Vector2(-31, 0)\nflip_h = true\n',
+        '[node name="Head" type="Node2D" parent="Specter/Figure"]\n',
+        f'[node name="Sprite" type="Sprite2D" parent="Specter/Figure/Head"]\nposition = Vector2(0, -22)\ntexture = ExtResource("{th}")\n',
+        f'[node name="EncounterTrigger" type="Area2D" parent="Triggers"]\nposition = Vector2(760, {F - 150})\n',
+        f'[node name="Shape" type="CollisionShape2D" parent="Triggers/EncounterTrigger"]\nshape = SubResource("{trig}")\n',
+        f'[node name="RunZone" type="Area2D" parent="Triggers"]\nposition = Vector2(200, {F - 150})\n',
+        f'[node name="Shape" type="CollisionShape2D" parent="Triggers/RunZone"]\nshape = SubResource("{run}")\n',
+        f'[node name="EngageZone" type="Area2D" parent="Triggers"]\nposition = Vector2(840, {F - 150})\n',
+        f'[node name="Shape" type="CollisionShape2D" parent="Triggers/EngageZone"]\nshape = SubResource("{eng}")\n',
+        f'[node name="EntrySeal" type="StaticBody2D" parent="."]\nposition = Vector2(975, {F - 200})\n',
+        '[node name="Visual" type="Polygon2D" parent="EntrySeal"]\ncolor = Color(0.17, 0.13, 0.25, 1)\n'
+        'polygon = PackedVector2Array(-15, -200, 15, -200, 15, 200, -15, 200)\n',
+        f'[node name="Shape" type="CollisionShape2D" parent="EntrySeal"]\nshape = SubResource("{seal}")\n',
+        f'[node name="SpecterEncounter" type="Node" parent="." node_paths=PackedStringArray("specter", "head", "claws", "encounter_trigger", "run_zone", "engage_zone", "entry_seal", "gloom")]\n'
+        f'script = ExtResource("{enc}")\nspecter = NodePath("../Specter")\nhead = NodePath("../Specter/Figure/Head")\n'
+        'claws = [NodePath("../Specter/Figure/ClawBack"), NodePath("../Specter/Figure/ClawFront")]\n'
+        'encounter_trigger = NodePath("../Triggers/EncounterTrigger")\nrun_zone = NodePath("../Triggers/RunZone")\n'
+        'engage_zone = NodePath("../Triggers/EngageZone")\nentry_seal = NodePath("../EntrySeal")\ngloom = NodePath("../Gloom")\n',
+    ]
+
 r = Room("Room04Hollow", "worlds/joy/room_04_hollow.tscn", 2304, 648, (0.93, 0.86, 0.7, 1))
 r.backdrop = None   # a cave: no sky
 r.write(['[node name="Gloom" type="CanvasModulate" parent="."]\n', '[node name="Triggers" type="Node2D" parent="."]\n'],
-        (2220, 540), room4)
+        (2220, 540), room4, specter_nodes(r))
 
 # ---------------------------------------------------------------- Room 5
 def room5(r):
@@ -499,7 +552,8 @@ door_shape = r.sub_rect(24, 160)
 trig_shape = r.sub_rect(40, 300)
 tail = [
     f'[node name="JoyBoss" parent="." instance=ExtResource("{boss}")]\nposition = Vector2(1152, -200)\n',
-    f'[node name="StillPoint" parent="." instance=ExtResource("{still}")]\nposition = Vector2(1152, 600)\n',
+    f'[node name="StillPoint" parent="." instance=ExtResource("{still}")]\nposition = Vector2(1152, 600)\n'
+    'mode = 1\nstart_hidden = true\nnext_scene = "res://ui/title_screen.tscn"\n',
     f'[node name="Door" type="StaticBody2D" parent="."]\nposition = Vector2(12, 520)\nscript = ExtResource("{door}")\n',
     '[node name="Visual" type="Polygon2D" parent="Door"]\ncolor = Color(0.96, 0.69, 0.18, 1)\n'
     'polygon = PackedVector2Array(-12, -80, 12, -80, 12, 80, -12, 80)\n',

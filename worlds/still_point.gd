@@ -1,30 +1,46 @@
 # worlds/still_point.gd
-# A still point — the blob's resting place. Reusable in all four worlds;
-# only the visual changes. For the demo: a warm pool of light in the Joy
-# boss arena. Resting here ends the demo and returns to the title.
+# A still point — the blob's resting place. Reusable in every world;
+# only the colour changes. Resting heals fully and saves the game.
 #
-# Lifecycle:
-#   hidden (alpha 0, inactive) → reveal() fades it in during the silence beat
-#   → activate() once the player has control again → walk in → rest.
+# Two kinds (pick `mode` in the Inspector):
+#   REST      — mid-world: rest, save, get up again a moment later.
+#               Continue resumes here (at the RoomEntry named `entry_name`).
+#   WORLD_END — the end of a world (after its boss): rest, then the dream
+#               drifts on into the next world (`next_scene`).
+#
+# The boss-arena still point starts hidden; the reward sequence calls
+# reveal() during the silence and activate() when control returns.
 extends Area2D
 
-@export_file("*.tscn") var return_scene := "res://ui/title_screen.tscn"
+enum Mode { REST, WORLD_END }
+
+@export var mode: Mode = Mode.REST
+@export var start_hidden := false
+# REST: which RoomEntry Continue should spawn the blob at (add one next to the pool).
+@export var entry_name := "from_still_point"
+# WORLD_END: where the dream goes next, and which entry to arrive at.
+@export_file("*.tscn") var next_scene := "res://ui/title_screen.tscn"
+@export var next_entry := ""
+@export var color := Color("#FFE49A")
 
 # --- Tuning ---
 const POOL_WIDTH = 70.0
 const POOL_HEIGHT = 10.0
 const SINK_TIME = 1.2
-const FADE_TIME = 1.5
-const HOLD_BLACK = 1.0
-const COLOR = Color("#FFE49A")
+const REST_HOLD = 1.0
+const WORLD_END_FADE = 1.5
+const WORLD_END_HOLD = 1.0
 
-var active := false
+var active := true
 var _resting := false
+var _player_left := true       # REST mode: must step out before resting again
 var _t := 0.0
 
 
 func _ready() -> void:
-	modulate.a = 0.0
+	if start_hidden:
+		modulate.a = 0.0
+		active = false
 
 
 func reveal(duration: float = 1.5) -> void:
@@ -46,37 +62,46 @@ func _physics_process(_delta: float) -> void:
 	# already standing in the pool when it becomes active.
 	if not active or _resting:
 		return
+	var inside := false
 	for body in get_overlapping_bodies():
 		if body.is_in_group("player"):
-			_rest(body)
+			inside = true
+			if _player_left:
+				_rest(body)
 			return
+	if not inside:
+		_player_left = true
 
 
 func _rest(player: Node2D) -> void:
 	_resting = true
+	_player_left = false
 	player.lock_movement(self, false)   # false = can't be broken by Hop/Swipe
 	Health.heal_full()
 
 	# The blob slides to the centre and sinks into the pool.
-	var sink = create_tween().set_parallel(true)
 	# (Only x — gravity keeps the blob on the floor, the squash does the "sinking".)
+	var sink = create_tween().set_parallel(true)
 	sink.tween_property(player, "global_position:x", global_position.x, SINK_TIME)
 	sink.tween_property(player, "scale", Vector2(1.4, 0.4), SINK_TIME)
+	await sink.finished
 
-	# Fade the whole screen to black on a layer above everything (even the HUD).
-	var layer := CanvasLayer.new()
-	layer.layer = 100
-	add_child(layer)
-	var black := ColorRect.new()
-	black.color = Color(0, 0, 0, 0)
-	black.set_anchors_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(black)
+	var room_path := get_tree().current_scene.scene_file_path
+	if mode == Mode.WORLD_END:
+		# Save as if already standing at the start of the next world.
+		SaveGame.save_checkpoint(next_scene, next_entry)
+		await Transition.fade_out(WORLD_END_FADE)
+		await get_tree().create_timer(WORLD_END_HOLD).timeout
+		Transition.go_to(next_scene, next_entry, 0.01, 1.0)
+		return
 
-	var fade = create_tween()
-	fade.tween_interval(SINK_TIME * 0.5)
-	fade.tween_property(black, "color:a", 1.0, FADE_TIME)
-	fade.tween_interval(HOLD_BLACK)
-	fade.tween_callback(func(): get_tree().change_scene_to_file(return_scene))
+	SaveGame.save_checkpoint(room_path, entry_name)
+	await get_tree().create_timer(REST_HOLD).timeout
+	var rise = create_tween()
+	rise.tween_property(player, "scale", Vector2.ONE, 0.3)
+	await rise.finished
+	player.unlock_movement()
+	_resting = false
 
 
 func _draw() -> void:
@@ -88,6 +113,6 @@ func _draw() -> void:
 		for j in range(24):
 			var a := TAU * j / 24.0
 			pts.append(Vector2(cos(a) * POOL_WIDTH * k * pulse, sin(a) * POOL_HEIGHT * k))
-		draw_colored_polygon(pts, Color(COLOR, 0.25 + i * 0.25))
+		draw_colored_polygon(pts, Color(color, 0.25 + i * 0.25))
 	# Soft column of light rising out of it.
-	draw_rect(Rect2(-POOL_WIDTH * 0.4, -60, POOL_WIDTH * 0.8, 60), Color(COLOR, 0.08 * pulse))
+	draw_rect(Rect2(-POOL_WIDTH * 0.4, -60, POOL_WIDTH * 0.8, 60), Color(color, 0.08 * pulse))

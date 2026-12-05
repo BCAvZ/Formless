@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://worlds/common/glyph.tscn" id="10_glyph"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="11_pickup"]
 [ext_resource type="PackedScene" path="res://worlds/joy/breakable_block.tscn" id="12_breakabl"]
+[ext_resource type="PackedScene" path="res://worlds/still_point.tscn" id="13_still_po"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(26, 60)
@@ -199,6 +200,14 @@ face_left = true
 position = Vector2(110, 761)
 script = ExtResource("5_room_ent")
 entry_name = "from_specter_cave"
+
+[node name="StillPoint" parent="." instance=ExtResource("13_still_po")]
+position = Vector2(700, 916)
+
+[node name="From_Still_Point" type="Marker2D" parent="Entries"]
+position = Vector2(790, 896)
+script = ExtResource("5_room_ent")
+entry_name = "from_still_point"
 
 [node name="KillZone" type="Area2D" parent="."]
 position = Vector2(576, 1070)

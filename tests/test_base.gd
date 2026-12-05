@@ -25,6 +25,10 @@ func load_scene(path: String, entry: String = "") -> Node:
 
 
 func reset_game() -> void:
+	SaveGame.save_path = "user://test_save.json"
+	SaveGame.delete_save()
+	Transition.clear()
+	get_tree().paused = false
 	AbilityManager.reset()
 	WorldState.reset()
 	Health.heal_full()

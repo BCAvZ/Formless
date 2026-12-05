@@ -24,6 +24,9 @@ var score: int = 0
 # Set by the Specter encounter (Session 11) once it resolves. Never unset in a run.
 var _specter_cave_sealed := false
 
+# General-purpose one-way flags for later worlds ("charger_done", ...).
+var _flags: Dictionary = {}
+
 # Which RoomEntry the player should spawn at when the next room loads.
 # RoomTransition sets it right before changing scene; RoomEntry reads it in _ready().
 # Empty string = "use wherever the Player node was placed in the editor".
@@ -58,11 +61,44 @@ func is_specter_cave_sealed() -> bool:
 	return _specter_cave_sealed
 
 
+# --- Flags ---
+
+func set_flag(flag_name: String) -> void:
+	_flags[flag_name] = true
+
+
+func has_flag(flag_name: String) -> bool:
+	return _flags.has(flag_name)
+
+
 # --- New game / debug ---
 
 func reset() -> void:
 	_collected.clear()
+	_flags.clear()
 	score = 0
 	_specter_cave_sealed = false
 	next_entry = ""
+	score_changed.emit(score)
+
+
+# --- Save / load ---
+
+func to_save() -> Dictionary:
+	return {
+		"collected": _collected.keys(),
+		"flags": _flags.keys(),
+		"score": score,
+		"specter_cave_sealed": _specter_cave_sealed,
+	}
+
+
+func from_save(data: Dictionary) -> void:
+	reset()
+	for id in data.get("collected", []):
+		_collected[String(id)] = true
+	for f in data.get("flags", []):
+		_flags[String(f)] = true
+	score = int(data.get("score", 0))
+	_specter_cave_sealed = bool(data.get("specter_cave_sealed", false))
 	score_changed.emit(score)
