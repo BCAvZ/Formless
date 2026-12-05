@@ -6,10 +6,17 @@ extends CharacterBody2D
 @onready var blob = $PlayerModel
 @onready var hop: Node = $Hop
 @onready var legs: Node = $Legs
+@onready var air: Node = $Air
+@onready var buoyant: Node = $Buoyant
 
 # --- Movement constants ---
 const SPEED = 200.0
-const GRAVITY = 1200.0
+# Silksong-style snappy control: full speed in ~1/12s, stop in ~1/15s.
+# A touch softer in the air so jumps keep a little momentum.
+const GROUND_ACCEL = 2400.0
+const GROUND_DECEL = 3000.0
+const AIR_ACCEL = 1800.0
+const AIR_DECEL = 1200.0
 
 # --- Variable declarations ---
 var was_on_floor := false
@@ -47,6 +54,7 @@ func _ready() -> void:
 	swipe.fired.connect(_on_swipe_fired)
 	Health.died.connect(_on_died)
 	hop.fired.connect(_on_hop_fired)
+	buoyant.fired.connect(_on_hop_fired)
 
 
 func _on_swipe_fired() -> void:
@@ -108,8 +116,7 @@ func _physics_process(delta: float) -> void:
 	# Hugger lock: Swipe/Hop input is allowed so the player can break free.
 	# Cinematic lock: nothing — the blob just stands there.
 	if locked_by != null:
-		if not is_on_floor():
-			velocity.y += GRAVITY * delta
+		air.apply(delta)
 		velocity.x = 0
 		if lock_breakable:
 			swipe.update(delta)
@@ -118,9 +125,8 @@ func _physics_process(delta: float) -> void:
 		was_on_floor = is_on_floor()
 		return
 
-	# --- Gravity ---
-	if not is_on_floor():
-		velocity.y += GRAVITY * delta
+	# --- Gravity (apex hang, fall cap, fast-fall, Feather drift) ---
+	air.apply(delta)
 
 	# --- Landing detection ---
 	if not was_on_floor and is_on_floor():
@@ -138,14 +144,23 @@ func _physics_process(delta: float) -> void:
 	# --- Legs (silent until unlocked) ---
 	legs.update(delta)
 
+	# --- Buoyant glyph: little second hop near the apex ---
+	buoyant.update(delta)
+
 	# --- Horizontal movement ---
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction != 0:
 		facing = int(sign(direction))
-	velocity.x = direction * SPEED
+	var target_speed: float = direction * SPEED
 	# Crouched for a charged Legs jump: stay put.
 	if legs.is_charging:
-		velocity.x = 0
+		target_speed = 0.0
+	var accel: float
+	if is_on_floor():
+		accel = GROUND_ACCEL if direction != 0 else GROUND_DECEL
+	else:
+		accel = AIR_ACCEL if direction != 0 else AIR_DECEL
+	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
 
 	# --- Store floor state (must be BEFORE move_and_slide) ---
 	was_on_floor = is_on_floor()
