@@ -1,0 +1,81 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="3_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="4_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="7_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(40, 160)
+
+[node name="Room01Wake" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 1152
+offset_bottom = 648
+color = Color(0.98, 0.94, 0.84, 1)
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, 560)
+size = Vector2(1216, 120)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="Bump" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(520, 530)
+size = Vector2(60, 30)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("7_pickup")]
+position = Vector2(330, 540)
+kind = 0
+pickup_id = "r01_frag_1"
+
+[node name="Frag2" parent="Pickups" instance=ExtResource("7_pickup")]
+position = Vector2(800, 540)
+kind = 0
+pickup_id = "r01_frag_2"
+
+[node name="ToGarden" type="Area2D" parent="Transitions"]
+position = Vector2(1152, 480)
+script = ExtResource("4_room_tra")
+target_scene = "res://worlds/joy/room_02_garden.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToGarden"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(1070, 540)
+script = ExtResource("5_room_ent")
+entry_name = "from_east"
+face_left = true
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(90, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(90, 540)
+script = ExtResource("3_room_cam")
+room_size = Vector2(1152, 648)

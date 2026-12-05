@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ecbo7nrtt1oj" path="res://player/shockwave.tscn" id="4_yw30f"]
 [ext_resource type="Script" uid="uid://dqkciw7hdjlfr" path="res://player/hurtbox.gd" id="5_qjkh3"]
 [ext_resource type="Script" uid="uid://cwdshpsycrn2v" path="res://player/hop.gd" id="6_g6k8r"]
+[ext_resource type="Script" path="res://player/legs.gd" id="7_legs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
 radius = 20.0
@@ -18,6 +19,16 @@ script = ExtResource("1_4flbx")
 
 [node name="PlayerHitbox" type="CollisionShape2D" parent="." unique_id=180202402]
 shape = SubResource("CircleShape2D_sh265")
+
+[node name="LegLeft" type="Polygon2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+color = Color(0.66, 0.57, 0.87, 1)
+polygon = PackedVector2Array(-11, 6, -6, 6, -7, 15, -9, 23, -15, 24, -14, 21, -11, 20, -10, 14)
+
+[node name="LegRight" type="Polygon2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+color = Color(0.66, 0.57, 0.87, 1)
+polygon = PackedVector2Array(5, 6, 10, 6, 10, 13, 12, 21, 17, 22, 16, 25, 9, 25, 7, 14)
 
 [node name="PlayerModel" type="Polygon2D" parent="." unique_id=1810115422]
 position = Vector2(1, 2)
@@ -43,3 +54,11 @@ shape = SubResource("CircleShape2D_yw30f")
 script = ExtResource("6_g6k8r")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
+
+[node name="Legs" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "leg_left", "leg_right", "body_model")]
+script = ExtResource("7_legs")
+body = NodePath("..")
+squash_stretch = NodePath("../SquashStretch")
+leg_left = NodePath("../LegLeft")
+leg_right = NodePath("../LegRight")
+body_model = NodePath("../PlayerModel")

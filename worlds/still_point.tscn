@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://worlds/still_point.gd" id="1_still"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_still"]
+size = Vector2(60, 40)
+
+[node name="StillPoint" type="Area2D"]
+script = ExtResource("1_still")
+return_scene = "res://ui/title_screen.tscn"
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_still")
