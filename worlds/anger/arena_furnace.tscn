@@ -87,7 +87,7 @@ floor_y = 600.0
 position = Vector2(640, 600)
 mode = 1
 start_hidden = true
-next_scene = "res://ui/title_screen.tscn"
+next_scene = "res://worlds/sadness/room_s1_shore.tscn"
 color = Color(1, 0.6, 0.35, 1)
 
 [node name="Door" type="StaticBody2D" parent="."]

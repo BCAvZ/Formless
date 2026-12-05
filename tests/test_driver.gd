@@ -22,7 +22,12 @@ func _ready() -> void:
 	for f in files:
 		if not f.ends_with(".gd"):
 			continue
-		var suite: TestBase = load(SUITES_DIR + f).new()
+		var script = load(SUITES_DIR + f)
+		if script == null or not script.can_instantiate():
+			all_failures.append("%s: suite failed to load (parse error?)" % f)
+			print("BROKEN SUITE ", f)
+			continue
+		var suite: TestBase = script.new()
 		add_child(suite)
 		for m in suite.get_method_list():
 			var mname: String = m["name"]

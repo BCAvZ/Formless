@@ -21,6 +21,7 @@ const BUFFER_TIME = 0.1
 const CHARGE_TIME = 0.6          # seconds to reach full charge
 const CHARGED_VELOCITY = 735.0   # ≈ 225px peak — ~2× the normal jump
 const DUST_THRESHOLD = 0.8       # charge fraction needed for the dust burst
+const CHARGE_AIR_GRACE = 0.1     # seconds off the ground before a charge cancels
 const BODY_LIFT = 6.0            # how far the body sits up once it has legs
 # Ledge mantle (Silksong's quick climb): if a jump falls just short of a ledge
 # while pushing into the wall, the blob pulls itself up and over.
@@ -43,6 +44,7 @@ var was_on_floor := false
 var is_charging := false              # player.gd reads this to stop walking
 var _charge := 0.0
 var _charged_air := false             # true while airborne from a charged launch
+var _charge_air := 0.0
 var _model_base_y := 0.0
 var _just_launched := false
 
@@ -74,10 +76,14 @@ func update(delta: float) -> void:
 	if on_floor and Input.is_action_pressed("ui_down") and Input.is_action_just_pressed("hop"):
 		is_charging = true
 		_charge = 0.0
+		_charge_air = 0.0
 		buffer_timer = 0.0
 
 	if is_charging:
-		if not on_floor:
+		# The crouch squashes the collider, so the floor contact can flicker
+		# for a frame; only cancel if we've really been airborne a moment.
+		_charge_air = 0.0 if on_floor else _charge_air + delta
+		if _charge_air > CHARGE_AIR_GRACE:
 			# Fell off a ledge mid-charge — cancel.
 			is_charging = false
 		elif Input.is_action_just_released("hop"):
