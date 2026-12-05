@@ -19,6 +19,10 @@
 [ext_resource type="Script" path="res://player/head.gd" id="18_head"]
 [ext_resource type="Texture2D" path="res://art/player/blob_head.svg" id="19_headtex"]
 [ext_resource type="Script" path="res://player/buoyant.gd" id="9_buoy"]
+[ext_resource type="Script" path="res://player/unmake.gd" id="20_unmake"]
+[ext_resource type="Script" path="res://player/stillness.gd" id="21_still"]
+[ext_resource type="Script" path="res://player/voice.gd" id="22_voice"]
+[ext_resource type="Texture2D" path="res://art/player/blob_mouth.svg" id="23_mouth"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
 radius = 20.0
@@ -48,6 +52,10 @@ texture = ExtResource("10_body")
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -12)
 texture = ExtResource("19_headtex")
+
+[node name="MouthModel" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("23_mouth")
 
 [node name="SquashStretch" type="Node" parent="." unique_id=262868716]
 script = ExtResource("2_onrkg")
@@ -113,3 +121,16 @@ echo_scene = ExtResource("17_echo")
 script = ExtResource("18_head")
 head_model = NodePath("../HeadModel")
 body_model = NodePath("../PlayerModel")
+
+[node name="Unmake" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("20_unmake")
+body = NodePath("..")
+
+[node name="Stillness" type="Node" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("21_still")
+body = NodePath("..")
+
+[node name="Voice" type="Node" parent="." node_paths=PackedStringArray("body", "mouth_model")]
+script = ExtResource("22_voice")
+body = NodePath("..")
+mouth_model = NodePath("../MouthModel")

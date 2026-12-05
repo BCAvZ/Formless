@@ -1,0 +1,115 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://worlds/fear/fear_backdrop.tscn" id="7_fear_bac"]
+[ext_resource type="PackedScene" path="res://worlds/fear/platform_fear.tscn" id="8_platform"]
+[ext_resource type="PackedScene" path="res://worlds/fear/gaze_barrier.tscn" id="9_gaze_bar"]
+[ext_resource type="PackedScene" path="res://enemies/watcher/watcher.tscn" id="10_watcher"]
+[ext_resource type="PackedScene" path="res://worlds/common/hazard.tscn" id="11_hazard"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="12_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(40, 160)
+
+[node name="RoomF2Watcher" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("7_fear_bac")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, 560)
+size = Vector2(1664, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+
+[node name="Ceiling" parent="Level" instance=ExtResource("8_platform")]
+position = Vector2(-32, -200)
+size = Vector2(1664, 420)
+one_way = false
+
+[node name="Barrier" parent="Level" instance=ExtResource("9_gaze_bar")]
+position = Vector2(880, 220)
+size = Vector2(40, 340)
+
+[node name="Watcher" parent="Enemies" instance=ExtResource("10_watcher")]
+position = Vector2(900, 560)
+near_x = -150.0
+far_x = 150.0
+
+[node name="Spikes" parent="Level" instance=ExtResource("11_hazard")]
+position = Vector2(1140, 538)
+size = Vector2(160, 22)
+hot = false
+seen = true
+
+[node name="Heal1" parent="Pickups" instance=ExtResource("12_pickup")]
+position = Vector2(1450, 538)
+kind = 3
+pickup_id = "f2_heal_1"
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("12_pickup")]
+position = Vector2(400, 540)
+kind = 0
+pickup_id = "f2_frag_1"
+
+[node name="ToThreshold" type="Area2D" parent="Transitions"]
+position = Vector2(10, 480)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/fear/room_f1_threshold.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToThreshold"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ToStair" type="Area2D" parent="Transitions"]
+position = Vector2(1600, 480)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/fear/room_f3_stair.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToStair"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(100, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(1530, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_east"
+face_left = true
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(100, 540)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1600, 648)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]

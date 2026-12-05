@@ -88,7 +88,7 @@ water = NodePath("../Water")
 position = Vector2(640, 600)
 mode = 1
 start_hidden = true
-next_scene = "res://ui/title_screen.tscn"
+next_scene = "res://worlds/fear/room_f1_threshold.tscn"
 color = Color(0.75, 0.85, 1, 1)
 
 [node name="Door" type="StaticBody2D" parent="."]
