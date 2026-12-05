@@ -72,6 +72,8 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 
 func take_hit(damage: int, kind: String, from: Vector2) -> void:
 	hp -= damage
+	Audio.sfx("hit")
+	Dust.puff(self, global_position, Color(burst_color, 0.9), 8)
 	# Flash white, get shoved away from the hit.
 	model.modulate = Color(2.2, 2.2, 2.2)
 	create_tween().tween_property(model, "modulate", Color.WHITE, 0.2)

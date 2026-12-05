@@ -52,6 +52,24 @@ var _steer_lock := 0.0
 var push := Vector2.ZERO
 
 
+# Every verb's sound, in one place. (Audio is an autoload: audio.gd.)
+func _wire_sounds() -> void:
+	hop.fired.connect(func(): Audio.sfx("hop"))
+	legs.fired.connect(func(): Audio.sfx("jump"))
+	buoyant.fired.connect(func(): Audio.sfx("hop", 0.1, -4.0))
+	swipe.fired.connect(func(): Audio.sfx("swipe", 0.1))
+	slam.fired.connect(func():
+		Audio.sfx("slam")
+		Dust.puff(self, global_position + Vector2(0, 14), Color(1, 1, 1, 0.6), 6))
+	slam.impact.connect(func(_at): Audio.sfx("land", 0.05, 4.0))
+	arms.fired.connect(func(): Audio.sfx("jump", 0.1, -3.0))
+	linger.echo_placed.connect(func(_e): Audio.sfx("echo"))
+	linger.snapped_back.connect(func(): Audio.sfx("echo", 0.0, 2.0))
+	unmake.faded.connect(func(): Audio.sfx("unmake_in", 0.0))
+	unmake.returned.connect(func(): Audio.sfx("unmake_out", 0.0))
+	voice.spoke.connect(func(_w): Audio.sfx("voice", 0.0))
+
+
 func suppress_steering(seconds: float) -> void:
 	_steer_lock = seconds
 
@@ -61,6 +79,7 @@ func _ready() -> void:
 	swipe.fired.connect(_on_swipe_fired)
 	Health.died.connect(_on_died)
 	hop.fired.connect(_on_hop_fired)
+	_wire_sounds()
 	slam.fired.connect(_on_hop_fired)
 	strike.fired.connect(_on_hop_fired)
 	buoyant.fired.connect(_on_hop_fired)
@@ -152,6 +171,8 @@ func _physics_process(delta: float) -> void:
 	# --- Landing detection ---
 	if not was_on_floor and is_on_floor():
 		squash_stretch.on_land()
+		Audio.sfx("land", 0.1, -6.0)
+		Dust.puff(self, global_position + Vector2(0, 14))
 
 	# --- Squash & stretch (recovery + scale lerp) ---
 	# (Linger's pirouette animates the scale itself while it turns.)

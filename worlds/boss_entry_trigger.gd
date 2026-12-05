@@ -22,3 +22,4 @@ func _on_body_entered(body: Node2D) -> void:
 		door.close()
 	if boss:
 		boss.start_intro()
+	Audio.boss_music()

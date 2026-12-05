@@ -22,6 +22,7 @@ Health="*uid://d0vn7hl38ge8p"
 WorldState="*res://autoloads/world_state.gd"
 SaveGame="*res://autoloads/save_game.gd"
 Transition="*res://autoloads/transition.gd"
+Audio="*res://autoloads/audio.gd"
 PauseMenu="*res://ui/pause_menu.gd"
 
 [input]

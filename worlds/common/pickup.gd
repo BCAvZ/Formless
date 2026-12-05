@@ -53,6 +53,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if _absorbed or not body.is_in_group("player"):
 		return
 	_absorbed = true
+	if kind == Kind.FRAGMENT_SMALL or kind == Kind.FRAGMENT_MEDIUM or kind == Kind.FRAGMENT_CACHE:
+		Audio.sfx("pickup", 0.12)        # (heals play their own sound via Audio)
 	match kind:
 		Kind.FRAGMENT_SMALL:
 			WorldState.add_score(SCORE_SMALL)

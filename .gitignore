@@ -24,3 +24,4 @@ Thumbs.db
 *.pck
 # Test screenshots
 /tests/shots/
+build/

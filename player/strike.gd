@@ -74,6 +74,7 @@ func _swing(heavy: bool) -> void:
 	hb.hit.connect(_on_hit.bind(dir))
 	squash_stretch.on_swipe()
 	_spawn_arc(dir, heavy)
+	Audio.sfx("strike_heavy" if heavy else "strike", 0.08)
 	fired.emit()
 
 
@@ -90,6 +91,7 @@ func _on_hit(area: Area2D, dir: float) -> void:
 	if _swing_landed or not (area.is_in_group("enemy_hurtbox") or area.is_in_group("pogo")):
 		return
 	_swing_landed = true
+	Audio.sfx("hit")
 	body.velocity.x -= dir * SELF_RECOIL
 	_hitstop()
 

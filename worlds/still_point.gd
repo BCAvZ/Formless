@@ -80,6 +80,7 @@ func _physics_process(_delta: float) -> void:
 func _rest(player: Node2D) -> void:
 	_resting = true
 	_player_left = false
+	Audio.sfx("still_point", 0.0)
 	player.lock_movement(self, false)   # false = can't be broken by Hop/Swipe
 	Health.heal_full()
 
