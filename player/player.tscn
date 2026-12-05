@@ -14,6 +14,10 @@
 [ext_resource type="Script" path="res://player/slam.gd" id="13_slam"]
 [ext_resource type="Script" path="res://player/strike.gd" id="14_strike"]
 [ext_resource type="Script" path="res://player/arms.gd" id="15_arms"]
+[ext_resource type="Script" path="res://player/linger.gd" id="16_linger"]
+[ext_resource type="PackedScene" path="res://player/echo.tscn" id="17_echo"]
+[ext_resource type="Script" path="res://player/head.gd" id="18_head"]
+[ext_resource type="Texture2D" path="res://art/player/blob_head.svg" id="19_headtex"]
 [ext_resource type="Script" path="res://player/buoyant.gd" id="9_buoy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
@@ -39,6 +43,11 @@ texture = ExtResource("12_arms")
 
 [node name="PlayerModel" type="Sprite2D" parent="." unique_id=1810115422]
 texture = ExtResource("10_body")
+
+[node name="HeadModel" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -12)
+texture = ExtResource("19_headtex")
 
 [node name="SquashStretch" type="Node" parent="." unique_id=262868716]
 script = ExtResource("2_onrkg")
@@ -93,3 +102,14 @@ script = ExtResource("15_arms")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
 arms_model = NodePath("../ArmsModel")
+
+[node name="Linger" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch")]
+script = ExtResource("16_linger")
+body = NodePath("..")
+squash_stretch = NodePath("../SquashStretch")
+echo_scene = ExtResource("17_echo")
+
+[node name="Head" type="Node" parent="." node_paths=PackedStringArray("head_model", "body_model")]
+script = ExtResource("18_head")
+head_model = NodePath("../HeadModel")
+body_model = NodePath("../PlayerModel")
