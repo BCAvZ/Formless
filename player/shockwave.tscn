@@ -9,6 +9,8 @@ radius = 20.0
 script = ExtResource("1_pkgyo")
 
 [node name="HitArea" type="Area2D" parent="." groups=["player_attack"]]
+metadata/damage = 1
+metadata/kind = "swipe"
 
 [node name="HitShape" type="CollisionShape2D" parent="HitArea"]
 shape = SubResource("CircleShape2D_hit")

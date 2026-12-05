@@ -8,6 +8,9 @@ extends CharacterBody2D
 @onready var legs: Node = $Legs
 @onready var air: Node = $Air
 @onready var buoyant: Node = $Buoyant
+@onready var slam: Node = $Slam
+@onready var strike: Node = $Strike
+@onready var arms: Node = $Arms
 
 # --- Movement constants ---
 const SPEED = 200.0
@@ -17,6 +20,9 @@ const GROUND_ACCEL = 2400.0
 const GROUND_DECEL = 3000.0
 const AIR_ACCEL = 1800.0
 const AIR_DECEL = 1200.0
+# Momentum carry: when moving faster than SPEED in the air (a dash-jump),
+# holding the same direction only bleeds speed off slowly.
+const AIR_OVERSPEED_DECEL = 260.0
 
 # --- Variable declarations ---
 var was_on_floor := false
@@ -33,12 +39,21 @@ var facing := 1  # +1 right, -1 left
 var locked_by: Node = null
 var lock_breakable := true
 
+# After a wall jump, steering is ignored for a moment so the kick-off sticks.
+var _steer_lock := 0.0
+
+
+func suppress_steering(seconds: float) -> void:
+	_steer_lock = seconds
+
 
 func _ready() -> void:
 	last_safe_position = global_position
 	swipe.fired.connect(_on_swipe_fired)
 	Health.died.connect(_on_died)
 	hop.fired.connect(_on_hop_fired)
+	slam.fired.connect(_on_hop_fired)
+	strike.fired.connect(_on_hop_fired)
 	buoyant.fired.connect(_on_hop_fired)
 
 
@@ -72,6 +87,7 @@ func lock_movement(by: Node, breakable: bool = true) -> void:
 	locked_by = by
 	lock_breakable = breakable
 	velocity = Vector2.ZERO
+	slam.cancel()
 
 
 func unlock_movement() -> void:
@@ -111,6 +127,14 @@ func _physics_process(delta: float) -> void:
 		was_on_floor = is_on_floor()
 		return
 
+	# --- Slam owns the body while dashing / stomping ---
+	slam.update(delta)
+	if slam.is_active():
+		legs.update(delta)          # jumping out of a dash is allowed (momentum carry)
+		was_on_floor = is_on_floor()
+		move_and_slide()
+		return
+
 	# --- Gravity (apex hang, fall cap, fast-fall, Feather drift) ---
 	air.apply(delta)
 
@@ -133,6 +157,10 @@ func _physics_process(delta: float) -> void:
 	# --- Buoyant glyph: little second hop near the apex ---
 	buoyant.update(delta)
 
+	# --- Strike (melee) and Arms (wall cling / wall jump) ---
+	strike.update(delta)
+	arms.update(delta)
+
 	# --- Horizontal movement ---
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction != 0:
@@ -146,7 +174,13 @@ func _physics_process(delta: float) -> void:
 		accel = GROUND_ACCEL if direction != 0 else GROUND_DECEL
 	else:
 		accel = AIR_ACCEL if direction != 0 else AIR_DECEL
-	velocity.x = move_toward(velocity.x, target_speed, accel * delta)
+		# Dash-jump momentum: don't snap back down to walking speed.
+		if absf(velocity.x) > SPEED and signf(velocity.x) == signf(direction):
+			accel = AIR_OVERSPEED_DECEL
+	if _steer_lock > 0.0:
+		_steer_lock -= delta
+	else:
+		velocity.x = move_toward(velocity.x, target_speed, accel * delta)
 
 	# --- Store floor state (must be BEFORE move_and_slide) ---
 	was_on_floor = is_on_floor()
