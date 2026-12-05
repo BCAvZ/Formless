@@ -194,3 +194,29 @@ pip = (f'<path d="{blob_path(12, 12, 9.5, 0.04, n=10)}" fill="#FBF8FF"/>'
        '<circle cx="9" cy="8.5" r="1.6" fill="#FFFFFF"/>')
 save("ui/pip.svg", 24, 24, pip)
 print("art ok")
+
+# ---------------------------------------------------------------- The Specter (Fear in Joy)
+# Tall, thin, faceless-but-for-eyes. Deep violet, edges dissolving into nothing.
+spec_defs = '''<linearGradient id="sb" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2A2140"/><stop offset="0.7" stop-color="#3B2F63"/>
+  <stop offset="1" stop-color="#534AB7" stop-opacity="0"/></linearGradient>
+<radialGradient id="sh" cx="0.5" cy="0.45" r="0.6">
+  <stop offset="0" stop-color="#3B2F63"/><stop offset="1" stop-color="#1C1630"/></radialGradient>'''
+# body: 80×140, origin at the neck (40, 10)
+robe = ("M40,6 C58,8 62,30 60,60 C58,88 66,112 72,138 "
+        "L60,132 L52,140 L44,130 L36,140 L28,131 L18,139 L8,138 "
+        "C14,112 22,88 20,60 C18,30 22,8 40,6 Z")
+spec_body = (f'<path d="{robe}" fill="url(#sb)"/>'
+             '<path d="M40,14 C50,20 52,40 50,64" stroke="#6B5FC7" stroke-opacity="0.35" stroke-width="2" fill="none"/>')
+save("enemies/specter_body.svg", 80, 140, spec_body, spec_defs)
+# head: 48×56, origin at the neck (24, 50)
+spec_head = ('<path d="M24,2 C40,2 46,18 44,32 C42,46 32,52 24,52 C16,52 6,46 4,32 C2,18 8,2 24,2 Z" fill="url(#sh)"/>'
+             '<ellipse cx="16" cy="27" rx="3.2" ry="5" fill="#E9E4FF" opacity="0.9" transform="rotate(12 16 27)"/>'
+             '<ellipse cx="32" cy="27" rx="3.2" ry="5" fill="#E9E4FF" opacity="0.9" transform="rotate(-12 32 27)"/>')
+save("enemies/specter_head.svg", 48, 56, spec_head, spec_defs)
+# claw: 70×30, origin at the wrist (4, 15); three long curved talons pointing +x
+talons = "".join(
+    f'<path d="M4,{15+o*0.3} C30,{12+o} 52,{8+o*1.4} 68,{4+o*1.9}" stroke="#2A2140" stroke-width="{4-i}" fill="none" stroke-linecap="round"/>'
+    for i, o in enumerate([-6, 0, 6]))
+save("enemies/specter_claw.svg", 70, 30, talons + '<circle cx="5" cy="15" r="5" fill="#2A2140"/>')
+print("specter art ok")

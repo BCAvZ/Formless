@@ -1,0 +1,89 @@
+# ui/pause_menu.gd
+# Autoload "PauseMenu". Esc (or Start on a gamepad) pauses gameplay and shows
+# three choices: Resume, Restart room, Quit to title.
+# Built in code so there's no scene to keep in sync.
+extends CanvasLayer
+
+const TITLE_SCENE = "res://ui/title_screen.tscn"
+
+var _root: Control
+var _buttons: Array[Button] = []
+
+
+func _ready() -> void:
+	layer = 90
+	process_mode = Node.PROCESS_MODE_ALWAYS   # keeps working while paused
+	_build()
+	_root.visible = false
+
+
+func _build() -> void:
+	_root = Control.new()
+	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_root)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0.08, 0.06, 0.12, 0.6)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.add_child(dim)
+
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.custom_minimum_size = Vector2(260, 0)
+	box.position = Vector2(-130, -80)
+	box.add_theme_constant_override("separation", 10)
+	_root.add_child(box)
+
+	var title := Label.new()
+	title.text = "paused"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_color_override("font_color", Color("#FBF8FF"))
+	box.add_child(title)
+
+	for item in [["Resume", _resume], ["Restart room", _restart_room], ["Quit to title", _quit_to_title]]:
+		var b := Button.new()
+		b.text = item[0]
+		b.pressed.connect(item[1])
+		b.custom_minimum_size = Vector2(260, 40)
+		box.add_child(b)
+		_buttons.append(b)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("pause"):
+		return
+	if _root.visible:
+		_resume()
+	elif _can_pause():
+		_open()
+	get_viewport().set_input_as_handled()
+
+
+func _can_pause() -> bool:
+	# Only during gameplay: a room with a player in it, not mid-transition.
+	return not Transition.busy and get_tree().get_first_node_in_group("player") != null
+
+
+func _open() -> void:
+	get_tree().paused = true
+	_root.visible = true
+	_buttons[0].grab_focus()
+
+
+func _resume() -> void:
+	get_tree().paused = false
+	_root.visible = false
+
+
+func _restart_room() -> void:
+	_resume()
+	Health.heal_full()
+	var scene := get_tree().current_scene
+	if scene:
+		Transition.go_to(scene.scene_file_path, WorldState.next_entry)
+
+
+func _quit_to_title() -> void:
+	_resume()
+	Transition.go_to(TITLE_SCENE)

@@ -17,6 +17,10 @@ var was_on_floor  := false
 func update(delta: float) -> void:
 	if AbilityManager.has("legs"):
 		return
+	# The Specter can take Hop away. The button just... does nothing.
+	if AbilityManager.is_disabled("hop"):
+		buffer_timer = 0.0
+		return
 	# Coyote time
 	if was_on_floor and not body.is_on_floor():
 		coyote_timer = COYOTE_TIME

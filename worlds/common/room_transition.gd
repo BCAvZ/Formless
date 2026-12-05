@@ -28,7 +28,6 @@ func _on_body_entered(body: Node2D) -> void:
 		push_warning("RoomTransition '%s' has no target_scene set." % name)
 		return
 	_used = true
-	WorldState.next_entry = target_entry
-	# Deferred: we're inside a physics callback, and swapping scenes mid-physics
-	# step is not allowed.
-	get_tree().change_scene_to_file.call_deferred(target_scene)
+	# Fade out, swap rooms, fade in. (Transition defers the actual swap —
+	# we're inside a physics callback, where changing scenes isn't allowed.)
+	Transition.go_to.call_deferred(target_scene, target_entry)

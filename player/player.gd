@@ -81,20 +81,21 @@ func unlock_movement() -> void:
 
 
 func _on_died() -> void:
+	# Some encounters (the Specter) treat death differently — they join the
+	# "death_interceptor" group and handle Health.died themselves.
+	if get_tree().get_nodes_in_group("death_interceptor").size() > 0:
+		return
 	is_dead = true
 	velocity = Vector2.ZERO
 	await get_tree().create_timer(0.6).timeout
 	Health.heal_full()
-	get_tree().reload_current_scene()
+	# Fade out and reload this room at the entry we came in through.
+	Transition.go_to(get_tree().current_scene.scene_file_path, WorldState.next_entry, 0.4, 0.4)
 
 
 func _physics_process(delta: float) -> void:
 
 	if is_dead:
-		return
-
-	if Input.is_action_just_pressed("ui_cancel"):
-		get_tree().reload_current_scene()
 		return
 
 	# --- Locked branch: gravity always; abilities only if the lock is breakable ---

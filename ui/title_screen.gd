@@ -1,10 +1,11 @@
 # ui/title_screen.gd
 # The game's entry point (main scene). Minimal on purpose:
-# the blob's silhouette — body only, no Legs, the dream before it began —
-# the word Formless, and one prompt. The background drifts slowly through
+# the blob's silhouette — body only, the dream before it began —
+# the word Formless, and a choice. The background drifts slowly through
 # the four world colours: Joy's amber, Anger's red, Sadness's blue, Fear's violet.
 #
-# Any key / button / click → fade to black → new game in Room 1 (The Wake).
+# No save yet → "press any key" starts a new game.
+# Save exists → Continue / New game (arrows + Enter/Space/A, or click).
 extends Control
 
 @export_file("*.tscn") var start_scene := "res://worlds/joy/room_01_wake.tscn"
@@ -18,12 +19,14 @@ const WORLD_COLORS = [
 ]
 const DRIFT_TIME = 5.0          # seconds per colour
 const FADE_IN = 1.2
-const FADE_OUT = 0.8
 
 @onready var background: ColorRect = $Background
 @onready var fade: ColorRect = $Fade
 @onready var prompt: Label = $Prompt
 @onready var blob: Sprite2D = $Blob
+@onready var menu: VBoxContainer = $Menu
+@onready var continue_button: Button = $Menu/Continue
+@onready var new_button: Button = $Menu/NewGame
 
 var _starting := false
 var _t := 0.0
@@ -32,10 +35,19 @@ var _t := 0.0
 func _ready() -> void:
 	background.color = WORLD_COLORS[0]
 	_start_drift()
+	Transition.clear()
 	# Fade in from black.
 	fade.color.a = 1.0
 	var t = create_tween()
 	t.tween_property(fade, "color:a", 0.0, FADE_IN)
+
+	var has_save := SaveGame.has_save()
+	menu.visible = has_save
+	prompt.visible = not has_save
+	continue_button.pressed.connect(_continue_game)
+	new_button.pressed.connect(_new_game)
+	if has_save:
+		continue_button.grab_focus()
 
 
 func _start_drift() -> void:
@@ -53,20 +65,32 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _starting:
-		return
+	if _starting or menu.visible:
+		return   # with a menu, the buttons handle input
 	var pressed := (event is InputEventKey or event is InputEventJoypadButton \
 		or event is InputEventMouseButton) and event.is_pressed() and not event.is_echo()
 	if pressed:
-		_start_game()
+		_new_game()
 
 
-func _start_game() -> void:
+func _new_game() -> void:
+	if _starting:
+		return
 	_starting = true
-	# New game: wipe every autoload so a second run starts clean.
+	# New game: wipe every autoload and the old save so a run starts clean.
+	SaveGame.delete_save()
 	AbilityManager.reset()
 	WorldState.reset()
 	Health.heal_full()
-	var t = create_tween()
-	t.tween_property(fade, "color:a", 1.0, FADE_OUT)
-	t.tween_callback(func(): get_tree().change_scene_to_file(start_scene))
+	Transition.go_to(start_scene, "", 0.8, 0.6)
+
+
+func _continue_game() -> void:
+	if _starting:
+		return
+	var checkpoint := SaveGame.load_save()
+	if checkpoint.is_empty() or checkpoint["scene"] == "":
+		_new_game()
+		return
+	_starting = true
+	Transition.go_to(checkpoint["scene"], checkpoint["entry"], 0.8, 0.6)

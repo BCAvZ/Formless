@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
@@ -7,19 +7,33 @@
 [ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
 [ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
 [ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
-[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="8_pickup"]
-[ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="9_tint_tri"]
+[ext_resource type="Script" path="res://worlds/joy/specter_encounter.gd" id="8_specter_"]
+[ext_resource type="Texture2D" path="res://art/enemies/specter_body.svg" id="9_specter_"]
+[ext_resource type="Texture2D" path="res://art/enemies/specter_head.svg" id="10_specter_"]
+[ext_resource type="Texture2D" path="res://art/enemies/specter_claw.svg" id="11_specter_"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="12_pickup"]
+[ext_resource type="Texture2D" path="res://art/joy/tile_ground_fill.svg" id="13_tile_gro"]
+[ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="14_tint_tri"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(40, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
-size = Vector2(40, 300)
+size = Vector2(400, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
-size = Vector2(40, 300)
+size = Vector2(160, 300)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(30, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7"]
 size = Vector2(40, 160)
 
 [node name="Room04Hollow" type="Node2D"]
@@ -49,57 +63,87 @@ position = Vector2(-32, 560)
 size = Vector2(2368, 120)
 one_way = false
 
-[node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
+[node name="WallLeftLow" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, 400)
+size = Vector2(32, 160)
+one_way = false
+
+[node name="WallLeftHigh" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(-32, -200)
-size = Vector2(32, 900)
+size = Vector2(32, 520)
 one_way = false
 
 [node name="CacheShelf" parent="Level" instance=ExtResource("2_platform")]
 position = Vector2(1930, 515)
 size = Vector2(90, 12)
 
-[node name="Cache1" parent="Pickups" instance=ExtResource("8_pickup")]
+[node name="Cache1" parent="Pickups" instance=ExtResource("12_pickup")]
 position = Vector2(1975, 490)
 kind = 2
 pickup_id = "r04_cache_1"
 
+[node name="UpperExit" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(0, 480)
+size = Vector2(200, 12)
+
+[node name="Ramp" type="StaticBody2D" parent="Level"]
+
+[node name="Shape" type="CollisionPolygon2D" parent="Level/Ramp"]
+polygon = PackedVector2Array(200, 560, 211.667, 553.271, 223.333, 547, 235, 541.615, 246.667, 537.483, 258.333, 534.886, 270, 534, 281.667, 534.886, 293.333, 537.483, 305, 541.615, 316.667, 547, 328.333, 553.271, 340, 560, 340, 564, 200, 564)
+
+[node name="Visual" type="Polygon2D" parent="Level/Ramp"]
+texture_repeat = 2
+texture = ExtResource("13_tile_gro")
+polygon = PackedVector2Array(200, 560, 211.667, 553.271, 223.333, 547, 235, 541.615, 246.667, 537.483, 258.333, 534.886, 270, 534, 281.667, 534.886, 293.333, 537.483, 305, 541.615, 316.667, 547, 328.333, 553.271, 340, 560, 340, 564, 200, 564)
+
+[node name="Lip" type="Line2D" parent="Level/Ramp"]
+points = PackedVector2Array(200, 560, 211.667, 553.271, 223.333, 547, 235, 541.615, 246.667, 537.483, 258.333, 534.886, 270, 534, 281.667, 534.886, 293.333, 537.483, 305, 541.615, 316.667, 547, 328.333, 553.271, 340, 560)
+width = 4.0
+default_color = Color(1, 0.894, 0.604, 1)
+
+[node name="ExitMouth" type="Polygon2D" parent="Level"]
+color = Color(0.3, 0.22, 0.18, 1)
+polygon = PackedVector2Array(0, 400, 26, 392, 40, 420, 40, 480, 0, 480)
+
 [node name="Ceiling" type="Polygon2D" parent="Level"]
 color = Color(0.55, 0.42, 0.3, 1)
-polygon = PackedVector2Array(0, 0, 2304, 0, 2304, 120, 1600, 170, 900, 260, 300, 330, 0, 340)
+polygon = PackedVector2Array(0, 0, 2304, 0, 2304, 120, 1600, 170, 900, 250, 300, 300, 0, 310)
+
+[node name="Stalactite1" type="Polygon2D" parent="Level"]
+color = Color(0.5, 0.38, 0.27, 1)
+polygon = PackedVector2Array(478, 377.5, 522, 377.5, 502, 467.5)
+
+[node name="Stalactite2" type="Polygon2D" parent="Level"]
+color = Color(0.5, 0.38, 0.27, 1)
+polygon = PackedVector2Array(1028, 316.75, 1072, 316.75, 1052, 406.75)
+
+[node name="Stalactite3" type="Polygon2D" parent="Level"]
+color = Color(0.5, 0.38, 0.27, 1)
+polygon = PackedVector2Array(1478, 268.5, 1522, 268.5, 1502, 358.5)
+
+[node name="Stalactite4" type="Polygon2D" parent="Level"]
+color = Color(0.5, 0.38, 0.27, 1)
+polygon = PackedVector2Array(1928, 220.25, 1972, 220.25, 1952, 310.25)
 
 [node name="Desaturate1" type="Area2D" parent="Triggers" node_paths=PackedStringArray("canvas_modulate")]
 position = Vector2(1700, 410)
-script = ExtResource("9_tint_tri")
+script = ExtResource("14_tint_tri")
 canvas_modulate = NodePath("../../Gloom")
-target_color = Color(0.88, 0.86, 0.84, 1)
+target_color = Color(0.85, 0.83, 0.8, 1)
 fade_time = 2.0
 
 [node name="Shape" type="CollisionShape2D" parent="Triggers/Desaturate1"]
-shape = SubResource("RectangleShape2D_1")
+shape = SubResource("RectangleShape2D_5")
 
 [node name="Desaturate2" type="Area2D" parent="Triggers" node_paths=PackedStringArray("canvas_modulate")]
 position = Vector2(1100, 410)
-script = ExtResource("9_tint_tri")
+script = ExtResource("14_tint_tri")
 canvas_modulate = NodePath("../../Gloom")
-target_color = Color(0.7, 0.69, 0.72, 1)
+target_color = Color(0.66, 0.65, 0.68, 1)
 fade_time = 2.0
 
 [node name="Shape" type="CollisionShape2D" parent="Triggers/Desaturate2"]
-shape = SubResource("RectangleShape2D_2")
-
-[node name="Desaturate3" type="Area2D" parent="Triggers" node_paths=PackedStringArray("canvas_modulate")]
-position = Vector2(500, 410)
-script = ExtResource("9_tint_tri")
-canvas_modulate = NodePath("../../Gloom")
-target_color = Color(0.52, 0.52, 0.58, 1)
-fade_time = 2.0
-
-[node name="Shape" type="CollisionShape2D" parent="Triggers/Desaturate3"]
-shape = SubResource("RectangleShape2D_3")
-
-[node name="SpecterEncounterStub" type="Marker2D" parent="."]
-position = Vector2(260, 540)
-editor_description = "Session 11: the Specter encounter coordinator goes here (see MetriodDreamiaSpecterImpl.html). On resolve it calls WorldState.seal_specter_cave() and sends the player back to Room 3 via from_specter_cave."
+shape = SubResource("RectangleShape2D_6")
 
 [node name="ToClimb" type="Area2D" parent="Transitions"]
 position = Vector2(2304, 480)
@@ -108,7 +152,7 @@ target_scene = "res://worlds/joy/room_03_climb.tscn"
 target_entry = "from_specter_cave"
 
 [node name="Shape" type="CollisionShape2D" parent="Transitions/ToClimb"]
-shape = SubResource("RectangleShape2D_4")
+shape = SubResource("RectangleShape2D_7")
 
 [node name="From_East" type="Marker2D" parent="Entries"]
 position = Vector2(2220, 540)
@@ -125,3 +169,70 @@ script = ExtResource("3_room_cam")
 room_size = Vector2(2304, 648)
 
 [node name="HUD" parent="." instance=ExtResource("7_hud")]
+
+[node name="Specter" type="Node2D" parent="."]
+position = Vector2(880, 560)
+
+[node name="Figure" type="Node2D" parent="Specter"]
+position = Vector2(0, -130)
+
+[node name="Body" type="Sprite2D" parent="Specter/Figure"]
+position = Vector2(0, 60)
+texture = ExtResource("9_specter_")
+
+[node name="ClawBack" type="Sprite2D" parent="Specter/Figure"]
+position = Vector2(10, 46)
+texture = ExtResource("11_specter_")
+offset = Vector2(-31, 0)
+flip_h = true
+
+[node name="ClawFront" type="Sprite2D" parent="Specter/Figure"]
+position = Vector2(-16, 52)
+texture = ExtResource("11_specter_")
+offset = Vector2(-31, 0)
+flip_h = true
+
+[node name="Head" type="Node2D" parent="Specter/Figure"]
+
+[node name="Sprite" type="Sprite2D" parent="Specter/Figure/Head"]
+position = Vector2(0, -22)
+texture = ExtResource("10_specter_")
+
+[node name="EncounterTrigger" type="Area2D" parent="Triggers"]
+position = Vector2(760, 410)
+
+[node name="Shape" type="CollisionShape2D" parent="Triggers/EncounterTrigger"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="RunZone" type="Area2D" parent="Triggers"]
+position = Vector2(200, 410)
+
+[node name="Shape" type="CollisionShape2D" parent="Triggers/RunZone"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="EngageZone" type="Area2D" parent="Triggers"]
+position = Vector2(840, 410)
+
+[node name="Shape" type="CollisionShape2D" parent="Triggers/EngageZone"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="EntrySeal" type="StaticBody2D" parent="."]
+position = Vector2(975, 360)
+
+[node name="Visual" type="Polygon2D" parent="EntrySeal"]
+color = Color(0.17, 0.13, 0.25, 1)
+polygon = PackedVector2Array(-15, -200, 15, -200, 15, 200, -15, 200)
+
+[node name="Shape" type="CollisionShape2D" parent="EntrySeal"]
+shape = SubResource("RectangleShape2D_4")
+
+[node name="SpecterEncounter" type="Node" parent="." node_paths=PackedStringArray("specter", "head", "claws", "encounter_trigger", "run_zone", "engage_zone", "entry_seal", "gloom")]
+script = ExtResource("8_specter_")
+specter = NodePath("../Specter")
+head = NodePath("../Specter/Figure/Head")
+claws = [NodePath("../Specter/Figure/ClawBack"), NodePath("../Specter/Figure/ClawFront")]
+encounter_trigger = NodePath("../Triggers/EncounterTrigger")
+run_zone = NodePath("../Triggers/RunZone")
+engage_zone = NodePath("../Triggers/EngageZone")
+entry_seal = NodePath("../EntrySeal")
+gloom = NodePath("../Gloom")
