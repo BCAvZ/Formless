@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://worlds/common/backdrop.gd" id="1_bd"]
+[ext_resource type="Texture2D" path="res://art/sadness/bg_sky.svg" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/sadness/bg_far.svg" id="3_far"]
+[ext_resource type="Texture2D" path="res://art/sadness/bg_near.svg" id="4_near"]
+[ext_resource type="Texture2D" path="res://art/sadness/bg_rain.svg" id="5_rain"]
+
+[node name="SadnessBackdrop" type="CanvasLayer"]
+layer = -10
+script = ExtResource("1_bd")
+speeds = PackedFloat32Array(0, 0.1, 0.25, 0.7)
+
+[node name="Sky" type="Sprite2D" parent="."]
+texture = ExtResource("2_sky")
+centered = false
+
+[node name="Far" type="Sprite2D" parent="."]
+texture = ExtResource("3_far")
+centered = false
+
+[node name="Near" type="Sprite2D" parent="."]
+texture = ExtResource("4_near")
+centered = false
+
+[node name="Rain" type="Sprite2D" parent="."]
+texture = ExtResource("5_rain")
+centered = false

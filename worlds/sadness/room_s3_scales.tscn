@@ -1,0 +1,236 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="4_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
+[ext_resource type="Script" path="res://worlds/joy/cave_entrance.gd" id="7_cave_ent"]
+[ext_resource type="PackedScene" path="res://worlds/sadness/sadness_backdrop.tscn" id="8_sadness_"]
+[ext_resource type="PackedScene" path="res://worlds/sadness/platform_sadness.tscn" id="9_platform"]
+[ext_resource type="PackedScene" path="res://worlds/common/weight_plate.tscn" id="10_weight_p"]
+[ext_resource type="PackedScene" path="res://worlds/common/gate.tscn" id="11_gate"]
+[ext_resource type="Script" path="res://worlds/common/plate_gate.gd" id="12_plate_ga"]
+[ext_resource type="PackedScene" path="res://worlds/still_point.tscn" id="13_still_po"]
+[ext_resource type="PackedScene" path="res://worlds/common/current.tscn" id="14_current"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="15_pickup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(32, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4"]
+size = Vector2(20, 80)
+
+[node name="RoomS3Scales" type="Node2D"]
+
+[node name="Backdrop" parent="." instance=ExtResource("8_sadness_")]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(-32, 916)
+size = Vector2(1664, 120)
+one_way = false
+
+[node name="WallLeft" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(-32, -400)
+size = Vector2(32, 1500)
+one_way = false
+
+[node name="WallRight" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(1568, -400)
+size = Vector2(32, 1500)
+one_way = false
+
+[node name="PlateA" parent="Level" instance=ExtResource("10_weight_p")]
+position = Vector2(480, 916)
+
+[node name="PlateB" parent="Level" instance=ExtResource("10_weight_p")]
+position = Vector2(800, 916)
+
+[node name="Gate" parent="Level" instance=ExtResource("11_gate")]
+position = Vector2(1200, 736)
+size = Vector2(32, 180)
+color = Color(0.24, 0.29, 0.36, 1)
+
+[node name="PlateGate" type="Node" parent="Level" node_paths=PackedStringArray("plates", "gate")]
+script = ExtResource("12_plate_ga")
+plates = [NodePath("../PlateA"), NodePath("../PlateB")]
+gate = NodePath("../Gate")
+flag = "s3_gate_1"
+
+[node name="StillPoint" parent="." instance=ExtResource("13_still_po")]
+position = Vector2(200, 916)
+color = Color(0.75, 0.85, 1, 1)
+
+[node name="From_Still_Point" type="Marker2D" parent="Entries"]
+position = Vector2(300, 896)
+script = ExtResource("4_room_ent")
+entry_name = "from_still_point"
+
+[node name="P1" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(1460, 826)
+size = Vector2(108, 12)
+
+[node name="P2" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(1300, 736)
+size = Vector2(120, 12)
+
+[node name="P3" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(1460, 646)
+size = Vector2(108, 12)
+
+[node name="P4" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(1440, 560)
+size = Vector2(128, 12)
+
+[node name="UpperRight" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(900, 560)
+size = Vector2(540, 24)
+one_way = false
+
+[node name="UpperLeft" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(0, 560)
+size = Vector2(700, 24)
+one_way = false
+
+[node name="Gust" parent="Level" instance=ExtResource("14_current")]
+position = Vector2(640, 300)
+size = Vector2(320, 280)
+push = Vector2(-150, 0)
+
+[node name="Shelf" parent="Level" instance=ExtResource("9_platform")]
+position = Vector2(0, 470)
+size = Vector2(240, 12)
+
+[node name="PlateC" parent="Level" instance=ExtResource("10_weight_p")]
+position = Vector2(320, 560)
+
+[node name="PlateD" parent="Level" instance=ExtResource("10_weight_p")]
+position = Vector2(600, 560)
+
+[node name="PartyGate" parent="Level" instance=ExtResource("11_gate")]
+position = Vector2(200, 380)
+size = Vector2(32, 90)
+color = Color(0.95, 0.7, 0.3, 1)
+
+[node name="PartyPlates" type="Node" parent="Level" node_paths=PackedStringArray("plates", "gate")]
+script = ExtResource("12_plate_ga")
+plates = [NodePath("../PlateC"), NodePath("../PlateD")]
+gate = NodePath("../PartyGate")
+flag = "s3_party_gate"
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(600, 896)
+kind = 0
+pickup_id = "s3_frag_1"
+
+[node name="Frag2" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(1100, 896)
+kind = 0
+pickup_id = "s3_frag_2"
+
+[node name="Frag3" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(1500, 806)
+kind = 0
+pickup_id = "s3_frag_3"
+
+[node name="Frag4" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(1000, 540)
+kind = 0
+pickup_id = "s3_frag_4"
+
+[node name="Frag5" parent="Pickups" instance=ExtResource("15_pickup")]
+position = Vector2(400, 540)
+kind = 0
+pickup_id = "s3_frag_5"
+
+[node name="ToChamber" type="Area2D" parent="Transitions"]
+position = Vector2(10, 836)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/sadness/room_s2_chamber.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToChamber"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="ToProcession" type="Area2D" parent="Transitions"]
+position = Vector2(10, 520)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/sadness/room_s4_procession.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToProcession"]
+shape = SubResource("RectangleShape2D_4")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(100, 896)
+script = ExtResource("4_room_ent")
+entry_name = "from_west"
+
+[node name="From_East" type="Marker2D" parent="Entries"]
+position = Vector2(100, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_east"
+
+[node name="From_Party" type="Marker2D" parent="Entries"]
+position = Vector2(110, 450)
+script = ExtResource("4_room_ent")
+entry_name = "from_party"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 896)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(100, 896)
+script = ExtResource("2_room_cam")
+room_size = Vector2(1600, 972)
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="PartyEntrance" type="Node2D" parent="."]
+position = Vector2(0, 390)
+script = ExtResource("7_cave_ent")
+sealed_flag = "party_sealed"
+
+[node name="Mouth" type="Polygon2D" parent="PartyEntrance"]
+color = Color(1, 0.8, 0.45, 0.8)
+polygon = PackedVector2Array(0, 80, 0, 4, 16, 0, 30, 8, 30, 80)
+
+[node name="Transition" type="Area2D" parent="PartyEntrance"]
+position = Vector2(12, 40)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/sadness/room_s3p_party.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="PartyEntrance/Transition"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Seal" type="StaticBody2D" parent="PartyEntrance"]
+visible = false
+collision_layer = 0
+
+[node name="Visual" type="Polygon2D" parent="PartyEntrance/Seal"]
+color = Color(0.24, 0.29, 0.36, 1)
+polygon = PackedVector2Array(0, 0, 32, 0, 32, 80, 0, 80)
+
+[node name="Shape" type="CollisionShape2D" parent="PartyEntrance/Seal"]
+position = Vector2(16, 40)
+shape = SubResource("RectangleShape2D_2")

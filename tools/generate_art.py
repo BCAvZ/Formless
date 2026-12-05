@@ -382,3 +382,79 @@ echo_defs = '''<radialGradient id="ec" cx="0.45" cy="0.4" r="0.7">
   <stop offset="0" stop-color="#E8F1FF"/><stop offset="1" stop-color="#7FA6D6"/></radialGradient>'''
 save("player/echo.svg", 64, 64, f'<path d="{blob_path(32, 32, 21.5, 0.035)}" fill="url(#ec)"/>', echo_defs)
 print("head ok")
+
+# ================================================================ SADNESS
+SAD = dict(slate="#3C4A5C", slate2="#4A5A6E", deep="#26303D", wet="#7F9BB8", foam="#C9D9EA",
+           blue="#185FA5", fog="#8FA3B8")
+fill = f'<rect width="32" height="32" fill="{SAD["slate"]}"/>' + dots(29, 32, 32, 5, [SAD["deep"], SAD["slate2"]], 1.2, 2.4)
+save("sadness/tile_ground_fill.svg", 32, 32, fill)
+top_defs = f'''<linearGradient id="t" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="{SAD["foam"]}"/><stop offset="0.12" stop-color="{SAD["wet"]}"/>
+  <stop offset="0.35" stop-color="{SAD["slate2"]}"/><stop offset="0.55" stop-color="{SAD["slate"]}"/></linearGradient>'''
+drip = "M0,3 " + " ".join(f"L{x+2},3 L{x+3},{6 + (x % 3)} L{x+4},3" for x in range(0, 32, 5)) + " L32,3 L32,0 L0,0 Z"
+top = (f'<rect width="32" height="32" fill="url(#t)"/>' + dots(31, 32, 32, 4, [SAD["deep"]], 1.0, 1.8, y0=14)
+       + f'<path d="{drip}" fill="{SAD["wet"]}"/><rect width="32" height="1.2" fill="{SAD["foam"]}"/>')
+save("sadness/tile_ground_top.svg", 32, 32, top, top_defs)
+wood = ('<rect width="32" height="12" fill="#5C5248"/><rect width="32" height="2.5" fill="#8C8276"/>'
+        '<path d="M0,6 Q8,5 16,6.5 T32,6" stroke="#463E36" stroke-width="1" fill="none"/>'
+        '<rect y="10" width="32" height="2" fill="#2F2A25"/>')
+save("sadness/plank.svg", 32, 12, wood)
+
+sky_defs = '''<linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2B3647"/><stop offset="0.6" stop-color="#4E5F75"/><stop offset="1" stop-color="#7D8FA6"/></linearGradient>'''
+save("sadness/bg_sky.svg", W, H, f'<rect width="{W}" height="{H}" fill="url(#s)"/>'
+     + "".join(f'<ellipse cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="#9AABC0" opacity="0.18"/>'
+               for x, y, rx, ry in [(200, 120, 260, 50), (700, 80, 320, 60), (1000, 180, 240, 40)]), sky_defs)
+far, pts = hills(61, 520, 60, 2, "#3A475A")
+towers = ""
+rnd = random.Random(71)
+for i in range(7):
+    x = rnd.uniform(40, W - 40); h_ = rnd.uniform(140, 300); w_ = rnd.uniform(26, 50)
+    y = min(p[1] for p in pts if abs(p[0] - x) < 8)
+    towers += (f'<rect x="{x-w_/2:.0f}" y="{y-h_:.0f}" width="{w_:.0f}" height="{h_+20:.0f}" fill="#3A475A"/>'
+               f'<rect x="{x-3:.0f}" y="{y-h_+30:.0f}" width="6" height="10" fill="#C9D9EA" opacity="0.35"/>')
+save("sadness/bg_far.svg", W, H, towers + far)
+near, _ = hills(67, 590, 40, 2, "#2A3442")
+save("sadness/bg_near.svg", W, H, near)
+rain = ""
+rnd = random.Random(77)
+for i in range(140):
+    x, y = rnd.uniform(0, W), rnd.uniform(0, H); l = rnd.uniform(10, 22)
+    rain += f'<path d="M{x:.0f},{y:.0f} l-3,{l:.0f}" stroke="#C9D9EA" stroke-width="1" opacity="{rnd.uniform(0.15, 0.4):.2f}"/>'
+save("sadness/bg_rain.svg", W, H, rain)
+
+# Weeper (48×48): a drifting grey shape with long tear-streaks.
+weep = ('<path d="M24,4 C36,4 42,14 40,24 C38,34 30,40 24,44 C18,40 10,34 8,24 C6,14 12,4 24,4 Z" fill="#6B7A8F" opacity="0.92"/>'
+        '<ellipse cx="18" cy="20" rx="2.2" ry="3" fill="#26303D"/><ellipse cx="30" cy="20" rx="2.2" ry="3" fill="#26303D"/>'
+        '<path d="M18,24 L17,36 M30,24 L31,38" stroke="#C9D9EA" stroke-width="1.6" stroke-linecap="round"/>')
+save("enemies/weeper.svg", 48, 48, weep)
+
+# Procession figure (40×128): small grey hooded walker, head bowed. Origin centre.
+fig = ('<path d="M20,6 C27,6 30,12 30,20 L32,60 L36,124 L4,124 L8,60 L10,20 C10,12 13,6 20,6 Z" fill="#596777"/>'
+       '<path d="M12,20 C14,12 26,12 28,20 C26,26 14,26 12,20 Z" fill="#3C4A5C"/>'
+       '<path d="M10,70 L30,70" stroke="#4A5868" stroke-width="2"/>')
+save("enemies/procession_figure.svg", 40, 128, fig)
+
+# The Drowning One (900×700): vast, head bowed, shoulders, the camera can't frame it.
+dr_defs = '''<linearGradient id="d" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2A3A52"/><stop offset="1" stop-color="#121A26"/></linearGradient>'''
+drown = ('<path d="M60,700 C80,520 200,430 330,410 C360,330 400,280 450,280 C500,280 540,330 570,410 C700,430 820,520 840,700 Z" fill="url(#d)"/>'
+         '<path d="M392,330 C410,300 490,300 508,330" stroke="#3E5370" stroke-width="6" fill="none" opacity="0.6"/>'
+         '<path d="M150,600 C220,560 300,560 360,600 M540,600 C600,560 680,560 750,600" stroke="#3E5370" stroke-width="4" fill="none" opacity="0.5"/>')
+save("enemies/drowning_one.svg", 900, 700, drown, dr_defs)
+# its hand (120×120), fingers up, origin centre
+hand = ('<path d="M30,118 C24,90 20,70 22,54 L26,20 C27,14 33,14 34,20 L36,48 L40,10 C41,3 48,3 49,10 L50,46 '
+        'L56,8 C57,1 64,1 65,8 L64,48 L72,18 C73,12 80,12 80,18 L76,58 C90,52 100,56 98,64 C88,72 82,84 80,96 C78,108 74,116 70,118 Z" fill="#2E4058"/>'
+        '<path d="M34,60 L74,62" stroke="#3E5370" stroke-width="2" opacity="0.6"/>')
+save("enemies/drowning_hand.svg", 120, 120, hand)
+
+# The Leftover (Joy in Sadness): a too-bright balloon with a frozen smile (80×110)
+bal_defs = '''<radialGradient id="b" cx="0.4" cy="0.35" r="0.7">
+  <stop offset="0" stop-color="#FFF6D8"/><stop offset="0.5" stop-color="#FFD268"/><stop offset="1" stop-color="#F5A623"/></radialGradient>'''
+bal = ('<path d="M40,98 Q44,104 38,110" stroke="#F2745B" stroke-width="1.5" fill="none"/>'
+       '<ellipse cx="40" cy="44" rx="32" ry="40" fill="url(#b)"/><path d="M36,84 L44,84 L40,92 Z" fill="#F5A623"/>'
+       '<ellipse cx="30" cy="36" rx="3" ry="4.5" fill="#3B2523"/><ellipse cx="50" cy="36" rx="3" ry="4.5" fill="#3B2523"/>'
+       '<path d="M22,50 Q40,72 58,50" stroke="#7A2E1A" stroke-width="3" fill="none" stroke-linecap="round"/>'
+       '<ellipse cx="28" cy="22" rx="8" ry="5" fill="#FFFBEA" opacity="0.7" transform="rotate(-25 28 22)"/>')
+save("enemies/leftover.svg", 80, 110, bal, bal_defs)
+print("sadness art ok")

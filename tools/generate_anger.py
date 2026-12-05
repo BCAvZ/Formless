@@ -530,7 +530,7 @@ trig_shape = r.sub_rect(40, 300)
 tail = [
     f'[node name="Furnace" parent="." instance=ExtResource("{fur}")]\nposition = Vector2(1460, 390)\nfloor_y = 600.0\n',
     f'[node name="StillPoint" parent="." instance=ExtResource("{still}")]\nposition = Vector2(640, 600)\n'
-    'mode = 1\nstart_hidden = true\nnext_scene = "res://ui/title_screen.tscn"\ncolor = Color(1, 0.6, 0.35, 1)\n',
+    'mode = 1\nstart_hidden = true\nnext_scene = "res://worlds/sadness/room_s1_shore.tscn"\ncolor = Color(1, 0.6, 0.35, 1)\n',
     f'[node name="Door" type="StaticBody2D" parent="."]\nposition = Vector2(12, 520)\nscript = ExtResource("{door}")\n',
     '[node name="Visual" type="Polygon2D" parent="Door"]\ncolor = Color(0.42, 0.29, 0.26, 1)\n'
     'polygon = PackedVector2Array(-12, -80, 12, -80, 12, 80, -12, 80)\n',

@@ -3,8 +3,10 @@
 # only the colour changes. Resting heals fully and saves the game.
 #
 # Two kinds (pick `mode` in the Inspector):
-#   REST      — mid-world: rest, save, get up again a moment later.
-#               Continue resumes here (at the RoomEntry named `entry_name`).
+#   REST      — mid-world: stand in the pool and press Up to rest (like a
+#               bench — walking past doesn't stop you). Heals, saves, and you
+#               get up again a moment later. Continue resumes here (at the
+#               RoomEntry named `entry_name`).
 #   WORLD_END — the end of a world (after its boss): rest, then the dream
 #               drifts on into the next world (`next_scene`).
 #
@@ -66,7 +68,9 @@ func _physics_process(_delta: float) -> void:
 	for body in get_overlapping_bodies():
 		if body.is_in_group("player"):
 			inside = true
-			if _player_left:
+			# World ends take you on arrival; mid-world rests wait for Up.
+			var wants_rest := mode == Mode.WORLD_END or Input.is_action_pressed("ui_up")
+			if _player_left and wants_rest and body.is_on_floor():
 				_rest(body)
 			return
 	if not inside:

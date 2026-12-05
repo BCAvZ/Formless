@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://enemies/drowning_one/drowning_one.gd" id="1_d"]
+[ext_resource type="Texture2D" path="res://art/enemies/drowning_one.svg" id="2_body"]
+[ext_resource type="Texture2D" path="res://art/enemies/drowning_hand.svg" id="3_hand"]
+
+[sub_resource type="CircleShape2D" id="C_hand"]
+radius = 44.0
+
+[sub_resource type="RectangleShape2D" id="R_tide"]
+size = Vector2(1300, 260)
+
+[sub_resource type="RectangleShape2D" id="R_hands"]
+size = Vector2(80, 200)
+
+[node name="DrowningOne" type="Node2D"]
+script = ExtResource("1_d")
+
+[node name="Silhouette" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(0, 120)
+texture = ExtResource("2_body")
+
+[node name="Hand" type="Node2D" parent="."]
+position = Vector2(-150, 120)
+
+[node name="Sprite" type="Sprite2D" parent="Hand"]
+texture = ExtResource("3_hand")
+
+[node name="Hurtbox" type="Area2D" parent="Hand" groups=["enemy_hurtbox"]]
+monitoring = false
+
+[node name="Shape" type="CollisionShape2D" parent="Hand/Hurtbox"]
+shape = SubResource("C_hand")
+
+[node name="Tide" type="Area2D" parent="."]
+position = Vector2(-650, -130)
+
+[node name="Shape" type="CollisionShape2D" parent="Tide"]
+shape = SubResource("R_tide")
+
+[node name="Ripple" type="ColorRect" parent="Tide"]
+offset_left = -650.0
+offset_top = 90.0
+offset_right = 650.0
+offset_bottom = 130.0
+color = Color(0.7, 0.82, 1, 0.3)
+
+[node name="TideHands" type="Area2D" parent="." groups=["damage"]]
+position = Vector2(-20, -100)
+
+[node name="Shape" type="CollisionShape2D" parent="TideHands"]
+shape = SubResource("R_hands")

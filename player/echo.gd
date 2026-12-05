@@ -30,8 +30,10 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("damage"):
-		dissolve()   # took the hit so the blob didn't
+	# Took a hit so the blob didn't. (Some Sadness creatures pass through
+	# echoes on purpose — they're in "spares_echoes".)
+	if area.is_in_group("damage") and not area.is_in_group("spares_echoes"):
+		dissolve()
 
 
 func dissolve() -> void:
