@@ -9,12 +9,17 @@
 #   └── Hurtbox (Area2D, group "enemy_hurtbox") — listens for "player_attack"
 extends StaticBody2D
 
+# Which attacks break this block. Joy's amber glass breaks to anything;
+# Anger's brittle rock needs a Slam (or heavy Strike); reinforced rock
+# needs a heavy Strike.
+@export var breaks_on: PackedStringArray = ["swipe", "slam", "strike", "strike_heavy"]
+@export var shard_color := Color("#F5B02E")
+
 const SHARD_COUNT = 6
 const SHARD_SPEED = 120.0
 const SHARD_LIFETIME = 0.45
 
 @onready var hurtbox: Area2D = $Hurtbox
-const SHARD_COLOR = Color("#F5B02E")
 
 var _broken := false
 
@@ -26,6 +31,8 @@ func _ready() -> void:
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if _broken or not area.is_in_group("player_attack"):
 		return
+	if not breaks_on.has(String(area.get_meta("kind", "swipe"))):
+		return     # wrong tool: it shrugs it off
 	_broken = true
 	_burst()
 	queue_free()
@@ -37,7 +44,7 @@ func _burst() -> void:
 	for i in range(SHARD_COUNT):
 		var shard := Polygon2D.new()
 		shard.polygon = PackedVector2Array([Vector2(-4, -3), Vector2(4, -2), Vector2(0, 4)])
-		shard.color = SHARD_COLOR.lightened(randf_range(0.0, 0.4))
+		shard.color = shard_color.lightened(randf_range(0.0, 0.4))
 		get_tree().current_scene.add_child(shard)
 		shard.global_position = global_position
 		var dir := Vector2.RIGHT.rotated(TAU * i / SHARD_COUNT + randf_range(-0.3, 0.3))

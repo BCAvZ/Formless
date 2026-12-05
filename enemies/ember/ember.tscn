@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://enemies/ember/ember.gd" id="1_ember"]
+[ext_resource type="Texture2D" path="res://art/enemies/ember.svg" id="2_tex"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 13.0
+
+[node name="Ember" type="CharacterBody2D"]
+collision_layer = 0
+script = ExtResource("1_ember")
+max_hp = 1
+burst_color = Color(1, 0.54, 0.24, 1)
+
+[node name="Model" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("2_tex")
+
+[node name="Collider" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["enemy_hurtbox"]]
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurt")
+
+[node name="ContactArea" type="Area2D" parent="." groups=["damage"]]
+
+[node name="Shape" type="CollisionShape2D" parent="ContactArea"]
+shape = SubResource("CircleShape2D_body")

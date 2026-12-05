@@ -220,3 +220,46 @@ talons = "".join(
     for i, o in enumerate([-6, 0, 6]))
 save("enemies/specter_claw.svg", 70, 30, talons + '<circle cx="5" cy="15" r="5" fill="#2A2140"/>')
 print("specter art ok")
+
+# ---------------------------------------------------------------- Arms layer (96×64, origin = centre (48,32))
+# Oversized, mismatched hands; the right one grips a bent piece of rebar
+# pulled out of the cooling Furnace. Junky, not heroic.
+arm_defs = '''<linearGradient id="a" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#C3B2EE"/><stop offset="1" stop-color="#8570C4"/></linearGradient>'''
+arms = ('<path d="M31,32 C24,34 20,38 15,43" stroke="#A992DE" stroke-width="4.2" fill="none" stroke-linecap="round"/>'
+        '<path d="M65,31 C72,32 76,36 80,40" stroke="#A992DE" stroke-width="3.6" fill="none" stroke-linecap="round"/>'
+        '<circle cx="13" cy="45" r="6.6" fill="url(#a)"/><circle cx="10.5" cy="42.5" r="1.6" fill="#FBF8FF"/>'
+        '<path d="M86,22 L78,50" stroke="#5B4A3C" stroke-width="3.2" stroke-linecap="round"/>'
+        '<path d="M86,22 L90,17" stroke="#5B4A3C" stroke-width="3.2" stroke-linecap="round"/>'
+        '<circle cx="82" cy="41" r="5.4" fill="url(#a)"/><circle cx="80" cy="39" r="1.3" fill="#FBF8FF"/>')
+save("player/blob_arms.svg", 96, 64, arms, arm_defs)
+print("arms ok")
+
+# ================================================================ ANGER
+ANG = dict(basalt="#3A2622", basalt2="#4A302A", ash="#5C3B33", crack="#FF6A2B", glow="#FFB25C",
+           ember="#FF8A3D", deep="#1E1210", rust="#8C3B24", iron="#6B5A55")
+
+# Ember (32×32): a scrap of living flame with two white-hot eyes.
+emb_defs = '''<radialGradient id="e" cx="0.5" cy="0.65" r="0.6">
+  <stop offset="0" stop-color="#FFE2A6"/><stop offset="0.45" stop-color="#FF8A3D"/><stop offset="1" stop-color="#C2361C"/></radialGradient>'''
+emb = ('<path d="M16,4 C19,9 25,10 25,18 C25,25 21,29 16,29 C11,29 7,25 7,18 C7,13 11,12 12,8 C13,11 15,11 16,4 Z" fill="url(#e)"/>'
+       '<ellipse cx="13" cy="19" rx="1.6" ry="2.2" fill="#FFFBEA"/><ellipse cx="19" cy="19" rx="1.6" ry="2.2" fill="#FFFBEA"/>')
+save("enemies/ember.svg", 32, 32, emb, emb_defs)
+
+# Brittle rock (32×32): basalt shot through with glowing cracks — Slam breaks it.
+brit_defs = f'''<linearGradient id="br" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="{ANG["ash"]}"/><stop offset="1" stop-color="{ANG["basalt"]}"/></linearGradient>'''
+brit = ('<path d="M2,4 L14,1 L30,3 L31,18 L29,31 L12,30 L1,28 L3,16 Z" fill="url(#br)"/>'
+        f'<path d="M5,9 L13,15 L10,22 L18,27 M13,15 L22,12 L28,17 M22,12 L20,5" stroke="{ANG["crack"]}" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+        f'<path d="M13,15 L22,12" stroke="{ANG["glow"]}" stroke-width="0.8" fill="none"/>'
+        '<path d="M2,4 L14,1 L30,3" stroke="#7A5248" stroke-width="1.2" fill="none"/>')
+save("anger/brittle_block.svg", 32, 32, brit, brit_defs)
+
+# Reinforced rock (32×32): iron-banded — only a charged Strike gets through.
+rein = ('<rect x="1" y="1" width="30" height="30" rx="2" fill="#3A2622"/>'
+        '<rect x="1" y="7" width="30" height="5" fill="#6B5A55"/><rect x="1" y="21" width="30" height="5" fill="#6B5A55"/>'
+        '<circle cx="5" cy="9.5" r="1.3" fill="#2A1C19"/><circle cx="27" cy="9.5" r="1.3" fill="#2A1C19"/>'
+        '<circle cx="5" cy="23.5" r="1.3" fill="#2A1C19"/><circle cx="27" cy="23.5" r="1.3" fill="#2A1C19"/>'
+        '<path d="M12,14 L16,18 L14,20" stroke="#FF6A2B" stroke-width="1" fill="none" opacity="0.7"/>')
+save("anger/reinforced_block.svg", 32, 32, rein)
+print("anger blocks ok")
