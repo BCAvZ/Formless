@@ -26,7 +26,7 @@ Each PR targets the previous one's branch; GitHub re-targets the next one after 
 ## Next up
 
 1. **Play-test PR #1** with the checklist in `docs/design/spec-build-s8-s10.md`. Log anything off as a GitHub issue or in the project chat.
-2. **Confirm or change** the "Decisions made while building" listed in each PR / world doc (7 in the S8–S10 doc).
+2. **Finish the decisions review.** Most calls are confirmed (see `docs/DECISIONS.md`, "Build decisions — Bart's review"). Open: what to change about the Tantrum, Voice's one line, the level and encounter calls, and three items to judge while play-testing.
 3. **Merge #1 → #10 in order**, play-testing each world as it lands.
 4. Then: polish and backlog (`docs/design/backlog.md`).
 
