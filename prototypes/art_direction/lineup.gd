@@ -5,12 +5,16 @@ extends Node2D
 @export var morph := false
 @export var walking := false
 
-const LABELS := ["Formless", "+ Legs  (Joy)", "+ Arms  (Anger)", "+ Head  (Sadness)", "+ Eyes & Voice  (Fear)"]
+const LABELS := ["Formless", "+ Legs  (Joy)", "+ Arms  (Anger)", "+ Head  (Sadness)", "+ Eyes & Voice  (Fear)", "Warrior  (ending)"]
+@export var count_override := 5
+@export var pixel_art := false
+@export var solo_form := -1.0   # >= 0: one big body in this form
 var _bodies: Array = []
 var _t := 0.0
 
 
 func _ready() -> void:
+	var solo := solo_form >= 0.0
 	get_viewport().use_hdr_2d = true
 	var env := Environment.new()
 	env.background_mode = Environment.BG_CANVAS
@@ -29,15 +33,23 @@ func _ready() -> void:
 	bg.material = bm
 	add_child(bg)
 
-	var cam := Camera2D.new(); var z := get_viewport().get_visible_rect().size.x / (240.0 if morph else 600.0)
-	cam.zoom = Vector2(z, z); cam.position = Vector2(0, -28 if morph else -22); add_child(cam)
+	if pixel_art:
+		var px := CanvasLayer.new(); px.layer = 101; add_child(px)
+		var r := ColorRect.new(); r.size = get_viewport().get_visible_rect().size
+		var pm := ShaderMaterial.new(); pm.shader = load("res://prototypes/art_direction/pixel_post.gdshader")
+		pm.set_shader_parameter("pixel", 6.0); pm.set_shader_parameter("levels", 12.0)
+		r.material = pm; px.add_child(r)
+	var cam := Camera2D.new(); var z := get_viewport().get_visible_rect().size.x / (240.0 if (morph or solo) else 120.0 * count_override)
+	cam.zoom = Vector2(z, z); cam.position = Vector2(0, -28 if (morph or solo) else -22); add_child(cam)
 
-	var count := 1 if morph else 5
+	var count := 1 if (morph or solo) else count_override
 	for i in count:
+		var fi := float(i)
 		var b := preload("res://prototypes/art_direction/living_body.gd").new()
-		b.form = float(i)
+		b.form = solo_form if solo else fi
 		b.walking = walking
 		b.position = Vector2((i - (count - 1) / 2.0) * 112.0, 0)
+		if fi >= 5.0 and not solo: b.position.x += 10.0
 		var shadow := Polygon2D.new()
 		var pts := PackedVector2Array()
 		for k in 24: pts.append(Vector2(cos(k * TAU / 24) * 22, sin(k * TAU / 24) * 3.5))
@@ -45,7 +57,7 @@ func _ready() -> void:
 		add_child(shadow)
 		add_child(b)
 		_bodies.append(b)
-		if not morph:
+		if not (morph or solo):
 			var l := Label.new()
 			l.text = LABELS[i]
 			l.add_theme_font_size_override("font_size", 6)
@@ -64,4 +76,6 @@ func _process(delta: float) -> void:
 		var whole := floorf(s)
 		var frac := clampf((s - whole - 0.48) / 0.52, 0.0, 1.0)
 		frac = frac * frac * (3.0 - 2.0 * frac)
-		_bodies[0].form = minf(whole + frac, 4.0)
+		_bodies[0].form = minf(whole + frac, 5.0)
+
+	# (pixel filter is added in _ready when pixel_art is on)
