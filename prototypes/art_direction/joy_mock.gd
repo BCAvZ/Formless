@@ -5,6 +5,7 @@ extends Node2D
 @export var walk := false      # true = the body walks right and the camera follows
 @export var form := 1.0
 @export var post := true
+@export var pixel_art := false
 
 var _body: Node2D
 var _cam: Camera2D
@@ -68,6 +69,9 @@ func _ready() -> void:
 	if post:
 		var pl := CanvasLayer.new(); pl.layer = 100; add_child(pl)
 		pl.add_child(_screen_rect("post.gdshader", {}))
+	if pixel_art:
+		var px := CanvasLayer.new(); px.layer = 101; add_child(px)
+		px.add_child(_screen_rect("pixel_post.gdshader", {}))
 
 
 func _process(delta: float) -> void:
