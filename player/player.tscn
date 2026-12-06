@@ -23,6 +23,13 @@
 [ext_resource type="Script" path="res://player/stillness.gd" id="21_still"]
 [ext_resource type="Script" path="res://player/voice.gd" id="22_voice"]
 [ext_resource type="Texture2D" path="res://art/player/blob_mouth.svg" id="23_mouth"]
+[ext_resource type="Script" path="res://player/pixel_body.gd" id="30_pixbody"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/player_form_0.png" id="31_pform0"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/player_form_1.png" id="31_pform1"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/player_form_2.png" id="31_pform2"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/player_form_3.png" id="31_pform3"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/player_form_4.png" id="31_pform4"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/player_form_5.png" id="31_pform5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sh265"]
 radius = 20.0
@@ -37,25 +44,36 @@ script = ExtResource("1_4flbx")
 shape = SubResource("CircleShape2D_sh265")
 
 [node name="LegsModel" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(1, 1, 1, 0)
 texture = ExtResource("11_legs")
 
 [node name="ArmsModel" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -2)
 texture = ExtResource("12_arms")
 
 [node name="PlayerModel" type="Sprite2D" parent="." unique_id=1810115422]
+visible = false
 texture = ExtResource("10_body")
 
 [node name="HeadModel" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, -12)
 texture = ExtResource("19_headtex")
 
 [node name="MouthModel" type="Sprite2D" parent="."]
+visible = false
 modulate = Color(1, 1, 1, 0)
 texture = ExtResource("23_mouth")
+
+[node name="PixelBody" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("body", "squash_stretch")]
+script = ExtResource("30_pixbody")
+sheets = Array[Texture2D]([ExtResource("31_pform0"), ExtResource("31_pform1"), ExtResource("31_pform2"), ExtResource("31_pform3"), ExtResource("31_pform4"), ExtResource("31_pform5")])
+body = NodePath("..")
+squash_stretch = NodePath("../SquashStretch")
 
 [node name="SquashStretch" type="Node" parent="." unique_id=262868716]
 script = ExtResource("2_onrkg")
@@ -77,7 +95,8 @@ script = ExtResource("6_g6k8r")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
 
-[node name="Legs" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "legs_model", "body_model")]
+[node name="Legs" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "legs_model", "body_model", "pixel_body")]
+pixel_body = NodePath("../PixelBody")
 script = ExtResource("7_legs")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
@@ -105,7 +124,8 @@ body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
 slam = NodePath("../Slam")
 
-[node name="Arms" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "arms_model")]
+[node name="Arms" type="Node" parent="." node_paths=PackedStringArray("body", "squash_stretch", "arms_model", "pixel_body")]
+pixel_body = NodePath("../PixelBody")
 script = ExtResource("15_arms")
 body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
@@ -117,7 +137,8 @@ body = NodePath("..")
 squash_stretch = NodePath("../SquashStretch")
 echo_scene = ExtResource("17_echo")
 
-[node name="Head" type="Node" parent="." node_paths=PackedStringArray("head_model", "body_model")]
+[node name="Head" type="Node" parent="." node_paths=PackedStringArray("head_model", "body_model", "pixel_body")]
+pixel_body = NodePath("../PixelBody")
 script = ExtResource("18_head")
 head_model = NodePath("../HeadModel")
 body_model = NodePath("../PlayerModel")
@@ -130,7 +151,8 @@ body = NodePath("..")
 script = ExtResource("21_still")
 body = NodePath("..")
 
-[node name="Voice" type="Node" parent="." node_paths=PackedStringArray("body", "mouth_model")]
+[node name="Voice" type="Node" parent="." node_paths=PackedStringArray("body", "mouth_model", "pixel_body")]
+pixel_body = NodePath("../PixelBody")
 script = ExtResource("22_voice")
 body = NodePath("..")
 mouth_model = NodePath("../MouthModel")

@@ -8,9 +8,10 @@
 extends Camera2D
 
 @export var room_size := Vector2(1152, 648)
-# 1.5× zoom: the screen shows 768×432 world pixels, so the 40px blob reads
-# clearly (close to Silksong's framing) while rooms still feel open.
-@export var zoom_level := 1.5
+# 1.8× zoom: the screen shows 640×360 world pixels = 320×180 art pixels
+# (one art pixel is 2 world units). At 1280×720 every art pixel is exactly
+# 4×4 screen pixels, at 1920×1080 6×6, at 2560×1440 8×8: crisp, no smearing.
+@export var zoom_level := 1.8
 
 const FOLLOW_SPEED = 6.0      # higher = snappier follow
 

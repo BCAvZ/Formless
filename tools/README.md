@@ -12,6 +12,7 @@ this folder (`.gdignore`).
 | `generate_anger.py` | Anger rooms, the Furnace arena, Anger entity scenes |
 | `generate_sadness.py` | Sadness rooms, the Party, the Drowning One's arena, Sadness entity scenes |
 | `generate_fear_art.py` | Fear art: tiles, backdrop, Lurker, Watcher, Tantrum, the Unspoken, the dreamer |
+| `generate_pixel_player.py` | The pixel-art player sheets in `art/player/pixel/` (needs Pillow: `pip install pillow`) |
 | `generate_audio.py` | All music + sound effects in `audio/` (numpy + ffmpeg) |
 | `generate_fear.py` | Fear rooms (F1–F5, F3H), the Unspoken's arena, the ending, Fear's platform + backdrop |
 

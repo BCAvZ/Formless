@@ -33,6 +33,7 @@ const MANTLE_RISE_LIMIT = -140.0 # don't mantle while still rising fast
 @export var body: CharacterBody2D
 @export var squash_stretch: Node
 @export var legs_model: CanvasItem    # LegsModel sprite — hidden until Legs
+@export var pixel_body: Node            # PixelBody — the pixel-art player look
 @export var body_model: Node2D        # PlayerModel — lifted up a little on legs
 
 signal fired
@@ -59,6 +60,8 @@ func _ready() -> void:
 
 # Called by the reward sequence during the silent beat: the legs grow in.
 func reveal(duration: float) -> void:
+	if pixel_body:
+		pixel_body.transform_to(1, duration)
 	var t = create_tween().set_parallel(true)
 	t.tween_property(legs_model, "modulate:a", 1.0, duration)
 	t.tween_property(body_model, "position:y", _model_base_y - BODY_LIFT, duration)

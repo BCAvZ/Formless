@@ -19,6 +19,7 @@ const REGRAB_DELAY = 0.18
 @export var body: CharacterBody2D
 @export var squash_stretch: Node
 @export var arms_model: CanvasItem
+@export var pixel_body: Node            # PixelBody — the pixel-art player look
 
 signal fired
 
@@ -32,6 +33,8 @@ func _ready() -> void:
 
 
 func reveal(duration: float) -> void:
+	if pixel_body:
+		pixel_body.transform_to(2, duration)
 	create_tween().tween_property(arms_model, "modulate:a", 1.0, duration)
 
 
