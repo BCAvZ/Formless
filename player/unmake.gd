@@ -6,13 +6,12 @@
 #     "seen_barrier")
 #   - the Audience can't see you
 #   - you can't Swipe, Slam or Strike
-#   - it costs: 1 HP every DRAIN_INTERVAL seconds (never takes the last one —
+#   - it costs: 1 HP every Tuning.unmake_drain seconds (2.5 by default) (never takes the last one —
 #     release, or it lets go for you)
 # Release to snap back into the world.
 # Gated by AbilityManager.has("unmake").
 extends Node
 
-const DRAIN_INTERVAL = 2.5
 const FADED_ALPHA = 0.3
 
 @export var body: CharacterBody2D
@@ -42,7 +41,7 @@ func update(delta: float) -> void:
 	# The blob folds inward while it isn't quite here.
 	body.modulate.a = FADED_ALPHA + sin(Time.get_ticks_msec() * 0.01) * 0.05
 	_drain += delta
-	if _drain >= DRAIN_INTERVAL:
+	if _drain >= Tuning.unmake_drain:
 		_drain = 0.0
 		if Health.current > 1:
 			Health.take_damage(1)
