@@ -20,6 +20,9 @@ extends Node2D
 enum State { DORMANT, IDLE, TIDE, SONG, REACH, HOLDING, DEFEATED }
 
 signal defeated
+# The hand held an echo but the blob didn't strike in time. The Snatcher
+# (a little water bird that lives in the chamber) listens for this.
+signal window_missed(echo: Node2D)
 
 const IDLE_TIME = [2.0, 2.4, 2.8]
 const TIDE_TELEGRAPH = [2.0, 2.3, 2.6]
@@ -239,6 +242,12 @@ func release_and_fade() -> void:
 func _release_hold() -> void:
 	hand_hurtbox.set_deferred("monitoring", false)
 	hand.modulate = Color.WHITE
+	# Missed the window: the echo is left floating where the hand opened.
+	# Keep it around a moment longer so the Snatcher has time to steal it.
+	if _held_echo != null and is_instance_valid(_held_echo):
+		_held_echo.lifetime += 2.0
+		window_missed.emit(_held_echo)
+	_held_echo = null
 	if _grabbed_player and player.locked_by == self:
 		player.unlock_movement()
 	_grabbed_player = false

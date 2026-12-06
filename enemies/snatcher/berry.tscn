@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://enemies/snatcher/berry.gd" id="1_berry"]
+
+[sub_resource type="CircleShape2D" id="C_berry"]
+radius = 12.0
+
+[node name="Berry" type="Area2D"]
+z_index = 3
+collision_layer = 0
+script = ExtResource("1_berry")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("C_berry")

@@ -234,3 +234,92 @@ func test_drowning_one() -> void:
 	check(AbilityManager.has("remember"), "the Drowning One gives Remember")
 	check(player().get_node("HeadModel").modulate.a > 0.9, "the head is visible")
 	await shot("drowning_reward_head")
+
+
+# --- The Snatcher (the water bird that steals missed echoes) ---------------
+
+# Play the Drowning One until its hand closes on an echo, then return.
+# Same bot trick as test_drowning_one: go back to where the hand is reaching,
+# leave an echo, step away.
+func _get_hand_holding_echo(b) -> bool:
+	var reach_started := -1.0
+	var f0 := Engine.get_physics_frames()
+	while (Engine.get_physics_frames() - f0) / PHYSICS_FPS < 60.0:
+		var t: float = (Engine.get_physics_frames() - f0) / PHYSICS_FPS
+		Health.heal_full()
+		if b.state == b.State.HOLDING and b._held_echo != null:
+			return true
+		if b.state == b.State.REACH and b.hand.visible:
+			if reach_started < 0.0:
+				reach_started = t
+		else:
+			reach_started = -1.0
+		var reach_left: float = b.REACH_TIME[b.phase] + b.REACH_PAUSE[b.phase] - (t - reach_started)
+		if reach_started >= 0.0 and reach_left < 2.0 and get_tree().get_nodes_in_group("echo").is_empty():
+			var p := player()
+			await walk_to_x(b._hand_target.x, 1.0)
+			await tap("linger")
+			await seconds(0.4)
+			var away := 160.0 if p.global_position.x < 300.0 else -160.0
+			await walk_to_x(p.global_position.x + away, 1.2)
+		await frames(1)
+	return false
+
+
+func test_snatcher_steals_missed_echo() -> void:
+	_anger_done()
+	AbilityManager.unlock("linger")
+	await load_scene(S + "arena_drowning.tscn", "from_west")
+	var b = node("DrowningOne")
+	var bird = node("Snatcher")
+	await walk_to_x(260, 3.0)
+	check(await _get_hand_holding_echo(b), "the hand closes on an echo")
+	var phase_before: int = b.phase
+	# Don't strike. Wait out the window: the bird should come for the berry.
+	var stole := await wait_until(func(): return bird.carrying, b.HOLD_WINDOW + 3.0)
+	check(stole, "missing the window lets the Snatcher steal the echo")
+	check(bird.face == bird.Face.SMUG, "it looks smug about it")
+	check(get_tree().get_nodes_in_group("echo").is_empty(), "the echo is gone (it's in the beak)")
+	await seconds(1.5)
+	await shot("snatcher_smug")
+	var x0: float = bird.global_position.x
+	await seconds(1.0)
+	var speed: float = absf(bird.global_position.x - x0)
+	check(speed > 20.0 and speed < 150.0, "it flies off slowly (%.0f px/s)" % speed)
+	var gone := await wait_until(func(): return bird.state == bird.State.HIDDEN, 30.0)
+	check(gone, "it leaves the room with its treasure")
+	check(b.phase == phase_before, "a stolen window doesn't count as a hit")
+
+
+func test_snatcher_drops_berry_when_hit() -> void:
+	_anger_done()
+	AbilityManager.unlock("linger")
+	await load_scene(S + "arena_drowning.tscn", "from_west")
+	var b = node("DrowningOne")
+	var bird = node("Snatcher")
+	await walk_to_x(260, 3.0)
+	check(await _get_hand_holding_echo(b), "the hand closes on an echo")
+	check(await wait_until(func(): return bird.carrying, b.HOLD_WINDOW + 3.0), "the Snatcher grabs it")
+	# Catch it while it gloats: stand right beside it and Strike.
+	var p := player()
+	p.global_position = bird.global_position + Vector2(-36.0 * bird._dir, 0)
+	p.velocity = Vector2.ZERO
+	p.facing = int(bird._dir)
+	await frames(1)
+	await tap("strike")
+	var hit := await wait_until(func(): return bird.face == bird.Face.SHOCKED, 1.0)
+	check(hit, "hitting the Snatcher shocks it")
+	check(not bird.carrying, "it drops the berry")
+	await seconds(0.3)
+	await shot("snatcher_shocked")
+	var berry := scene().get_node_or_null("Berry")
+	check(berry != null, "the berry falls into the room")
+	if berry == null:
+		return
+	await seconds(1.0)
+	Health.take_damage(1)
+	var hp_before: int = Health.current
+	await walk_to_x(berry.global_position.x, 4.0)
+	await seconds(0.3)
+	check(Health.current == hp_before + 1, "absorbing the berry heals 1")
+	check(await wait_until(func(): return bird.state == bird.State.HIDDEN, 10.0), "the Snatcher flees")

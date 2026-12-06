@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://worlds/boss_entry_trigger.gd" id="11_boss_ent"]
 [ext_resource type="PackedScene" path="res://worlds/sadness/sadness_backdrop.tscn" id="12_sadness_"]
 [ext_resource type="PackedScene" path="res://worlds/sadness/platform_sadness.tscn" id="13_platform"]
+[ext_resource type="PackedScene" path="res://enemies/snatcher/snatcher.tscn" id="14_snatcher"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(24, 160)
@@ -83,6 +84,11 @@ arena_left = 40.0
 arena_right = 1290.0
 floor_y = 600.0
 water = NodePath("../Water")
+
+[node name="Snatcher" parent="." node_paths=PackedStringArray("boss") instance=ExtResource("14_snatcher")]
+boss = NodePath("../DrowningOne")
+floor_y = 600.0
+room_width = 1400.0
 
 [node name="StillPoint" parent="." instance=ExtResource("8_still_po")]
 position = Vector2(640, 600)
