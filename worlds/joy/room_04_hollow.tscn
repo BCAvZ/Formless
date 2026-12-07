@@ -1,5 +1,7 @@
 [gd_scene load_steps=22 format=3]
 
+[ext_resource type="Script" path="res://worlds/common/pixel_group.gd" id="90_pixgrp"]
+
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
 [ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
@@ -12,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://art/enemies/specter_claw.svg" id="10_specter_"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="11_platform"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="12_pickup"]
-[ext_resource type="Texture2D" path="res://art/joy/tile_ground_fill.svg" id="13_tile_gro"]
+[ext_resource type="Texture2D" path="res://art/joy/pixel/ground_fill.png" id="13_tile_gro"]
 [ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="14_tint_tri"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
@@ -48,11 +50,14 @@ color = Color(0.93, 0.86, 0.7, 1)
 
 [node name="Triggers" type="Node2D" parent="."]
 
-[node name="Level" type="Node2D" parent="."]
+[node name="Level" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 
-[node name="Pickups" type="Node2D" parent="."]
+[node name="Pickups" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 
-[node name="Breakables" type="Node2D" parent="."]
+[node name="Breakables" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 
 [node name="Transitions" type="Node2D" parent="."]
 
@@ -92,7 +97,9 @@ size = Vector2(200, 12)
 polygon = PackedVector2Array(200, 560, 211.667, 553.271, 223.333, 547, 235, 541.615, 246.667, 537.483, 258.333, 534.886, 270, 534, 281.667, 534.886, 293.333, 537.483, 305, 541.615, 316.667, 547, 328.333, 553.271, 340, 560, 340, 564, 200, 564)
 
 [node name="Visual" type="Polygon2D" parent="Level/Ramp"]
+texture_filter = 1
 texture_repeat = 2
+texture_scale = Vector2(0.5, 0.5)
 texture = ExtResource("13_tile_gro")
 polygon = PackedVector2Array(200, 560, 211.667, 553.271, 223.333, 547, 235, 541.615, 246.667, 537.483, 258.333, 534.886, 270, 534, 281.667, 534.886, 293.333, 537.483, 305, 541.615, 316.667, 547, 328.333, 553.271, 340, 560, 340, 564, 200, 564)
 
@@ -170,7 +177,8 @@ room_size = Vector2(2304, 648)
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]
 
-[node name="Specter" type="Node2D" parent="."]
+[node name="Specter" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 position = Vector2(880, 560)
 
 [node name="Figure" type="Node2D" parent="Specter"]

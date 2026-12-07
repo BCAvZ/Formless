@@ -1,5 +1,7 @@
 [gd_scene load_steps=17 format=3]
 
+[ext_resource type="Script" path="res://worlds/common/pixel_group.gd" id="90_pixgrp"]
+
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
 [ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
@@ -27,11 +29,14 @@ size = Vector2(2504, 60)
 
 [node name="Backdrop" parent="." instance=ExtResource("12_joy_back")]
 
-[node name="Level" type="Node2D" parent="."]
+[node name="Level" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 
-[node name="Pickups" type="Node2D" parent="."]
+[node name="Pickups" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 
-[node name="Breakables" type="Node2D" parent="."]
+[node name="Breakables" type="CanvasGroup" parent="."]
+script = ExtResource("90_pixgrp")
 
 [node name="Transitions" type="Node2D" parent="."]
 

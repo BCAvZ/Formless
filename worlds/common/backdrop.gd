@@ -10,6 +10,11 @@ extends CanvasLayer
 
 const TILE_W = 1152.0
 
+# Pixel art: backdrop textures are 320 px wide and drawn this many screen
+# (base) pixels per texture pixel, so one backdrop pixel = one world art pixel
+# on screen (1152 / 320 = 3.6). 1.0 = the old 1152 px-wide vector art.
+@export var art_scale := 1.0
+
 # One speed per child sprite, in the same order as the children.
 @export var speeds: PackedFloat32Array = [0.0, 0.2, 0.4, 0.6]
 
@@ -23,7 +28,10 @@ func _ready() -> void:
 			s.centered = false
 			s.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 			s.region_enabled = true
-			s.region_rect = Rect2(0, 0, TILE_W * 2.0, s.texture.get_height())
+			s.scale = Vector2(art_scale, art_scale)
+			if art_scale != 1.0:
+				s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			s.region_rect = Rect2(0, 0, TILE_W * 2.0 / art_scale, s.texture.get_height())
 			_sprites.append(s)
 
 
@@ -34,4 +42,7 @@ func _process(_delta: float) -> void:
 	var cx := cam.get_screen_center_position().x
 	for i in range(_sprites.size()):
 		var speed: float = speeds[i] if i < speeds.size() else 0.0
-		_sprites[i].position.x = -fposmod(cx * speed, TILE_W)
+		var x := -fposmod(cx * speed, TILE_W)
+		if art_scale != 1.0:
+			x = roundf(x / art_scale) * art_scale   # move in whole backdrop pixels
+		_sprites[i].position.x = x
