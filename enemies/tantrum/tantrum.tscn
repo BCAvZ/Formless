@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://enemies/tantrum/tantrum.gd" id="1_t"]
 [ext_resource type="Texture2D" path="res://art/enemies/tantrum.svg" id="2_tex"]
 [ext_resource type="PackedScene" path="res://enemies/joy_boss/slam_shockwave.tscn" id="3_sw"]
+[ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
 
 [sub_resource type="CircleShape2D" id="C_t"]
 radius = 20.0
@@ -18,7 +19,10 @@ knockback = 60.0
 burst_color = Color(0.91, 0.39, 0.24, 1)
 shockwave_scene = ExtResource("3_sw")
 
-[node name="Model" type="Sprite2D" parent="."]
+[node name="Pixel" type="CanvasGroup" parent="."]
+material = ExtResource("90_pixgrp")
+
+[node name="Model" type="Sprite2D" parent="Pixel"]
 texture = ExtResource("2_tex")
 
 [node name="Collider" type="CollisionShape2D" parent="."]

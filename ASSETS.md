@@ -10,6 +10,7 @@ games.
 | `art/joy/pixel/*.png` (Joy tiles + backdrop) | Drawn as pixel code by `tools/generate_pixel_joy.py` |
 | `art/player/pixel/*.png` (pixel-art player, every form, and the echo ghost) | Drawn as pixel code by `tools/generate_pixel_player.py` (poses → masks → shading), same process as below |
 | `art/sadness/pixel/*.png` (Sadness tiles + backdrop) | Drawn as pixel code by `tools/generate_pixel_sadness.py` |
+| `art/fear/pixel/*.png` (Fear tiles + backdrop) | Drawn as pixel code by `tools/generate_pixel_fear.py` |
 | `art/fear/*.svg`, Fear creatures (`lurker`, `watcher`, `tantrum`, `unspoken*`, `witness_eye`), `art/player/blob_mouth.svg` | Drawn as vector code by `tools/generate_fear_art.py` (blob mouth hand-written SVG), same process as below |
 | `art/**/*.svg` | Drawn as vector code by `tools/generate_art.py`, written for this project with AI assistance (Claude) and directed, reviewed and selected by Bart |
 | In-game shapes (pickups, still point, confetti, shockwaves, boss face) | Drawn at runtime by the scripts that own them |
