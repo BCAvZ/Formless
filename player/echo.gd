@@ -45,5 +45,5 @@ func dissolve() -> void:
 	set_deferred("monitorable", false)
 	var t := create_tween().set_parallel(true)
 	t.tween_property(sprite, "modulate:a", 0.0, 0.25)
-	t.tween_property(sprite, "scale", Vector2(1.3, 1.3), 0.25)
+	t.tween_property(sprite, "scale", sprite.scale * 1.3, 0.25)
 	t.chain().tween_callback(queue_free)

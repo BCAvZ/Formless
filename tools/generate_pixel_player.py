@@ -289,6 +289,17 @@ def main():
             for k in range(n):
                 sheet.alpha_composite(render(form, anim, k, n), (k * FRAME_W, row * FRAME_H))
         sheet.save(os.path.join(out, f"player_form_{form}.png"))
+    # The echo (Linger) and the Mirror: a pale ghost of the blob, 24x24,
+    # centred on the blob's middle.
+    ghost = {P["outline"]: (96, 116, 156, 255), P["shadow"]: (168, 188, 222, 255),
+             P["base"]: (208, 222, 244, 255), P["light"]: (238, 246, 255, 255)}
+    echo = render(0, "idle", 0, 4).crop((OX - 12, OY - 12, OX + 12, OY + 12))
+    px = echo.load()
+    for y in range(echo.height):
+        for x in range(echo.width):
+            if px[x, y] in ghost:
+                px[x, y] = ghost[px[x, y]]
+    echo.save(os.path.join(out, "echo.png"))
     print("wrote", out)
 
 

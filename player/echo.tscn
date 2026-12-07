@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://player/echo.gd" id="1_e"]
-[ext_resource type="Texture2D" path="res://art/player/echo.svg" id="2_tex"]
+[ext_resource type="Texture2D" path="res://art/player/pixel/echo.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="C_e"]
 radius = 18.0
@@ -10,6 +10,8 @@ radius = 18.0
 script = ExtResource("1_e")
 
 [node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(2, 2)
 texture = ExtResource("2_tex")
 
 [node name="Shape" type="CollisionShape2D" parent="."]
