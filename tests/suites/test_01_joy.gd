@@ -194,8 +194,14 @@ func test_boss_fight_and_reward() -> void:
 	check(AbilityManager.has("legs"), "Legs unlocked by the reward sequence")
 	# Control returns 7 s into the reward sequence; allow a little slack for
 	# when the sequence starts after DEFEATED (was a flaky fixed wait).
-	await wait_until(func(): return player().locked_by == null, 1.5)
-	check(player().locked_by == null, "control returns after ~7s")
+	# If the player happens to stand on the Still Point when it activates,
+	# the Still Point takes its own lock (a rest) - that still means the
+	# reward sequence handed control back, so only its lock counts here.
+	var not_reward := func():
+		var l = player().locked_by
+		return l == null or l.name == "StillPoint"
+	await wait_until(not_reward, 1.5)
+	check(not_reward.call(), "control returns after ~7s (locked_by=%s)" % [player().locked_by])
 	check(player().get_node("LegsModel").modulate.a > 0.9, "legs are visible")
 	await shot("reward_legs")
 	var sp = node("StillPoint")

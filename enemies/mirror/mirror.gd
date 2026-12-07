@@ -98,6 +98,8 @@ func _leave_echo() -> void:
 	e.add_child(s)
 	var spr := Sprite2D.new()
 	spr.texture = model.texture
+	spr.scale = model.scale                      # pixel art: 2 world units per pixel
+	spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	spr.modulate = Color(0.8, 0.9, 1.0, 0.4)
 	e.add_child(spr)
 	get_tree().current_scene.add_child(e)
@@ -115,7 +117,7 @@ func _resolve() -> void:
 	hurtbox.set_deferred("monitoring", false)
 	var t := create_tween().set_parallel(true)
 	t.tween_property(self, "modulate:a", 0.0, 2.0)
-	t.tween_property(model, "scale", Vector2(1.4, 1.4), 2.0)
+	t.tween_property(model, "scale", model.scale * 1.4, 2.0)
 	if gate:
 		gate.open(false)
 	resolved.emit()

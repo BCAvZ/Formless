@@ -1,11 +1,14 @@
 [gd_scene load_steps=3 format=3]
 
+[ext_resource type="Material" path="res://worlds/common/pixel_group_sadness.tres" id="90_pixgrp"]
+
 [ext_resource type="Texture2D" path="res://art/enemies/procession_figure.svg" id="1_tex"]
 
 [sub_resource type="RectangleShape2D" id="R_f"]
 size = Vector2(24, 118)
 
-[node name="Figure" type="Node2D"]
+[node name="Figure" type="CanvasGroup"]
+material = ExtResource("90_pixgrp")
 
 [node name="Sprite" type="Sprite2D" parent="."]
 position = Vector2(0, -64)
