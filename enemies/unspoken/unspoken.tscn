@@ -1,5 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
+[ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
+
 [ext_resource type="Script" path="res://enemies/unspoken/unspoken.gd" id="1_u"]
 [ext_resource type="Texture2D" path="res://art/enemies/unspoken.svg" id="2_body"]
 [ext_resource type="Texture2D" path="res://art/enemies/unspoken_hand.svg" id="3_hand"]
@@ -12,7 +14,8 @@ size = Vector2(140, 36)
 [sub_resource type="CircleShape2D" id="C_eye"]
 radius = 40.0
 
-[node name="Unspoken" type="Node2D"]
+[node name="Unspoken" type="CanvasGroup"]
+material = ExtResource("90_pixgrp")
 script = ExtResource("1_u")
 
 [node name="Body" type="Sprite2D" parent="."]

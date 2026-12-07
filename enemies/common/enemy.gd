@@ -30,7 +30,9 @@ var staggered := 0.0
 var player: CharacterBody2D = null
 var _hit_by: Dictionary = {}          # one hit per attack instance
 
-@onready var model: Node2D = $Model
+# A creature placed outside a room's pixel groups wraps its Model in a
+# "Pixel" CanvasGroup (see tantrum.tscn), so look there too.
+@onready var model: Node2D = $Model if has_node("Model") else $Pixel/Model
 @onready var hurtbox: Area2D = $Hurtbox
 
 

@@ -16,6 +16,7 @@ this folder (`.gdignore`).
 | `generate_pixel_joy.py` | Joy's pixel tiles and parallax backdrop in `art/joy/pixel/` (Pillow) |
 | `generate_pixel_anger.py` | Anger's pixel tiles, blocks, vent and backdrop in `art/anger/pixel/` (Pillow) |
 | `generate_pixel_sadness.py` | Sadness's pixel tiles and rainy backdrop in `art/sadness/pixel/` (Pillow) |
+| `generate_pixel_fear.py` | Fear's pixel tiles and watching-eyes backdrop in `art/fear/pixel/` (Pillow) |
 | `apply_pixel_groups.py` | Turns a world's room groups and boss roots into pixel groups (edits .tscn) |
 | `generate_audio.py` | All music + sound effects in `audio/` (numpy + ffmpeg) |
 | `generate_fear.py` | Fear rooms (F1–F5, F3H), the Unspoken's arena, the ending, Fear's platform + backdrop |
