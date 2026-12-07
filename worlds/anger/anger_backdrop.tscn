@@ -1,15 +1,16 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://worlds/common/backdrop.gd" id="1_bd"]
-[ext_resource type="Texture2D" path="res://art/anger/bg_sky.svg" id="2_sky"]
-[ext_resource type="Texture2D" path="res://art/anger/bg_hills_far.svg" id="3_far"]
-[ext_resource type="Texture2D" path="res://art/anger/bg_hills_near.svg" id="4_near"]
-[ext_resource type="Texture2D" path="res://art/anger/bg_embers.svg" id="5_emb"]
+[ext_resource type="Texture2D" path="res://art/anger/pixel/bg_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/anger/pixel/bg_far.png" id="3_far"]
+[ext_resource type="Texture2D" path="res://art/anger/pixel/bg_near.png" id="4_near"]
+[ext_resource type="Texture2D" path="res://art/anger/pixel/bg_embers.png" id="5_emb"]
 
 [node name="AngerBackdrop" type="CanvasLayer"]
 layer = -10
 script = ExtResource("1_bd")
 speeds = PackedFloat32Array(0, 0.12, 0.3, 0.55)
+art_scale = 3.6
 
 [node name="Sky" type="Sprite2D" parent="."]
 texture = ExtResource("2_sky")
