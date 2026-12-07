@@ -1,15 +1,16 @@
 [gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://worlds/common/backdrop.gd" id="1_bd"]
-[ext_resource type="Texture2D" path="res://art/joy/bg_sky.svg" id="2_sky"]
-[ext_resource type="Texture2D" path="res://art/joy/bg_hills_far.svg" id="3_far"]
-[ext_resource type="Texture2D" path="res://art/joy/bg_hills_near.svg" id="4_near"]
-[ext_resource type="Texture2D" path="res://art/joy/bg_confetti.svg" id="5_conf"]
+[ext_resource type="Texture2D" path="res://art/joy/pixel/bg_sky.png" id="2_sky"]
+[ext_resource type="Texture2D" path="res://art/joy/pixel/bg_far.png" id="3_far"]
+[ext_resource type="Texture2D" path="res://art/joy/pixel/bg_near.png" id="4_near"]
+[ext_resource type="Texture2D" path="res://art/joy/pixel/bg_sparkle.png" id="5_conf"]
 
 [node name="JoyBackdrop" type="CanvasLayer"]
 layer = -10
 script = ExtResource("1_bd")
 speeds = PackedFloat32Array(0, 0.15, 0.35, 0.6)
+art_scale = 3.6
 
 [node name="Sky" type="Sprite2D" parent="."]
 texture = ExtResource("2_sky")

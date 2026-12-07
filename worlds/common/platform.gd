@@ -45,6 +45,13 @@ extends StaticBody2D
 	set(value):
 		plank_texture = value
 		queue_redraw()
+# Pixel art: the textures are drawn at this many world units per texture pixel
+# (2 = the game's art grid). 0 = the old vector look (texture stretched/tiled
+# at its own size). Pixel textures also want texture_filter = Nearest.
+@export var art_scale := 0.0:
+	set(value):
+		art_scale = value
+		queue_redraw()
 # Fallback colours when no textures are set.
 @export var color := Color("#F2B84B"):
 	set(value):
@@ -70,6 +77,9 @@ func _ready() -> void:
 
 
 func _draw() -> void:
+	if art_scale > 0.0:
+		_draw_pixel()
+		return
 	var full := Rect2(Vector2.ZERO, size)
 	if one_way:
 		if plank_texture:
@@ -102,3 +112,27 @@ func _draw() -> void:
 func _draw_flat(r: Rect2) -> void:
 	draw_rect(r, color)
 	draw_rect(Rect2(r.position, Vector2(r.size.x, minf(4.0, r.size.y))), lip_color)
+
+
+# Pixel-art version: everything is drawn in texture pixels, scaled up by
+# art_scale, so each texture pixel becomes one art pixel in the world.
+func _draw_pixel() -> void:
+	var s := art_scale
+	var a := size / s          # platform size in art pixels
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(s, s))
+	if one_way:
+		if plank_texture:
+			var h := float(plank_texture.get_height())
+			draw_texture_rect(plank_texture, Rect2(0, 0, a.x, h), true)
+		else:
+			_draw_flat(Rect2(Vector2.ZERO, a))
+	else:
+		if fill_texture:
+			draw_texture_rect(fill_texture, Rect2(Vector2.ZERO, a), true)
+		else:
+			draw_rect(Rect2(Vector2.ZERO, a), color)
+		if top_texture:
+			# The top strip's first 2 rows are grass poking above the surface.
+			var th := float(top_texture.get_height())
+			draw_texture_rect(top_texture, Rect2(0, -2, a.x, minf(th, a.y + 2)), true)
+	draw_set_transform(Vector2.ZERO)

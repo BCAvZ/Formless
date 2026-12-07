@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://art/anger/plank.svg" id="4_plank"]
 
 [node name="Platform" instance=ExtResource("1_base")]
+texture_filter = 2
+art_scale = 0.0
 top_texture = ExtResource("2_top")
 fill_texture = ExtResource("3_fill")
 plank_texture = ExtResource("4_plank")

@@ -19,7 +19,7 @@ var hugged_player: CharacterBody2D = null
 
 # --- Refs ---
 @onready var hug_area: Area2D = $HugArea
-@onready var sprite: Sprite2D = $HuggerModel
+@onready var sprite: Sprite2D = $Pixel/HuggerModel
 
 # Set in editor or via export — drag the player in, or find at runtime.
 var player: CharacterBody2D = null

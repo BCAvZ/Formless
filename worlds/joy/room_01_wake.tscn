@@ -1,5 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
+[ext_resource type="Material" path="res://worlds/common/pixel_group_joy.tres" id="90_pixgrp"]
+
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
 [ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="2_room_cam"]
 [ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="3_room_tra"]
@@ -7,7 +9,7 @@
 [ext_resource type="Script" path="res://worlds/kill_zone.gd" id="5_kill_zon"]
 [ext_resource type="PackedScene" path="res://worlds/joy/joy_backdrop.tscn" id="6_joy_back"]
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="7_platform"]
-[ext_resource type="Texture2D" path="res://art/joy/tile_ground_fill.svg" id="8_tile_gro"]
+[ext_resource type="Texture2D" path="res://art/joy/pixel/ground_fill.png" id="8_tile_gro"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="9_pickup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
@@ -17,11 +19,14 @@ size = Vector2(40, 160)
 
 [node name="Backdrop" parent="." instance=ExtResource("6_joy_back")]
 
-[node name="Level" type="Node2D" parent="."]
+[node name="Level" type="CanvasGroup" parent="."]
+material = ExtResource("90_pixgrp")
 
-[node name="Pickups" type="Node2D" parent="."]
+[node name="Pickups" type="CanvasGroup" parent="."]
+material = ExtResource("90_pixgrp")
 
-[node name="Breakables" type="Node2D" parent="."]
+[node name="Breakables" type="CanvasGroup" parent="."]
+material = ExtResource("90_pixgrp")
 
 [node name="Transitions" type="Node2D" parent="."]
 
@@ -43,7 +48,9 @@ one_way = false
 polygon = PackedVector2Array(500, 560, 510, 552.235, 520, 545, 530, 538.787, 540, 534.019, 550, 531.022, 560, 530, 570, 531.022, 580, 534.019, 590, 538.787, 600, 545, 610, 552.235, 620, 560, 620, 564, 500, 564)
 
 [node name="Visual" type="Polygon2D" parent="Level/Bump"]
+texture_filter = 1
 texture_repeat = 2
+texture_scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_tile_gro")
 polygon = PackedVector2Array(500, 560, 510, 552.235, 520, 545, 530, 538.787, 540, 534.019, 550, 531.022, 560, 530, 570, 531.022, 580, 534.019, 590, 538.787, 600, 545, 610, 552.235, 620, 560, 620, 564, 500, 564)
 
