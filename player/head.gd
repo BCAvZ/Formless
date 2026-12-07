@@ -12,6 +12,7 @@
 extends Node
 
 @export var head_model: CanvasItem
+@export var pixel_body: Node            # PixelBody — the pixel-art player look
 @export var body_model: Node2D
 
 
@@ -20,4 +21,6 @@ func _ready() -> void:
 
 
 func reveal(duration: float) -> void:
+	if pixel_body:
+		pixel_body.transform_to(3, duration)
 	create_tween().tween_property(head_model, "modulate:a", 1.0, duration)

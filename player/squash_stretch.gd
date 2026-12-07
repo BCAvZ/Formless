@@ -14,6 +14,16 @@ const SQUASH_SPEED  = 15.0  # how fast scale snaps to target
 const RECOVER_SPEED = 10.0  # how fast scale returns to normal
 const SWIPE_RECOVER_TIME = 0.15
 
+# Pixel art: scaling a pixel sprite makes uneven, smeared pixels, so the
+# pixel player cancels this scale on its sprite and shows squash & stretch
+# with drawn frames instead (PixelBody listens to `posed`). The collider
+# still squashes, so movement feels exactly as before. Turn deform_body off
+# only if nothing depends on the collider changing shape.
+@export var deform_body := true
+
+# "jump", "land", "attack", "charge" — PixelBody plays the matching frames.
+signal posed(pose_name: String)
+
 # --- State ---
 var target_scale := NORMAL_SCALE
 var _swipe_timer := 0.0
@@ -26,23 +36,30 @@ var _swipe_timer := 0.0
 
 func on_jump() -> void:
 	target_scale = STRETCH_SCALE
+	posed.emit("jump")
 
 func on_land() -> void:
 	target_scale = SQUASH_SCALE
+	posed.emit("land")
 
 func on_swipe_down() -> void:
 	target_scale = SWIPE_DOWN_SCALE
+	posed.emit("attack")
 
 func on_swipe_lateral() -> void:
 	target_scale = SWIPE_LATERAL_SCALE
+	posed.emit("attack")
 
 func on_swipe() -> void:
 	target_scale = SWIPE_LATERAL_SCALE
 	_swipe_timer = SWIPE_RECOVER_TIME
+	posed.emit("attack")
 
 func on_charge(amount: float) -> void:
 	# Legs charged jump: crouch lower the longer A is held (amount 0 → 1).
 	target_scale = NORMAL_SCALE.lerp(CHARGE_SCALE, amount)
+	if amount > 0.3:
+		posed.emit("charge")
 
 # --- Per-frame update: called by player.gd ---
 
@@ -63,4 +80,7 @@ func update(delta: float, is_on_floor: bool) -> void:
 			target_scale = NORMAL_SCALE
 
 	# Smoothly animate parent's scale toward the target
-	body.scale = body.scale.lerp(target_scale, SQUASH_SPEED * delta)
+	if deform_body:
+		body.scale = body.scale.lerp(target_scale, SQUASH_SPEED * delta)
+	else:
+		body.scale = Vector2.ONE

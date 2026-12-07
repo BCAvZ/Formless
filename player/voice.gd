@@ -14,6 +14,7 @@ const COOLDOWN = 1.2
 
 @export var body: CharacterBody2D
 @export var mouth_model: CanvasItem
+@export var pixel_body: Node            # PixelBody — the pixel-art player look
 @export var word := "...I'm here."
 
 signal spoke(word: String)
@@ -26,6 +27,8 @@ func _ready() -> void:
 
 
 func reveal(duration: float) -> void:
+	if pixel_body:
+		pixel_body.transform_to(4, duration)
 	create_tween().tween_property(mouth_model, "modulate:a", 1.0, duration)
 
 
