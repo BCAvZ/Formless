@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://h7xjoc2ck1sp"]
 
-[ext_resource type="Script" path="res://worlds/common/pixel_group.gd" id="90_pixgrp"]
+[ext_resource type="Material" path="res://worlds/common/pixel_group_joy.tres" id="90_pixgrp"]
 
 [ext_resource type="Script" uid="uid://d4dm7qlt67hc" path="res://enemies/hugger/hugger.gd" id="1_il1ns"]
 [ext_resource type="Texture2D" path="res://art/enemies/hugger.svg" id="2_bear"]
@@ -15,7 +15,7 @@ size = Vector2(46, 37)
 script = ExtResource("1_il1ns")
 
 [node name="Pixel" type="CanvasGroup" parent="."]
-script = ExtResource("90_pixgrp")
+material = ExtResource("90_pixgrp")
 
 [node name="HuggerModel" type="Sprite2D" parent="Pixel" unique_id=434841434]
 position = Vector2(8, -19)

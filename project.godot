@@ -24,6 +24,7 @@ SaveGame="*res://autoloads/save_game.gd"
 Transition="*res://autoloads/transition.gd"
 Audio="*res://autoloads/audio.gd"
 PauseMenu="*res://ui/pause_menu.gd"
+PixelGrid="*res://autoloads/pixel_grid.gd"
 
 [display]
 
@@ -104,3 +105,14 @@ pause={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+
+[shader_globals]
+
+pixel_art_px={
+"type": "float",
+"value": 4.0
+}
+pixel_grid_origin={
+"type": "vec2",
+"value": Vector2(0, 0)
+}

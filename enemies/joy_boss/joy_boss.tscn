@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="Script" path="res://worlds/common/pixel_group.gd" id="90_pixgrp"]
+[ext_resource type="Material" path="res://worlds/common/pixel_group_joy.tres" id="90_pixgrp"]
 
 [ext_resource type="Script" path="res://enemies/joy_boss/joy_boss.gd" id="1_boss"]
 [ext_resource type="PackedScene" path="res://enemies/joy_boss/confetti.tscn" id="2_confetti"]
@@ -30,7 +30,7 @@ slam_shockwave_scene = ExtResource("3_slam")
 shape = SubResource("CircleShape2D_body")
 
 [node name="Model" type="CanvasGroup" parent="."]
-script = ExtResource("90_pixgrp")
+material = ExtResource("90_pixgrp")
 position = Vector2(0, 50)
 
 [node name="Spin" type="Node2D" parent="Model"]

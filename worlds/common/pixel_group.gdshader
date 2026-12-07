@@ -1,5 +1,5 @@
 // worlds/common/pixel_group.gdshader
-// Used by PixelGroup (a CanvasGroup). Everything inside the group is first
+// Put on any CanvasGroup (via a pixel_group_<world>.tres material). Everything inside the group is first
 // drawn normally, then this shader re-draws it on the game's art-pixel grid:
 //   1. every art pixel takes ONE colour (sampled at its centre) → crisp blocks
 //   2. empty pixels touching a filled one become the outline colour
@@ -8,14 +8,15 @@
 shader_type canvas_item;
 
 uniform sampler2D screen_tex : hint_screen_texture, repeat_disable, filter_nearest;
-uniform float art_px = 4.0;            // screen pixels per art pixel (set by PixelGroup)
-uniform vec2 grid_origin = vec2(0.0);  // screen position of world (0, 0) (set by PixelGroup)
+// Set every frame by the PixelGrid autoload, shared by every pixel group.
+global uniform float pixel_art_px;       // screen pixels per art pixel
+global uniform vec2 pixel_grid_origin;   // screen position of world (0, 0)
 uniform bool outline = true;
 uniform vec4 outline_color : source_color = vec4(0.30, 0.14, 0.06, 1.0);
 uniform float levels = 12.0;           // colour steps per channel; 0 = off
 
 vec4 cell(vec2 c, vec2 px) {
-	vec2 centre = grid_origin + (c + 0.5) * art_px;
+	vec2 centre = pixel_grid_origin + (c + 0.5) * pixel_art_px;
 	vec4 col = textureLod(screen_tex, centre * px, 0.0);
 	if (col.a > 0.0001) {
 		col.rgb /= col.a;   // the group's buffer is premultiplied
@@ -25,7 +26,7 @@ vec4 cell(vec2 c, vec2 px) {
 
 void fragment() {
 	vec2 px = SCREEN_PIXEL_SIZE;
-	vec2 c = floor((FRAGCOORD.xy - grid_origin) / art_px);
+	vec2 c = floor((FRAGCOORD.xy - pixel_grid_origin) / pixel_art_px);
 	vec4 col = cell(c, px);
 	// Hard alpha: pixel art is either there or not.
 	col.a = col.a > 0.35 ? 1.0 : 0.0;
