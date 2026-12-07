@@ -192,6 +192,9 @@ func test_boss_fight_and_reward() -> void:
 	await shot("reward_silence")
 	await seconds(3.5)
 	check(AbilityManager.has("legs"), "Legs unlocked by the reward sequence")
+	# Control returns 7 s into the reward sequence; allow a little slack for
+	# when the sequence starts after DEFEATED (was a flaky fixed wait).
+	await wait_until(func(): return player().locked_by == null, 1.5)
 	check(player().locked_by == null, "control returns after ~7s")
 	check(player().get_node("LegsModel").modulate.a > 0.9, "legs are visible")
 	await shot("reward_legs")
