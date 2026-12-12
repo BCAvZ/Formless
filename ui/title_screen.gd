@@ -1,12 +1,12 @@
 # ui/title_screen.gd
 # The game's entry point (main scene). Minimal on purpose:
-# the blob's silhouette — body only, the dream before it began —
+# the pixel blob (form 0, first idle frame) — body only, the dream before it began —
 # the word Formless, and a choice. The background drifts slowly through
 # the four world colours: Joy's amber, Anger's red, Sadness's blue, Fear's violet.
 #
 # No save yet → "press any key" starts a new game.
 # Save exists → Continue / New game (arrows + Enter/Space/A, or click).
-extends Control
+extends PixelScreen   # laid out on the 320x180 art canvas, scaled up as one
 
 @export_file("*.tscn") var start_scene := "res://worlds/joy/room_01_wake.tscn"
 
@@ -19,6 +19,7 @@ const WORLD_COLORS = [
 ]
 const DRIFT_TIME = 5.0          # seconds per colour
 const FADE_IN = 1.2
+const BLOB_Y = 30.0
 
 @onready var background: ColorRect = $Background
 @onready var fade: ColorRect = $Fade
@@ -33,6 +34,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	super._ready()
 	background.color = WORLD_COLORS[0]
 	_start_drift()
 	Transition.clear()
@@ -58,10 +60,12 @@ func _start_drift() -> void:
 
 
 func _process(delta: float) -> void:
+	super._process(delta)      # PixelScreen moves the menu cursor
 	_t += delta
-	# Prompt breathes gently; the blob bobs like it's barely there.
-	prompt.modulate.a = 0.45 + 0.35 * sin(_t * 2.0)
-	blob.scale = Vector2(3.0, 3.0) * (1.0 + sin(_t * 1.3) * 0.03)
+	# Prompt blinks gently; the blob bobs like it's barely there. Pixel art
+	# moves in whole pixels (round), never fractional scale, so it stays crisp.
+	prompt.visible = not menu.visible and sin(_t * 2.0) > -0.6
+	blob.position.y = BLOB_Y + round(sin(_t * 1.3) * 1.5)
 
 
 func _unhandled_input(event: InputEvent) -> void:

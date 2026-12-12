@@ -1,29 +1,50 @@
-[gd_scene format=3 uid="uid://dym5nbneqwtkd"]
+[gd_scene load_steps=5 format=3 uid="uid://dym5nbneqwtkd"]
 
 [ext_resource type="Script" uid="uid://c3foj85totfgb" path="res://hud/UI.gd" id="1_6ca3a"]
-[ext_resource type="Texture2D" path="res://art/ui/pip.svg" id="2_pip"]
+[ext_resource type="Script" path="res://ui/pixel_screen.gd" id="2_screen"]
+[ext_resource type="Texture2D" path="res://art/ui/pixel/pip_full.png" id="3_full"]
+[ext_resource type="Texture2D" path="res://art/ui/pixel/pip_empty.png" id="4_empty"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1919047739]
 script = ExtResource("1_6ca3a")
+pip_full = ExtResource("3_full")
+pip_empty = ExtResource("4_empty")
 
-[node name="Pips" type="HBoxContainer" parent="." unique_id=2090745206]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 60.0
-offset_bottom = 60.0
-theme_override_constants/separation = 6
+[node name="Screen" type="Control" parent="."]
+mouse_filter = 2
+script = ExtResource("2_screen")
 
-[node name="Pip1" type="TextureRect" parent="Pips" unique_id=205143801]
-custom_minimum_size = Vector2(24, 24)
+[node name="Pips" type="HBoxContainer" parent="Screen" unique_id=2090745206]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 40.0
+offset_bottom = 14.0
+mouse_filter = 2
+theme_override_constants/separation = 1
+
+[node name="Pip1" type="TextureProgressBar" parent="Screen/Pips" unique_id=205143801]
 layout_mode = 2
-texture = ExtResource("2_pip")
+max_value = 1.0
+step = 0.0
+value = 1.0
+fill_mode = 3
+texture_under = ExtResource("4_empty")
+texture_progress = ExtResource("3_full")
 
-[node name="Pip2" type="TextureRect" parent="Pips" unique_id=1216628298]
-custom_minimum_size = Vector2(24, 24)
+[node name="Pip2" type="TextureProgressBar" parent="Screen/Pips" unique_id=1216628298]
 layout_mode = 2
-texture = ExtResource("2_pip")
+max_value = 1.0
+step = 0.0
+value = 1.0
+fill_mode = 3
+texture_under = ExtResource("4_empty")
+texture_progress = ExtResource("3_full")
 
-[node name="Pip3" type="TextureRect" parent="Pips" unique_id=1788985282]
-custom_minimum_size = Vector2(24, 24)
+[node name="Pip3" type="TextureProgressBar" parent="Screen/Pips" unique_id=1788985282]
 layout_mode = 2
-texture = ExtResource("2_pip")
+max_value = 1.0
+step = 0.0
+value = 1.0
+fill_mode = 3
+texture_under = ExtResource("4_empty")
+texture_progress = ExtResource("3_full")

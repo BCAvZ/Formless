@@ -19,11 +19,10 @@ func _ready() -> void:
 	add_child(s)
 	var l := Label.new()
 	l.text = text
+	PixelText.world(l, 80.0)
 	l.position = Vector2(-40, -36)
-	l.size = Vector2(80, 20)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_color_override("font_color", Color(0.91, 0.89, 1.0, 0.8))
-	l.add_theme_font_size_override("font_size", 11)
 	add_child(l)
 
 
