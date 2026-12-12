@@ -17,7 +17,9 @@ Deferred, not forgotten. Distilled from the original Backlog, Skills, Enemies an
 - **Uncatchable enemies:** no hurtbox that listens for `player_attack`, so trying harder can't break the encounter.
 - **Voice vocabulary:** which words exist, where you overhear them (via Remember), and what each one does. This would be the most expensive subsystem in the game. Voice currently says one line.
 - **Memory anchors:** Remember plays back "what was here before", including retroactive anchors in Joy and Anger.
-- **Travelling merchant** between worlds, where fragments become spendable. Speculative wares: Compass shard, Soft tongue, Wax skin, Quiet step, Anchor stone.
+- **More Hoarder wares** (built: Lantern seed, Pulse shard, Last gift). Speculative: Compass shard, Soft tongue, Wax skin, Quiet step, Anchor stone.
+- **Return-trip collectibles:** 4 Pulse shards, 8 keepsakes and the extra caches go behind the connected map's return locks (deferred to the map PRs).
+- **A Sadness glyph** (Sadness has none). Deferred.
 
 ## Glyphs not yet built
 
@@ -41,5 +43,4 @@ Anger: Counter, Hot blood, Cinder. Sadness: Pas (a sideways glide that ignores r
 - **What does the blob carry between worlds besides form?** Tone, memory, words?
 - **Joy still point: pool or bathtub?** The demo uses a pool; the bathtub is funnier.
 - **Does the Specter encounter change the nearest still point?** Maybe ambiently (palette, sound).
-- **Fragment score:** how and where it's shown.
 - Resting at still points: currently unlimited and bench-style (stand in the pool and press Up). Revisit during difficulty tuning.

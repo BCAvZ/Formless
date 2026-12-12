@@ -112,3 +112,8 @@ script = ExtResource("2_room_cam")
 room_size = Vector2(2000, 648)
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="PulseShard1" parent="Pickups" instance=ExtResource("11_pickup")]
+position = Vector2(1150, 440)
+kind = 5
+pickup_id = "s1_shard_1"

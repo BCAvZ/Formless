@@ -1,5 +1,6 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="40_pickup"]
 [ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
@@ -93,3 +94,9 @@ boss = NodePath("../Tantrum")
 
 [node name="Shape" type="CollisionShape2D" parent="StartTrigger"]
 shape = SubResource("RectangleShape2D_1")
+
+[node name="KeepsakeNightlight" parent="Pickups" instance=ExtResource("40_pickup")]
+position = Vector2(1080, 546)
+kind = 6
+pickup_id = "f3h_keepsake_nightlight"
+keepsake_id = "nightlight"
