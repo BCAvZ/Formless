@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="7_platform"]
 [ext_resource type="Texture2D" path="res://art/joy/pixel/ground_fill.png" id="8_tile_gro"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="9_pickup"]
+[ext_resource type="PackedScene" path="res://worlds/still_point.tscn" id="m_still_poin"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(40, 160)
@@ -91,3 +92,11 @@ position = Vector2(90, 540)
 position = Vector2(90, 540)
 script = ExtResource("2_room_cam")
 room_size = Vector2(1152, 648)
+
+[node name="StillPoint" parent="." instance=ExtResource("m_still_poin")]
+position = Vector2(300, 560)
+
+[node name="From_Still_Point" type="Marker2D" parent="Entries"]
+position = Vector2(380, 540)
+script = ExtResource("4_room_ent")
+entry_name = "from_still_point"

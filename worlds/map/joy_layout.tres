@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MapLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://worlds/map/map_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+world = "joy"
+color = Color(1.000, 0.894, 0.604, 1)
+rooms = {
+"res://worlds/joy/room_01_wake.tscn": Rect2(0, 846, 1152, 648),
+"res://worlds/joy/room_04_hollow.tscn": Rect2(1152, 0, 2304, 648),
+"res://worlds/joy/room_02_garden.tscn": Rect2(1152, 846, 2304, 648),
+"res://worlds/joy/room_03_climb.tscn": Rect2(3456, 450, 1152, 972),
+"res://worlds/joy/room_05_long_stretch.tscn": Rect2(4608, 331, 3456, 972),
+"res://worlds/joy/room_06_approach.tscn": Rect2(8064, 371, 1728, 648),
+"res://worlds/joy_boss_arena.tscn": Rect2(9792, 331, 2304, 648)
+}
+doors = {
+"res://worlds/joy/room_01_wake.tscn": PackedVector2Array(1152, 480),
+"res://worlds/joy/room_04_hollow.tscn": PackedVector2Array(2304, 480),
+"res://worlds/joy/room_02_garden.tscn": PackedVector2Array(10, 480, 2304, 440),
+"res://worlds/joy/room_03_climb.tscn": PackedVector2Array(42, 836, 1152, 301, 13, 30),
+"res://worlds/joy/room_05_long_stretch.tscn": PackedVector2Array(10, 420, 3456, 520),
+"res://worlds/joy/room_06_approach.tscn": PackedVector2Array(10, 480, 1690, 480),
+"res://worlds/joy_boss_arena.tscn": PackedVector2Array(-10, 480)
+}
+pools = {
+"res://worlds/joy/room_01_wake.tscn": PackedVector2Array(300, 560),
+"res://worlds/joy/room_04_hollow.tscn": PackedVector2Array(),
+"res://worlds/joy/room_02_garden.tscn": PackedVector2Array(),
+"res://worlds/joy/room_03_climb.tscn": PackedVector2Array(700, 916),
+"res://worlds/joy/room_05_long_stretch.tscn": PackedVector2Array(),
+"res://worlds/joy/room_06_approach.tscn": PackedVector2Array(),
+"res://worlds/joy_boss_arena.tscn": PackedVector2Array(1152, 600)
+}

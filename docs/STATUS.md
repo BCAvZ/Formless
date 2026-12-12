@@ -27,6 +27,10 @@ Each PR targets the previous one's branch; GitHub re-targets the next one after 
 
 The worlds now run **Joy → Anger → Fear → Sadness → ending**. Fear guards the way to grief; the Unspoken gives the head (Remember) and the Drowning One gives Voice. Built on top of the art stack (on `claude/pixel-ui`, PR #21) in branch `claude/project-thread-b031r9`. Suite on that branch: **96 tests, 293 checks, 0 failures**. The PR table below is the original build; the art PRs #13–#17 and #21 sit on top of #10.
 
+## Connected world, part 1 (2026-12-12)
+
+The worlds are starting to join into one map (Bart's "full metroidvania" call). Branch `claude/project-thread-brvkom`, stacked on the reorder branch. Shipped so far: a map of every room that fills in as you explore (pause menu → Map, and a HUD minimap), fast travel between still points you've rested at (stand in the pool, press Down), a new still point where the blob wakes, and boss arenas that stay open and quiet after the win. Suite on that branch: **105 tests, 441 checks, 0 failures**. Next parts: the seams between worlds, then the return locks. Design: `docs/design/world-map.md`.
+
 ## Next up
 
 1. **Play-test PR #1** with the checklist in `docs/design/spec-build-s8-s10.md`. Log anything off as a GitHub issue or in the project chat.

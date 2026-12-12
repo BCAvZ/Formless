@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MapLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://worlds/map/map_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+world = "anger"
+color = Color(1.000, 0.549, 0.353, 1)
+rooms = {
+"res://worlds/anger/room_a1_kiln_gate.tscn": Rect2(0, 1030, 1600, 648),
+"res://worlds/anger/room_a2_corridor.tscn": Rect2(1600, 1030, 1400, 648),
+"res://worlds/anger/room_a3_vents.tscn": Rect2(3000, 350, 1152, 1296),
+"res://worlds/anger/room_a4_doorway.tscn": Rect2(4152, 140, 1500, 648),
+"res://worlds/anger/room_a5_ash_run.tscn": Rect2(5652, 0, 3200, 800),
+"res://worlds/anger/room_a6_approach.tscn": Rect2(8852, 140, 1400, 648),
+"res://worlds/anger/arena_furnace.tscn": Rect2(10252, 100, 1600, 648)
+}
+doors = {
+"res://worlds/anger/room_a1_kiln_gate.tscn": PackedVector2Array(1600, 480),
+"res://worlds/anger/room_a2_corridor.tscn": PackedVector2Array(10, 480, 1400, 480),
+"res://worlds/anger/room_a3_vents.tscn": PackedVector2Array(10, 1160, 1152, 270),
+"res://worlds/anger/room_a4_doorway.tscn": PackedVector2Array(10, 480, 1500, 480),
+"res://worlds/anger/room_a5_ash_run.tscn": PackedVector2Array(10, 620, 3200, 620),
+"res://worlds/anger/room_a6_approach.tscn": PackedVector2Array(10, 480, 1370, 480),
+"res://worlds/anger/arena_furnace.tscn": PackedVector2Array(-10, 480)
+}
+pools = {
+"res://worlds/anger/room_a1_kiln_gate.tscn": PackedVector2Array(),
+"res://worlds/anger/room_a2_corridor.tscn": PackedVector2Array(),
+"res://worlds/anger/room_a3_vents.tscn": PackedVector2Array(300, 1240),
+"res://worlds/anger/room_a4_doorway.tscn": PackedVector2Array(),
+"res://worlds/anger/room_a5_ash_run.tscn": PackedVector2Array(),
+"res://worlds/anger/room_a6_approach.tscn": PackedVector2Array(),
+"res://worlds/anger/arena_furnace.tscn": PackedVector2Array(640, 600)
+}

@@ -34,6 +34,9 @@ Anger: Counter, Hot blood, Cinder. Sadness: Pas (a sideways glide that ignores r
 - Specter: a real art pass on the Fear glimpse; drone and chuckle audio.
 - Furnace limb-anchors that a charged Strike can destroy.
 - Joy palette shifts: desaturation in the Hollow, slight oversaturation in the Approach, Reveler phase tints.
+- Map: the pool's surface briefly shows another place the first time fast travel becomes possible (the wordless hint for "press Down"). Deferred.
+- Map: a sink/surface animation and sound of its own for fast travel (today it reuses the rest sound and a fade). Deferred.
+- Map: pins you place yourself. Deferred.
 
 ## Open questions
 

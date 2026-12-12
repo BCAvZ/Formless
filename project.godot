@@ -23,6 +23,7 @@ WorldState="*res://autoloads/world_state.gd"
 SaveGame="*res://autoloads/save_game.gd"
 Transition="*res://autoloads/transition.gd"
 Audio="*res://autoloads/audio.gd"
+WorldMap="*res://autoloads/world_map.tscn"
 PauseMenu="*res://ui/pause_menu.gd"
 PixelGrid="*res://autoloads/pixel_grid.gd"
 

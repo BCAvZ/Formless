@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="MapLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://worlds/map/map_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+world = "fear"
+color = Color(0.745, 0.588, 1.000, 1)
+rooms = {
+"res://worlds/fear/room_f1_threshold.tscn": Rect2(0, 70, 2000, 648),
+"res://worlds/fear/room_f2_watcher.tscn": Rect2(2000, 0, 1600, 648),
+"res://worlds/fear/room_f3_stair.tscn": Rect2(3600, 240, 1152, 1296),
+"res://worlds/fear/room_f3h_tantrum.tscn": Rect2(4752, 240, 1152, 648),
+"res://worlds/fear/room_f4_audience.tscn": Rect2(4752, 920, 2400, 648),
+"res://worlds/fear/room_f5_approach.tscn": Rect2(7152, 920, 1152, 648),
+"res://worlds/fear/arena_unspoken.tscn": Rect2(8304, 880, 1400, 648)
+}
+doors = {
+"res://worlds/fear/room_f1_threshold.tscn": PackedVector2Array(2000, 410),
+"res://worlds/fear/room_f2_watcher.tscn": PackedVector2Array(10, 480, 1600, 480),
+"res://worlds/fear/room_f3_stair.tscn": PackedVector2Array(10, 240, 1170, 550, 1152, 1160),
+"res://worlds/fear/room_f3h_tantrum.tscn": PackedVector2Array(10, 480),
+"res://worlds/fear/room_f4_audience.tscn": PackedVector2Array(10, 480, 2390, 480),
+"res://worlds/fear/room_f5_approach.tscn": PackedVector2Array(10, 480, 1152, 480),
+"res://worlds/fear/arena_unspoken.tscn": PackedVector2Array(-10, 480)
+}
+pools = {
+"res://worlds/fear/room_f1_threshold.tscn": PackedVector2Array(),
+"res://worlds/fear/room_f2_watcher.tscn": PackedVector2Array(),
+"res://worlds/fear/room_f3_stair.tscn": PackedVector2Array(700, 1240),
+"res://worlds/fear/room_f3h_tantrum.tscn": PackedVector2Array(),
+"res://worlds/fear/room_f4_audience.tscn": PackedVector2Array(),
+"res://worlds/fear/room_f5_approach.tscn": PackedVector2Array(),
+"res://worlds/fear/arena_unspoken.tscn": PackedVector2Array(700, 600)
+}
