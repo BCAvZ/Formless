@@ -10,6 +10,14 @@ Deferred, not forgotten. Distilled from the original Backlog, Skills, Enemies an
 - **Fear:** **Outline** (a silhouette tied to the camera, banished with Unmake) and **Shape** (closes in when you look away). **Reflection** is a backtrack enemy that needs Voice, and a soft-cut candidate.
 - **Remaining hidden encounters:** other "X in Y" pairings are undesigned.
 
+## From the golden-rules scorecard (Dec 2026)
+
+- **Connect the worlds into one map** (decided 2026-12-12: full metroidvania). Today worlds are one-way, so rule 2 fails. Needs: world connections, a map screen, fast travel, later-verb secrets in earlier worlds.
+- **Give Remember a past:** memory anchors in Joy and Anger (see "Memory anchors" below).
+- **Make fragments visible or spendable** so detours have a payoff you can see.
+- **Corner correction** on jumps and dashes, if play-testing shows head-bonks.
+- **Procession pause:** add a sound cue if players misread the 3 s pause.
+
 ## Systems (patterns already designed)
 
 - **Reactive deaths:** each enemy gets `play_death(cause)`, so the death fits the verb that killed it. Example: a Hugger killed by Strike reacts with shock. Purely visual, but it adds a lot of tone.

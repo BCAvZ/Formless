@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-12_
 
 ## Where things stand
 
@@ -29,6 +29,10 @@ Each PR targets the previous one's branch; GitHub re-targets the next one after 
 2. **Confirm or change** the "Decisions made while building" listed in each PR / world doc (7 in the S8–S10 doc).
 3. **Merge #1 → #10 in order**, play-testing each world as it lands.
 4. Then: polish and backlog (`docs/design/backlog.md`).
+
+## Design rules
+
+Gameplay features are now judged against `docs/design/golden-rules.md`. The first scoring of the built game (`docs/design/golden-rules-scorecard.md`) finds the emotion-verbs and bosses strong, and the metroidvania structure weak: worlds are one-way, so nothing rewards going back. Bart chose to make it a full metroidvania (connected map, map screen, fast travel); that work hasn't started.
 
 ## Working mode
 
