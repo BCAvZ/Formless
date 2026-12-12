@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="drop_pickup"]
 [ext_resource type="Script" path="res://enemies/spitter/spitter.gd" id="1_sp"]
 [ext_resource type="Texture2D" path="res://art/enemies/spitter.svg" id="2_tex"]
 [ext_resource type="PackedScene" path="res://enemies/spitter/glob.tscn" id="3_glob"]
@@ -15,6 +16,7 @@ glob_scene = ExtResource("3_glob")
 max_hp = 3
 knockback = 0.0
 burst_color = Color(1, 0.42, 0.17, 1)
+drop_scene = ExtResource("drop_pickup")
 
 [node name="Model" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")

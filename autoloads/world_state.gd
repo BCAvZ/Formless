@@ -26,6 +26,9 @@ var _collected: Dictionary = {}
 # (Still called `score` because the save file and tests already use the name.)
 var score: int = 0
 
+# Fragments given to the Hoarder as its Last gift, in total (see hoarder.gd).
+var hoarder_given := 0
+
 # Keepsakes found, by id (e.g. "toy"). Dictionary used as a set.
 var _keepsakes: Dictionary = {}
 
@@ -111,6 +114,7 @@ func reset() -> void:
 	_collected.clear()
 	_flags.clear()
 	_keepsakes.clear()
+	hoarder_given = 0
 	score = 0
 	_specter_cave_sealed = false
 	next_entry = ""
@@ -125,6 +129,7 @@ func to_save() -> Dictionary:
 		"flags": _flags.keys(),
 		"score": score,
 		"keepsakes": _keepsakes.keys(),
+		"hoarder_given": hoarder_given,
 		"specter_cave_sealed": _specter_cave_sealed,
 	}
 
@@ -136,6 +141,7 @@ func from_save(data: Dictionary) -> void:
 	for f in data.get("flags", []):
 		_flags[String(f)] = true
 	score = int(data.get("score", 0))
+	hoarder_given = int(data.get("hoarder_given", 0))
 	for k in data.get("keepsakes", []):
 		_keepsakes[String(k)] = true
 	_specter_cave_sealed = bool(data.get("specter_cave_sealed", false))

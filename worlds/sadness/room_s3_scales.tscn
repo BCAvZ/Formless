@@ -1,5 +1,6 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
+[ext_resource type="PackedScene" path="res://npcs/hoarder/hoarder.tscn" id="30_hoarder"]
 [ext_resource type="Material" path="res://worlds/common/pixel_group_sadness.tres" id="90_pixgrp"]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
@@ -240,3 +241,8 @@ polygon = PackedVector2Array(0, 0, 32, 0, 32, 80, 0, 80)
 [node name="Shape" type="CollisionShape2D" parent="PartyEntrance/Seal"]
 position = Vector2(16, 40)
 shape = SubResource("RectangleShape2D_2")
+
+[node name="Hoarder" parent="Pickups" instance=ExtResource("30_hoarder")]
+position = Vector2(1000, 916)
+stock = Array[String](["lantern", "shard"])
+last_gift = true

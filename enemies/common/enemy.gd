@@ -24,6 +24,9 @@ signal died(kind: String)
 @export var knockback := 160.0
 @export var stagger_time := 0.6
 @export var burst_color := Color("#F5B02E")
+# Dropped on death: one fragment (pickup.tscn, set up as a transient drop).
+# Leave empty for creatures that shouldn't pay out (mid-bosses, story beats).
+@export var drop_scene: PackedScene
 
 var hp := 0
 var staggered := 0.0
@@ -95,7 +98,24 @@ func _on_staggered() -> void:
 func die(kind: String) -> void:
 	died.emit(kind)
 	_burst()
+	_drop_fragment()
 	queue_free()
+
+
+# One fragment per kill, so fights pay a little too. It isn't saved (the
+# creature comes back when the room reloads), so a player who wants a Pulse
+# shard from the Hoarder can earn it by fighting instead of searching.
+func _drop_fragment() -> void:
+	if drop_scene == null:
+		return
+	var drop := drop_scene.instantiate()
+	drop.transient = true
+	drop.kind = 0     # FRAGMENT_SMALL
+	var room := get_tree().current_scene
+	# Inside the room's pixel group, if it has one, so the chip gets pixelated.
+	var parent: Node = room.get_node_or_null("Pickups") if room.get_node_or_null("Pickups") else room
+	parent.add_child.call_deferred(drop)
+	drop.set_deferred("global_position", global_position + Vector2(0, -8))
 
 
 func _burst() -> void:
