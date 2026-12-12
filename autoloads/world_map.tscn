@@ -1,0 +1,12 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://autoloads/world_map.gd" id="1_map"]
+[ext_resource type="Script" path="res://worlds/map/map_layout.gd" id="6_layout"]
+[ext_resource type="Resource" path="res://worlds/map/joy_layout.tres" id="2_joy"]
+[ext_resource type="Resource" path="res://worlds/map/anger_layout.tres" id="3_anger"]
+[ext_resource type="Resource" path="res://worlds/map/fear_layout.tres" id="4_fear"]
+[ext_resource type="Resource" path="res://worlds/map/sadness_layout.tres" id="5_sadness"]
+
+[node name="WorldMap" type="Node"]
+script = ExtResource("1_map")
+layouts = Array[ExtResource("6_layout")]([ExtResource("2_joy"), ExtResource("3_anger"), ExtResource("4_fear"), ExtResource("5_sadness")])

@@ -32,6 +32,10 @@ func _ready() -> void:
 	position_smoothing_speed = FOLLOW_SPEED
 	target = get_tree().get_first_node_in_group("player")
 	make_current()
+	# Every room has exactly one RoomCamera, so this is where a room tells the
+	# map "the blob is here now" (the room scene is this camera's owner).
+	if owner:
+		WorldState.visit(owner.scene_file_path)
 
 
 func _process(delta: float) -> void:

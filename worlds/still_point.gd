@@ -8,7 +8,12 @@
 #               get up again a moment later. Continue resumes here (at the
 #               RoomEntry named `entry_name`).
 #   WORLD_END — the end of a world (after its boss): rest, then the dream
-#               drifts on into the next world (`next_scene`).
+#               drifts on into the next world (`next_scene`). Only the first
+#               time: after that it's an ordinary REST pool.
+#
+# Fast travel: all still water is connected. Standing in a pool you've
+# rested at, press Down to sink into it; the map opens and you can surface
+# at any other pool you've rested at.
 #
 # The boss-arena still point starts hidden; the reward sequence calls
 # reveal() during the silence and activate() when control returns.
@@ -40,6 +45,9 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	# A world-end pool you've already drifted from is just a resting place now.
+	if mode == Mode.WORLD_END and WorldState.has_flag(_drift_flag()):
+		mode = Mode.REST
 	if start_hidden:
 		modulate.a = 0.0
 		active = false
@@ -72,6 +80,9 @@ func _physics_process(_delta: float) -> void:
 			var wants_rest := mode == Mode.WORLD_END or Input.is_action_pressed("ui_up")
 			if _player_left and wants_rest and body.is_on_floor():
 				_rest(body)
+			elif mode == Mode.REST and _can_sink() and body.is_on_floor() \
+					and Input.is_action_just_pressed("ui_down") and not Input.is_action_pressed("hop"):
+				_sink(body)
 			return
 	if not inside:
 		_player_left = true
@@ -91,8 +102,10 @@ func _rest(player: Node2D) -> void:
 	sink.tween_property(player, "scale", Vector2(1.4, 0.4), SINK_TIME)
 	await sink.finished
 
-	var room_path := get_tree().current_scene.scene_file_path
+	var room_path := _room_path()
+	WorldState.mark_rested(room_path, entry_name)
 	if mode == Mode.WORLD_END:
+		WorldState.set_flag(_drift_flag())
 		# Save as if already standing at the start of the next world.
 		SaveGame.save_checkpoint(next_scene, next_entry)
 		await Transition.fade_out(WORLD_END_FADE)
@@ -107,6 +120,45 @@ func _rest(player: Node2D) -> void:
 	await rise.finished
 	player.unlock_movement()
 	_resting = false
+
+
+# --- Fast travel ---
+
+func _room_path() -> String:
+	return owner.scene_file_path if owner else get_tree().current_scene.scene_file_path
+
+
+func _drift_flag() -> String:
+	return "drifted:" + _room_path()
+
+
+# Sinking needs this pool to be one you've rested at, and somewhere else to go.
+func _can_sink() -> bool:
+	return WorldState.has_rested(_room_path()) and WorldState.rested_count() >= 2
+
+
+func _sink(player: Node2D) -> void:
+	_resting = true
+	Audio.sfx("still_point", 0.0)
+	player.lock_movement(self, false)
+	var sink = create_tween().set_parallel(true)
+	sink.tween_property(player, "global_position:x", global_position.x, SINK_TIME * 0.5)
+	sink.tween_property(player, "scale", Vector2(1.6, 0.2), SINK_TIME * 0.5)
+	await sink.finished
+
+	# The map opens as a picker; it answers with where to surface, or {} if
+	# the player changed their mind.
+	var dest: Dictionary = await PauseMenu.pick_travel(_room_path())
+	if not dest.is_empty() and dest.path != _room_path():
+		SaveGame.save_checkpoint(dest.path, dest.entry)
+		Transition.go_to(dest.path, dest.entry, 0.6, 0.6)
+		return
+	var rise = create_tween()
+	rise.tween_property(player, "scale", Vector2.ONE, 0.3)
+	await rise.finished
+	player.unlock_movement()
+	_resting = false
+	_player_left = false
 
 
 func _draw() -> void:

@@ -25,6 +25,9 @@ size = Vector2(40, 300)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
 size = Vector2(1800, 60)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_map"]
+size = Vector2(20, 160)
+
 [node name="ArenaFurnace" type="Node2D"]
 
 [node name="Backdrop" parent="." instance=ExtResource("12_anger_ba")]
@@ -126,3 +129,17 @@ still_point = NodePath("../StillPoint")
 post_boss_music = NodePath("../PostBossMusic")
 
 [node name="PostBossMusic" type="AudioStreamPlayer" parent="."]
+
+[node name="ToApproach" type="Area2D" parent="Transitions"]
+position = Vector2(10, 520)
+script = ExtResource("3_room_tra")
+target_scene = "res://worlds/anger/room_a6_approach.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToApproach"]
+shape = SubResource("RectangleShape2D_map")
+
+[node name="From_Still_Point" type="Marker2D" parent="Entries"]
+position = Vector2(730, 580)
+script = ExtResource("4_room_ent")
+entry_name = "from_still_point"

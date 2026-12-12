@@ -43,8 +43,22 @@ const T_CONTROL_RETURN_AT = 7.0
 
 
 func _ready() -> void:
+	# Coming back after the win: the boss already gave its gift, so it's gone
+	# and the arena is a quiet room with a still point in it.
+	if AbilityManager.is_unlocked(reward_ability):
+		_already_won()
+		return
 	if boss:
 		boss.defeated.connect(_on_boss_defeated)
+
+
+func _already_won() -> void:
+	if boss:
+		boss.queue_free()
+		boss = null
+	if still_point:
+		still_point.modulate.a = 1.0
+		still_point.activate()
 
 
 func _on_boss_defeated() -> void:
@@ -85,6 +99,7 @@ func _grow_legs() -> void:
 
 func _return_control() -> void:
 	player.unlock_movement()
+	get_tree().call_group("minimap", "hide_for_drama", false)
 	if still_point:
 		still_point.activate()
 

@@ -9,7 +9,7 @@
 # from the scene path (see _track_for_scene). Boss arenas start silent; the
 # boss's entry trigger calls boss_music().
 #
-# Also owns the player's settings (music + sfx volume, fullscreen), saved to
+# Also owns the player's settings (music + sfx volume, fullscreen, minimap), saved to
 # user://settings.cfg and applied to the "Music" and "SFX" audio buses.
 extends Node
 
@@ -20,6 +20,7 @@ const MUSIC_FADE = 1.2
 var music_volume := 0.7
 var sfx_volume := 0.8
 var fullscreen := false
+var minimap := true
 
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _next_sfx := 0
@@ -190,6 +191,11 @@ func set_fullscreen(on: bool) -> void:
 	_apply()
 
 
+func set_minimap(on: bool) -> void:
+	minimap = on
+	save_settings()
+
+
 func _apply() -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(maxf(music_volume, 0.0001)))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(maxf(sfx_volume, 0.0001)))
@@ -203,6 +209,7 @@ func save_settings() -> void:
 	c.set_value("audio", "music", music_volume)
 	c.set_value("audio", "sfx", sfx_volume)
 	c.set_value("video", "fullscreen", fullscreen)
+	c.set_value("video", "minimap", minimap)
 	c.save(SETTINGS_PATH)
 
 
@@ -212,6 +219,7 @@ func load_settings() -> void:
 		music_volume = c.get_value("audio", "music", music_volume)
 		sfx_volume = c.get_value("audio", "sfx", sfx_volume)
 		fullscreen = c.get_value("video", "fullscreen", fullscreen)
+		minimap = c.get_value("video", "minimap", minimap)
 	_apply()
 
 

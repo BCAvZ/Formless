@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="MapLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://worlds/map/map_layout.gd" id="1_layout"]
+
+[resource]
+script = ExtResource("1_layout")
+world = "sadness"
+color = Color(0.549, 0.745, 0.941, 1)
+rooms = {
+"res://worlds/sadness/room_s1_shore.tscn": Rect2(0, 1646, 2000, 648),
+"res://worlds/sadness/room_s2_chamber.tscn": Rect2(2000, 1506, 1600, 648),
+"res://worlds/sadness/room_s3p_party.tscn": Rect2(2448, 710, 1152, 648),
+"res://worlds/sadness/room_s4_procession.tscn": Rect2(2800, 0, 2400, 648),
+"res://worlds/sadness/room_s3_scales.tscn": Rect2(3600, 1150, 1600, 972),
+"res://worlds/sadness/room_s5_descent.tscn": Rect2(5200, 0, 1152, 1296),
+"res://worlds/sadness/arena_drowning.tscn": Rect2(6352, 640, 1400, 648),
+"res://worlds/fear/ending.tscn": Rect2(7752, 640, 1152, 648)
+}
+doors = {
+"res://worlds/sadness/room_s1_shore.tscn": PackedVector2Array(2000, 340),
+"res://worlds/sadness/room_s2_chamber.tscn": PackedVector2Array(10, 480, 1600, 480),
+"res://worlds/sadness/room_s3p_party.tscn": PackedVector2Array(),
+"res://worlds/sadness/room_s4_procession.tscn": PackedVector2Array(10, 480, 2390, 480),
+"res://worlds/sadness/room_s3_scales.tscn": PackedVector2Array(10, 836, 10, 520, 12, 40),
+"res://worlds/sadness/room_s5_descent.tscn": PackedVector2Array(10, 240, 1152, 1160),
+"res://worlds/sadness/arena_drowning.tscn": PackedVector2Array(-10, 480),
+"res://worlds/fear/ending.tscn": PackedVector2Array()
+}
+pools = {
+"res://worlds/sadness/room_s1_shore.tscn": PackedVector2Array(),
+"res://worlds/sadness/room_s2_chamber.tscn": PackedVector2Array(),
+"res://worlds/sadness/room_s3p_party.tscn": PackedVector2Array(),
+"res://worlds/sadness/room_s4_procession.tscn": PackedVector2Array(),
+"res://worlds/sadness/room_s3_scales.tscn": PackedVector2Array(200, 916),
+"res://worlds/sadness/room_s5_descent.tscn": PackedVector2Array(),
+"res://worlds/sadness/arena_drowning.tscn": PackedVector2Array(640, 600),
+"res://worlds/fear/ending.tscn": PackedVector2Array()
+}

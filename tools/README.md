@@ -20,6 +20,7 @@ this folder (`.gdignore`).
 | `generate_pixel_ui.py` | The pixel font (`.fnt` bitmap font), HUD pips, buttons, slider, toggle and title vignette in `art/ui/pixel/` (Pillow) |
 | `apply_pixel_groups.py` | Turns a world's room groups and boss roots into pixel groups (edits .tscn) |
 | `generate_audio.py` | All music + sound effects in `audio/` (numpy + ffmpeg) |
+| `generate_map_layouts.py` | The map layouts in `worlds/map/*_layout.tres` (reads room scenes, never writes them; safe to re-run) |
 | `generate_fear.py` | Fear rooms (F1–F5, F3H), the Unspoken's arena, the ending, Fear's platform + backdrop |
 
 **Careful:** re-running a scene generator overwrites those `.tscn` files.

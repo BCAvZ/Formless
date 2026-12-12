@@ -22,6 +22,8 @@ const PIP_ROWS = 9.0      # a pip is 9 art pixels tall: fill moves in whole rows
 
 func _ready() -> void:
 	Health.health_changed.connect(_on_health_changed)
+	# The minimap, top-right (hud/minimap.gd).
+	$Screen.add_child(Minimap.new())
 	# Seed initial state — Health may already have a value before HUD spawned.
 	_on_health_changed(Health.current, Health.MAX_HP)
 
