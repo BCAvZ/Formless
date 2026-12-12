@@ -143,6 +143,10 @@ Three tabs across the top: **self · map · settings**. Switch with Left/Right (
 - One world per page. LB/RB (Q/E) flips between worlds you've visited; it opens on the current one.
 - A room appears only after you've entered it: dark fill in the world colour, 1 px bright rim, 1 px gaps where doors are.
 - Symbols are kept to a minimum: **you** (the cursor blob) and **rest pools** (a small warm glow), plus whatever the connected-world design adds (seen locks, fast-travel points), each drawn as one tiny glyph. No legend.
+- **Page order** follows the world order: Joy, Anger, Fear, Sadness (Bart's reorder, 2026-12-12).
+- **Seams** (doorways that cross into another world): once walked, a 3 px arrow in the neighbour world's colour on the room edge, pointing off the page. Pressing LB/RB toward it lands on that page.
+- **Seen locks:** a 3x3 mark, Dim until you own the verb that opens it, then softly glowing (slow 1.5 s pulse) in the world colour. No icon per verb: the player remembers what the lock looked like.
+- **Fast travel** reuses this page as a picker when opened from a rest pool: rested pools are selectable (cursor blob jumps between them), LB/RB still flips worlds, confirm travels, back cancels.
 - *Why:* in a metroidvania the map is a memory aid, not a guide. Drawing only where you've been rewards exploring, keeps secrets secret, and fits a dream that is remembering itself.
 
 ### Minimap
