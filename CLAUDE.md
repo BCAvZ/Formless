@@ -76,6 +76,7 @@ Full vision: `docs/design/vision.md`.
 | `docs/design/world-02-anger.md`, `world-03-sadness.md`, `world-04-fear.md` | Each world as built |
 | `docs/design/spec-build-s8-s10.md` | Joy world / Reveler / Legs build notes + play-test checklist |
 | `docs/design/art-style.md` | Art rules and palettes |
+| `docs/design/ui.md` | UI/HUD spec: principles, audit, HUD, menus, map, controls (+ mockups in `docs/design/ui/`) |
 | `docs/design/roadmap.md` | The 10-PR roadmap and the Silksong movement mapping |
 | `docs/design/backlog.md` | Everything deferred, open questions |
 | `README.md`, `ASSETS.md`, `tools/README.md` | Player-facing overview, asset provenance, generators |

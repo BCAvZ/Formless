@@ -33,11 +33,17 @@ Anger: Counter, Hot blood, Cinder. Sadness: Pas (a sideways glide that ignores r
 - Furnace limb-anchors that a charged Strike can destroy.
 - Joy palette shifts: desaturation in the Hollow, slight oversaturation in the Approach, Reveler phase tints.
 
+## UI (from `ui.md`)
+
+- **Control rebinding** on the pause controls page, saved with the audio settings.
+- **Debug overlay on F1** for the play-test tuning sliders (zoom, Unmake drain), debug builds only.
+- **Flash reduction** toggle for hit flashes and white-outs.
+- **Cursor blob takes the player's current form** in menus.
+
 ## Open questions
 
 - **What does the final form look like** beyond mouth and eyes? It should feel earned, not spectacular.
 - **What does the blob carry between worlds besides form?** Tone, memory, words?
 - **Joy still point: pool or bathtub?** The demo uses a pool; the bathtub is funnier.
 - **Does the Specter encounter change the nearest still point?** Maybe ambiently (palette, sound).
-- **Fragment score:** how and where it's shown.
 - Resting at still points: currently unlimited and bench-style (stand in the pool and press Up). Revisit during difficulty tuning.
