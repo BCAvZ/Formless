@@ -1,6 +1,6 @@
 # Status
 
-_Last updated: 2026-12-06_
+_Last updated: 2026-12-12_
 
 ## Where things stand
 
@@ -22,6 +22,10 @@ _Last updated: 2026-12-06_
 | #10 | `claude/audio-polish` | Music + SFX, juice, settings, export presets |
 
 Each PR targets the previous one's branch; GitHub re-targets the next one after each merge. **Merge #1 first.**
+
+## World reorder (2026-12-12)
+
+The worlds now run **Joy → Anger → Fear → Sadness → ending**. Fear guards the way to grief; the Unspoken gives the head (Remember) and the Drowning One gives Voice. Built on top of the art stack (on `claude/pixel-ui`, PR #21) in branch `claude/project-thread-b031r9`. Suite on that branch: **96 tests, 293 checks, 0 failures**. The PR table below is the original build; the art PRs #13–#17 and #21 sit on top of #10.
 
 ## Next up
 

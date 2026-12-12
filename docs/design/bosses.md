@@ -24,7 +24,21 @@ Design reference, condensed from the original Bosses doc (May 2026). For **what 
 - *Vent Roar* (phase 3): it inhales, then fire fills the upper arena.
 - *Defeat:* Slam the core while it inhales. Reward: **Strike + Arms**. As built: the core sits at floor height so a grounded dash reaches it, and the limb-anchors were deferred.
 
-## Sadness
+## Fear (world 3, the guardian)
+
+Fear stands in front of grief and tries to scare the blob away before it can reach it.
+
+**The Watcher** (mid-boss, teacher). Tall, one eye, harmless. It fades and walks through a wall of eyes. The player watches it cross and learns **Unmake**. It's gone when the player looks back.
+
+**The Audience** (mid-boss, wall). A long dark hall of unmoving figures whose eyes sweep cones of sight. Being seen hurts. Shade, Unmake and Stillness get the player across. This is the first encounter that punishes raw movement, and there is no triumph at the end. As built: getting caught costs 1 HP and sends the blob back to the nearest shade.
+
+**The Unspoken** (world boss). Many eyes, no mouth, never makes a sound. A tall, incomplete silhouette that's mostly dark. Its cycle is Reach, Whisper, Reach, Witness.
+- *Reach:* a hand sweeps the arena. Unmake passes through it. A pale afterimage shows its path first (this used to need Remember; now it's part of the telegraph).
+- *Whisper:* words that all mean "turn back" ("go back", "not yet", "don't look", "I'm scared") fall from the dark. They are heard, not seen, so Unmake doesn't help.
+- *Witness:* the great eye opens on the floor. Damage taken counts double. Only a charged Strike hurts it.
+- *Defeat:* charged Strikes during Witness. Reward: **Remember** (the head). Once Fear is faced, the blob can remember what it was guarding.
+
+## Sadness (world 4, the last)
 
 **The Mirror** (mid-boss, teacher). A pale double of the blob that replays the player's movement two seconds late. Hitting it leaves echoes. The player learns **Linger**, and the Mirror dissolves gently when its path meets the player's own echo. It's a recognition, not a kill. No music, only ripples.
 
@@ -34,25 +48,13 @@ Design reference, condensed from the original Bosses doc (May 2026). For **what 
 - *Tide Pull:* a current drags the blob toward it. Anchor with an echo.
 - *Old Song:* slow columns of sound-pressure sink through the arena.
 - *Hand Reach:* a slow hand closes where the blob was. Getting caught means being held, and breaking free costs 1 HP.
-- *Defeat:* when the hand closes on an echo, it is held open. That opens a window to strike. Three windows. It doesn't die, exactly; it looks up and hands something over. Reward: **Remember** (the head).
-
-## Fear
-
-**The Watcher** (mid-boss, teacher). Tall, one eye, harmless. It fades and walks through a wall of eyes. The player watches it cross and learns **Unmake**. It's gone when the player looks back.
-
-**The Audience** (mid-boss, wall). A long dark hall of unmoving figures whose eyes sweep cones of sight. Being seen hurts. Shade, Unmake and Stillness get the player across. This is the first encounter that punishes raw movement, and there is no triumph at the end. As built: getting caught costs 1 HP and sends the blob back to the nearest shade.
-
-**The Unspoken** (world boss). Many eyes, no mouth, never makes a sound. A tall, incomplete silhouette that's mostly dark. Its cycle is Reach, Whisper, Reach, Witness.
-- *Reach:* a hand sweeps the arena. Unmake passes through it. Remember shows its afterimage first.
-- *Whisper:* unsaid words ("sorry", "stay", "I'm scared") fall from the dark. They are heard, not seen, so Unmake doesn't help.
-- *Witness:* the great eye opens on the floor. Damage taken counts double. Only a charged Strike hurts it.
-- *Defeat:* charged Strikes during Witness. Reward: **Voice**. The blob that wins has to be almost real.
+- *Defeat:* when the hand closes on an echo, it is held open. That opens a window to strike. Three windows. It doesn't die, exactly; it looks up and hands something over. Reward: **Voice** (mouth and open eyes). It is the last boss: after grief, the blob can speak.
 
 ---
 
 ## Hidden encounters ("X in Y")
 
 - **Fear in Joy: the Specter** (Joy, the Hollow cave). Built. It ends the same way on either branch, and recognition stays private.
-- **Joy in Sadness: the Leftover** (Sadness, the Party). Built; see `world-03-sadness.md`.
-- **Anger in Fear: the Tantrum** (Fear, F3H). Built; see `world-04-fear.md`.
+- **Joy in Sadness: the Leftover** (Sadness, the Party). Built; see `world-04-sadness.md`.
+- **Anger in Fear: the Tantrum** (Fear, F3H). Built; see `world-03-fear.md`.
 - Other pairings (Sadness in Anger, Fear in Sadness, …) are undesigned. Decide which are worth making.

@@ -2,7 +2,7 @@
 
 A vibe-coded metroidvania built in Godot 4 — my first ever game project.
 
-The player controls a formless blob, a dream trying to become real. To exist, it must pass through four standalone emotional worlds — Joy, Anger, Sadness, Fear — each ending in a boss that embodies the emotion itself. Completing a world adds to the blob's form. The final form is the sum of all four.
+The player controls a formless blob, a dream trying to become real. To exist, it must pass through four emotional worlds — Joy, Anger, Fear, Sadness — each ending in a boss that embodies the emotion itself. Completing a world adds to the blob's form. The final form is the sum of all four.
 
 ## Status
 
@@ -10,8 +10,8 @@ The player controls a formless blob, a dream trying to become real. To exist, it
 
 - **Joy** — seven rooms, the Specter in the Hollow, the Reveler → *Legs*
 - **Anger** — the Kiln Gate, the Charger (teaches Slam), Spitters, the Slag King, the Furnace → *Arms / Strike*
-- **Sadness** — the Shore, the Mirror (teaches Linger), the Scales, the Party (hidden), the Procession, the Drowning One → *Head / Remember*
-- **Fear** — the Threshold, the Watcher (teaches Unmake), the Dark Stair, the Tantrum (hidden), the Audience, the Unspoken → *Voice*
+- **Fear** — the Threshold, the Watcher (teaches Unmake), the Dark Stair, the Tantrum (hidden), the Audience, the Unspoken → *Head / Remember*
+- **Sadness** — the Shore, the Mirror (teaches Linger), the Scales, the Party (hidden), the Procession, the Drowning One → *Voice*
 - **The ending** — one word. Then credits.
 
 Movement takes its feel from Silksong (snappy acceleration, apex hang, momentum-carrying dash-jumps, down-pogo, ledge mantle) — mapped onto Formless's own verbs.

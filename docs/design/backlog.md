@@ -26,6 +26,8 @@ Anger: Counter, Hot blood, Cinder. Sadness: Pas (a sideways glide that ignores r
 
 ## Polish
 
+- World reorder follow-ups (deferred): F1 could get a Fear-native crossing instead of plain ledges; Sadness could use the head it now arrives with (memory platforms, false walls are unused since F1 changed); the ending scene could move out of `worlds/fear/`; retune Fear/Sadness difficulty after Bart's play-test (Fear was tuned as the finale).
+
 - Hugger: bear silhouette, breathing on approach, hand squish on grab, footsteps, squelch and sigh.
 - Reveler: particle dissolve on defeat; camera shake on Slam.
 - Legs flexing on jump.

@@ -8,10 +8,12 @@ The player is a formless blob: a dream trying to become real. To exist, it has t
 |---|---|---|---|
 | 01 Joy | Bright, overwhelming, dangerous in its excess. It looks welcoming, and that's the trick. | the Reveler | **Legs**: wobbly, a bit too long, the first hint of a body |
 | 02 Anger | Volatile ground. Things break, burn and push back. | the Furnace | **Arms / hands** (Strike) |
-| 03 Sadness | Slow, heavy, beautiful. The world resists forward motion. Memory and loss are the obstacles. | the Drowning One | **Head** (Remember), still eyeless |
-| 04 Fear | The final threshold. Existing at all is the risk. | the Unspoken | **Mouth and open eyes** (Voice) |
+| 03 Fear | The guardian. It tries to scare the blob away so it never has to face what's behind it. | the Unspoken | **Head** (Remember), still eyeless |
+| 04 Sadness | The last world. Slow, heavy, beautiful. The world resists forward motion. Memory and loss are the obstacles. | the Drowning One | **Mouth and open eyes** (Voice) |
 
 The blob starts barely there: semi-transparent, no edges, a gentle pulse. With each world it becomes more defined, more physical, more present. The full form should feel earned, not spectacular.
+
+Why this order: Fear stands in front of grief. It is the thing that keeps you from feeling the loss, so it has to be passed first. Once it's faced, the blob can *remember* (the head), and what it remembers is Sadness. Only after grief can it speak.
 
 The ending: a small dark room with the dreamer asleep. The blob speaks one line ("...I'm here."). White. Credits.
 
@@ -27,7 +29,7 @@ The ending: a small dark room with the dreamer asleep. The blob speaks one line 
 
 ## The boss arc
 
-The bosses act as counterweights to each other. The Reveler is small, mobile, smiling and loud. The Furnace is large, rooted, faceless and hot. The Drowning One is vast, slow, quiet and sad. The Unspoken is barely there. The bosses get bigger and less mobile across the game, until the last one is mostly absence. Sound follows the same arc: loud, hot, choral, silent.
+The bosses act as counterweights to each other. The Reveler is small, mobile, smiling and loud. The Furnace is large, rooted, faceless and hot. The Unspoken is barely there: all eyes, no mouth, telling you to turn back. The Drowning One is vast, slow, quiet and sad, and in its last phase it finally looks at the blob. Fear is absence that guards; grief is presence you have to sit with. Sound follows the arc: loud, hot, silent, choral.
 
 The verb the player needs also gets harder, more committed and more exposed with each boss: ranged (Swipe), then mobility (Slam), then positioning (Linger), then close range while being looked at (a charged Strike during Witness). By the final boss, the player has to stand still and be seen in order to do damage. That is the game's thesis in mechanical form.
 

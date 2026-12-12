@@ -1,16 +1,16 @@
-# World 03 — Sadness (as built, PRs #7–8)
+# World 04 — Sadness (as built, PRs #7–8; moved to last in the world reorder)
 
-Slow, heavy, beautiful. The world pushes back. Linger is the verb, and the Drowning One gives the head (Remember).
+The last world. Slow, heavy, beautiful. The world pushes back. Linger is the verb, and the Drowning One gives the last piece of form: **Voice** (mouth and open eyes). Its still point leads to the ending.
 
 ## Abilities in play
-- Arriving with: Swipe, Legs, Slam, Strike, Arms (wall cling/jump).
+- Arriving from Fear with: Swipe, Legs, Slam, Strike, Arms (wall cling/jump), Unmake, Remember (the head), and Stillness if found.
 - **Linger** (V / pad RB, taught by the Mirror): a ~0.35s pirouette leaves an echo for 3s; press again to snap back (brief i-frames). Echoes weigh light plates, absorb one hit, anchor you against currents.
-- **Remember** (Drowning One reward): head layer. Memory platforms become solid; false walls show outlines; needed to see the Unspoken's afterimages in Fear.
+- **Voice** (Drowning One reward): mouth and open eyes. Used by the ending ("...I'm here."); see `world-03-fear.md` for how Voice works.
 
 ## Rooms
 | Room | Content |
 |---|---|
-| S1 Shore | Rain, a headwind current (dash through it), 2 Weepers, a 140px cliff (charged jump + mantle) |
+| S1 Shore | Arrival from the Unspoken's still point. Rain, a headwind current (dash through it), 2 Weepers, a 140px cliff (charged jump + mantle) |
 | S2 Flooded Chamber | **The Mirror**: replays your path 2s late; hit it 3 times (it leaves echoes) → Linger. Your own echo in its path dissolves it → gate opens |
 | S3 Scales | Two light plates (blob + echo) open the climb; REST still point; a gust over the upper gap (dash-jump against it); a second plate pair opens the Party passage |
 | S3P The Party (hidden) | **Joy in Sadness**, see below |

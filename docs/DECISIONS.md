@@ -4,6 +4,7 @@ Locked calls. Don't re-open these unless Bart asks. Per-world build decisions ar
 
 ## Design — locked
 
+- **World order is Joy → Anger → Fear → Sadness** (Bart, 2026-12-12). Fear is the guardian that tries to scare the blob away from facing grief; the game ends on Sadness. Body parts follow the order: Legs (Joy), Arms (Anger), Head/Remember (Fear), Voice (Sadness), so speaking after grief is the ending.
 - **The boss is the emotion itself**, in all four worlds — not a guardian or representative of it.
 - **No jump before Legs** (Option B). Before the Joy boss the blob only has Hop (a small bounce). Legs is *discovered*, not granted: after the fight the player presses A and finds out they can jump. This keeps the unlock's weight.
 - **Ability rework (Session 7):** Squeeze was split into **Hop** (A, from spawn) and **Swipe** (X, taught by the Hugger). Reason: gating the basic attack until a boss was too late for a metroidvania core loop; the split gives early combat and keeps the Legs moment.
