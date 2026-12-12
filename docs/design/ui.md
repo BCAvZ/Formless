@@ -42,7 +42,7 @@ What already works well, and the spec keeps: the blob's body as the progress dis
 
 ## 3. Visual language
 
-Baseline from the art thread (`claude/pixel-ui`): 320x180 grid, `ui/pixel_theme.tres`, the "Formless" bitmap font (5x7 capitals, 10 px line; sizes 10 / 20 / 30 only), 9-slice panels 12x12 with a 1 px dark border, pixel slider and toggle. This spec builds on that.
+Baseline from the art thread (`claude/pixel-ui`, PR #21): 320x180 grid, `ui/pixel_theme.tres`, the "Formless" bitmap font (5x7 capitals, 10 px line; sizes 10 / 20 / 30 only), 9-slice panels 12x12 with a 1 px dark border, pixel slider and toggle. This spec builds on that.
 
 **Colours** (all UI, every world):
 
@@ -185,7 +185,7 @@ Phase 2 (backlog): rebinding from the controls page, saved alongside audio setti
 
 | Part | State |
 |---|---|
-| Pixel font, panels, slider, toggle, 9x9 drops | Being built by the art thread (`claude/pixel-ui`) |
+| Pixel font, panels, slider, toggle, 9x9 drops (dark-glass empty, 0..1 fill via `HUD.set_pip_fill`), blob cursor | Built in PR #21 (`claude/pixel-ui`). Menu labels there are still capitalised; switching to lowercase is part of this spec |
 | Health feedback states, save indicator, fragment flash | Spec |
 | Title menu + new-dream confirm, quit game | Spec |
 | Pause tabs, self page, settings (screen shake), controls page | Spec |
