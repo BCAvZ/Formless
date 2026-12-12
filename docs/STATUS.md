@@ -28,7 +28,8 @@ Each PR targets the previous one's branch; GitHub re-targets the next one after 
 1. **Play-test PR #1** with the checklist in `docs/design/spec-build-s8-s10.md`. Log anything off as a GitHub issue or in the project chat.
 2. **Confirm or change** the "Decisions made while building" listed in each PR / world doc (7 in the S8–S10 doc).
 3. **Merge #1 → #10 in order**, play-testing each world as it lands.
-4. Then: polish and backlog (`docs/design/backlog.md`).
+4. **UI/HUD:** follow `docs/design/ui.md`. The art thread's pixel-font redraw (`claude/pixel-ui`) is the baseline; the spec's additions (health feedback, title confirm, pause tabs, controls page) come after it.
+5. Then: polish and backlog (`docs/design/backlog.md`).
 
 ## Working mode
 
