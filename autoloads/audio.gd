@@ -77,7 +77,7 @@ func sfx(sound: String, pitch_jitter := 0.06, volume_db := 0.0) -> void:
 	p.play()
 
 
-var _last_hp := Health.MAX_HP
+var _last_hp := Health.max_hp
 
 func _on_health_changed(current: int, _max: int) -> void:
 	if current < _last_hp and current > 0:

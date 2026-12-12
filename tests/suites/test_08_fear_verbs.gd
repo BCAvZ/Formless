@@ -58,7 +58,7 @@ func test_unmake_drains_but_never_kills() -> void:
 	Health.heal_full()
 	press("unmake")
 	await seconds(2.7)
-	check(Health.current == Health.MAX_HP - 1, "Unmake costs 1 HP every 2.5s")
+	check(Health.current == Health.max_hp - 1, "Unmake costs 1 HP every 2.5s")
 	await seconds(3.0)
 	check(Health.current == 1, "it drains to 1...")
 	await seconds(2.6)
@@ -135,7 +135,7 @@ func test_audience_eye_catches_and_sends_back() -> void:
 	press("unmake")
 	await walk_to_x(600, 3.0)
 	await frames(3)
-	check(Health.current == Health.MAX_HP and player().global_position.x > 580, "the Audience can't see an Unmade blob")
+	check(Health.current == Health.max_hp and player().global_position.x > 580, "the Audience can't see an Unmade blob")
 	release("unmake")
 
 

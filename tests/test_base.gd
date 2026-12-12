@@ -31,7 +31,7 @@ func reset_game() -> void:
 	get_tree().paused = false
 	AbilityManager.reset()
 	WorldState.reset()
-	Health.heal_full()
+	Health.reset()
 
 
 func player() -> CharacterBody2D:

@@ -20,7 +20,7 @@ func _walk_right_until(x: float, timeout: float, danger: Callable) -> bool:
 	var f0 := Engine.get_physics_frames()
 	press("ui_right")
 	while (Engine.get_physics_frames() - f0) / PHYSICS_FPS < timeout:
-		if Health.current < Health.MAX_HP:
+		if Health.current < Health.max_hp:
 			Health.heal_full()
 		if player() == null or Transition.busy:
 			break

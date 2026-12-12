@@ -338,6 +338,40 @@ def build_sfx():
                                      osc("sine", hz("A5"), 0.2) * decay(int(0.2 * SR), 6)]), peak=0.4)
 
 
+def build_collectible_sfx():
+    """Collectibles (Pulse shards, keepsakes, the Hoarder). Separate so it can be
+    run on its own without re-rolling every other sound:
+    python3 tools/generate_audio.py collectibles"""
+    # Pulse shard: one soft heartbeat, "lub-dub".
+    n = int(0.25 * SR)
+    thump = osc("sine", 52, 0.25) * decay(n, 10)
+    beat = np.zeros(int(0.7 * SR))
+    place(beat, thump, 0.0)
+    place(beat, thump * 0.6, 0.28)
+    place(beat, osc("bell", hz("C6"), 0.3) * decay(int(0.3 * SR), 8) * 0.25, 0.0)
+    sfx("pulse", beat, verb=0.2, peak=0.6)
+    # A new pip grows: one strong heartbeat under a warm rising chord.
+    grow = np.zeros(int(1.6 * SR))
+    place(grow, thump * 1.6, 0.0)
+    place(grow, thump * 1.0, 0.28)
+    for i, nm in enumerate(["A3", "E4", "A4", "C#5"]):
+        place(grow, osc("tri", hz(nm), 1.0) * env(int(1.0 * SR), 0.1, 0.3, 0.5, 0.5) * 0.3, 0.3 + i * 0.07)
+    sfx("pulse_grow", grow, verb=0.45, peak=0.7)
+    # Keepsake: a single soft music-box note, left to ring.
+    n = int(1.6 * SR)
+    sfx("keepsake", osc("bell", hz("E5"), 1.6) * decay(n, 3) + osc("sine", hz("E6"), 1.6) * decay(n, 5) * 0.2,
+        verb=0.55, peak=0.45)
+    # Fragments flowing into the Hoarder: a low gulp.
+    n = int(0.35 * SR)
+    sfx("hoarder", sweep(220, 90, 0.35) * decay(n, 4) + lowpass_fast(noise(0.35), 400) * decay(n, 6) * 0.5,
+        verb=0.2, peak=0.6)
+
+
 if __name__ == "__main__":
-    build_sfx()
-    build_music()
+    import sys
+    if "collectibles" in sys.argv:
+        build_collectible_sfx()
+    else:
+        build_sfx()
+        build_collectible_sfx()
+        build_music()

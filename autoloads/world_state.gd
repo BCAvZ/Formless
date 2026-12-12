@@ -4,7 +4,8 @@
 #
 # Owns cross-room state that must survive scene changes and death reloads:
 #   - which pickups have been collected (so fragments/heals don't respawn)
-#   - the fragment score (score-only for the demo, no spending)
+#   - the fragment count (the currency spent at the Hoarder)
+#   - which keepsakes (the dreamer's objects) have been found
 #   - the Specter cave sealed flag (Session 11 sets it; Room 3 reads it)
 #   - which entry point the player should spawn at in the next room
 #
@@ -13,13 +14,20 @@ extends Node
 
 # Emitted whenever the fragment score changes — handy for a future score display.
 signal score_changed(new_score: int)
+# Emitted when a keepsake is found (see worlds/common/keepsakes.gd for the list).
+signal keepsake_found(keepsake_id: String)
 
 # Pickup IDs that have been collected. Dictionary used as a set (values always true).
 # ID convention: "r03_frag_2" = Room 3, fragment 2.
 var _collected: Dictionary = {}
 
-# Total fragment score. Small = 1, medium = 5, cache = 15 (values live in pickup.gd).
+# Fragments held: the currency. Small = 1, medium = 5, cache = 15 (values
+# live in pickup.gd), +1 per enemy. Spent at the Hoarder, never lost on death.
+# (Still called `score` because the save file and tests already use the name.)
 var score: int = 0
+
+# Keepsakes found, by id (e.g. "toy"). Dictionary used as a set.
+var _keepsakes: Dictionary = {}
 
 # Set by the Specter encounter (Session 11) once it resolves. Never unset in a run.
 var _specter_cave_sealed := false
@@ -51,6 +59,32 @@ func add_score(amount: int) -> void:
 	score_changed.emit(score)
 
 
+# Spend fragments. Returns false (and spends nothing) if there aren't enough.
+func spend(amount: int) -> bool:
+	if amount > score:
+		return false
+	score -= amount
+	score_changed.emit(score)
+	return true
+
+
+# --- Keepsakes ---
+
+func find_keepsake(keepsake_id: String) -> void:
+	if keepsake_id == "" or _keepsakes.has(keepsake_id):
+		return
+	_keepsakes[keepsake_id] = true
+	keepsake_found.emit(keepsake_id)
+
+
+func has_keepsake(keepsake_id: String) -> bool:
+	return _keepsakes.has(keepsake_id)
+
+
+func keepsake_count() -> int:
+	return _keepsakes.size()
+
+
 # --- Specter cave ---
 
 func seal_specter_cave() -> void:
@@ -76,6 +110,7 @@ func has_flag(flag_name: String) -> bool:
 func reset() -> void:
 	_collected.clear()
 	_flags.clear()
+	_keepsakes.clear()
 	score = 0
 	_specter_cave_sealed = false
 	next_entry = ""
@@ -89,6 +124,7 @@ func to_save() -> Dictionary:
 		"collected": _collected.keys(),
 		"flags": _flags.keys(),
 		"score": score,
+		"keepsakes": _keepsakes.keys(),
 		"specter_cave_sealed": _specter_cave_sealed,
 	}
 
@@ -100,5 +136,7 @@ func from_save(data: Dictionary) -> void:
 	for f in data.get("flags", []):
 		_flags[String(f)] = true
 	score = int(data.get("score", 0))
+	for k in data.get("keepsakes", []):
+		_keepsakes[String(k)] = true
 	_specter_cave_sealed = bool(data.get("specter_cave_sealed", false))
 	score_changed.emit(score)
