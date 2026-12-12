@@ -50,9 +50,11 @@ Files are grouped by feature, not by type. See `MetriodDreamiaArchitecture.html`
 | Strike (hold to charge, Down in air = pogo) | Z | Y |
 | Linger (echo, press again to snap back) | V | RB |
 | Unmake (hold) | F | LB |
-| Voice | E | L3 |
+| Voice | E | L3 or RT |
 | Rest at a still point | Up | Up |
 | Pause | Esc | Start |
+
+The pause menu also has **play-test tuning** sliders for camera zoom and how fast Unmake drains HP. They apply live and are saved to `user://tuning.cfg`; "reset tuning" restores the shipped values.
 
 Each verb only works once the blob has learned it.
 

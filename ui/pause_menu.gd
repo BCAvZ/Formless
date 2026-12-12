@@ -1,7 +1,8 @@
 # ui/pause_menu.gd
 # Autoload "PauseMenu". Esc (or Start on a gamepad) pauses gameplay and shows
 # three choices: Resume, Restart room, Quit to title — plus settings:
-# music volume, sound volume, fullscreen (kept by the Audio autoload).
+# music volume, sound volume, fullscreen (kept by the Audio autoload) and
+# play-test tuning: camera zoom and Unmake drain (kept by the Tuning autoload).
 # Built in code so there's no scene to keep in sync.
 extends CanvasLayer
 
@@ -31,7 +32,7 @@ func _build() -> void:
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)
 	box.custom_minimum_size = Vector2(260, 0)
-	box.position = Vector2(-130, -80)
+	box.position = Vector2(-130, -200)
 	box.add_theme_constant_override("separation", 10)
 	_root.add_child(box)
 
@@ -62,6 +63,21 @@ func _build() -> void:
 	fs.toggled.connect(Audio.set_fullscreen)
 	box.add_child(fs)
 
+	# --- Play-test tuning: feel numbers Bart is judging by playing ---
+	var tl := Label.new()
+	tl.text = "play-test tuning"
+	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tl.add_theme_color_override("font_color", Color("#9C8FC0"))
+	box.add_child(tl)
+	box.add_child(_tuning_slider("zoom", Tuning.CAMERA_ZOOM_RANGE,
+			func(): return Tuning.camera_zoom, Tuning.set_camera_zoom, "%.1f×"))
+	box.add_child(_tuning_slider("unmake", Tuning.UNMAKE_DRAIN_RANGE,
+			func(): return Tuning.unmake_drain, Tuning.set_unmake_drain, "%.1fs/HP"))
+	var reset := Button.new()
+	reset.text = "reset tuning"
+	reset.pressed.connect(Tuning.reset)
+	box.add_child(reset)
+
 
 # A labelled 0–100% slider row.
 func _slider(label_text: String, value: float, on_change: Callable) -> Control:
@@ -80,6 +96,38 @@ func _slider(label_text: String, value: float, on_change: Callable) -> Control:
 	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sl.value_changed.connect(on_change)
 	row.add_child(sl)
+	return row
+
+
+# A slider for one Tuning number, with its current value shown on the right.
+# `getter` reads the live value, so "reset tuning" moves the slider back too.
+func _tuning_slider(label_text: String, range_: Array, getter: Callable,
+		on_change: Callable, fmt: String) -> Control:
+	var row := HBoxContainer.new()
+	var l := Label.new()
+	l.text = label_text
+	l.custom_minimum_size = Vector2(70, 0)
+	l.add_theme_color_override("font_color", Color("#D9CCF7"))
+	row.add_child(l)
+	var sl := HSlider.new()
+	sl.min_value = range_[0]
+	sl.max_value = range_[1]
+	sl.step = range_[2]
+	sl.value = getter.call()
+	sl.custom_minimum_size = Vector2(120, 24)
+	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(sl)
+	var v := Label.new()
+	v.custom_minimum_size = Vector2(60, 0)
+	v.add_theme_color_override("font_color", Color("#FBF8FF"))
+	v.text = fmt % getter.call()
+	row.add_child(v)
+	sl.value_changed.connect(func(x):
+		on_change.call(x)
+		v.text = fmt % getter.call())
+	Tuning.changed.connect(func():
+		sl.set_value_no_signal(getter.call())
+		v.text = fmt % getter.call())
 	return row
 
 
