@@ -8,16 +8,15 @@ extends RefCounted
 const HOLD = 1.5
 
 
+# The outline is baked into the pixel font (always dark), so _outline is kept
+# only so older calls still work.
 static func say(from: Node, text: String, at: Vector2, color := Color("#E9E4FF"),
-		outline := Color("#1C1630"), hold := HOLD) -> void:
+		_outline := Color("#1C1630"), hold := HOLD) -> void:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_color", color)
-	label.add_theme_color_override("font_outline_color", outline)
-	label.add_theme_constant_override("outline_size", 6)
-	label.add_theme_font_size_override("font_size", 14)
-	label.size = Vector2(360, 24)
+	PixelText.world(label, 360.0)      # pixel font, outline baked in
 	label.z_index = 50
 	from.get_tree().current_scene.add_child(label)
 	label.global_position = at - Vector2(180, 12)

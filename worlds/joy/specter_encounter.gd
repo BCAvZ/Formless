@@ -358,10 +358,7 @@ func _say(text: String) -> void:
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_color", Color("#E9E4FF"))
-	label.add_theme_color_override("font_outline_color", Color("#1C1630"))
-	label.add_theme_constant_override("outline_size", 6)
-	label.add_theme_font_size_override("font_size", 14)
-	label.size = Vector2(320, 24)
+	PixelText.world(label, 320.0)      # pixel font, outline baked in
 	get_tree().current_scene.add_child(label)
 	var top := head.global_position.y - 70.0 * specter.scale.y
 	label.global_position = Vector2(head.global_position.x - 160.0, top)

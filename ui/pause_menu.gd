@@ -7,7 +7,7 @@ extends CanvasLayer
 
 const TITLE_SCENE = "res://ui/title_screen.tscn"
 
-var _root: Control
+var _root: PixelScreen
 var _buttons: Array[Button] = []
 
 
@@ -19,26 +19,27 @@ func _ready() -> void:
 
 
 func _build() -> void:
-	_root = Control.new()
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	# A PixelScreen lays this out in art pixels on the 320x180 canvas and
+	# scales it up as one piece (see ui/pixel_screen.gd).
+	_root = PixelScreen.new()
 	add_child(_root)
 
 	var dim := ColorRect.new()
 	dim.color = Color(0.08, 0.06, 0.12, 0.6)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.size = PixelScreen.ART_SIZE
 	_root.add_child(dim)
 
+	var panel := PanelContainer.new()
+	_root.add_child(panel)
 	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.custom_minimum_size = Vector2(260, 0)
-	box.position = Vector2(-130, -80)
-	box.add_theme_constant_override("separation", 10)
-	_root.add_child(box)
+	box.custom_minimum_size = Vector2(96, 0)
+	box.add_theme_constant_override("separation", 3)
+	panel.add_child(box)
 
 	var title := Label.new()
 	title.text = "paused"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 28)
+	title.add_theme_font_size_override("font_size", 20)
 	title.add_theme_color_override("font_color", Color("#FBF8FF"))
 	box.add_child(title)
 
@@ -46,7 +47,6 @@ func _build() -> void:
 		var b := Button.new()
 		b.text = item[0]
 		b.pressed.connect(item[1])
-		b.custom_minimum_size = Vector2(260, 40)
 		box.add_child(b)
 		_buttons.append(b)
 		b.focus_entered.connect(func(): Audio.sfx("ui_move", 0.0))
@@ -62,13 +62,18 @@ func _build() -> void:
 	fs.toggled.connect(Audio.set_fullscreen)
 	box.add_child(fs)
 
+	# Centre the panel on whole art pixels once its size is known.
+	var size_now := panel.get_combined_minimum_size()
+	panel.position = ((PixelScreen.ART_SIZE - size_now) / 2.0).floor()
+
 
 # A labelled 0–100% slider row.
 func _slider(label_text: String, value: float, on_change: Callable) -> Control:
 	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
 	var l := Label.new()
 	l.text = label_text
-	l.custom_minimum_size = Vector2(70, 0)
+	l.custom_minimum_size = Vector2(28, 0)
 	l.add_theme_color_override("font_color", Color("#D9CCF7"))
 	row.add_child(l)
 	var sl := HSlider.new()
@@ -76,7 +81,8 @@ func _slider(label_text: String, value: float, on_change: Callable) -> Control:
 	sl.max_value = 1.0
 	sl.step = 0.1
 	sl.value = value
-	sl.custom_minimum_size = Vector2(180, 24)
+	sl.custom_minimum_size = Vector2(60, 7)
+	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	sl.value_changed.connect(on_change)
 	row.add_child(sl)

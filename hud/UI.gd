@@ -1,17 +1,18 @@
 # hud.gd
 # Three-pip health display, top-left of screen.
-# Listens to Health.health_changed and updates pip visibility to match.
+# Listens to Health.health_changed and swaps each pip between a full drop of
+# the blob and a hollow ring. Laid out in art pixels inside a PixelScreen
+# (see ui/pixel_screen.gd), so the pips sit on the same pixel grid as the world.
 # CanvasLayer parent means it ignores camera movement and draws above world content.
 extends CanvasLayer
 
-# Active and inactive pip alphas — tune for visual taste.
-const PIP_ACTIVE_ALPHA = 1.0
-const PIP_INACTIVE_ALPHA = 0.2
+@export var pip_full: Texture2D
+@export var pip_empty: Texture2D
 
 @onready var pips: Array = [
-	$Pips/Pip1,
-	$Pips/Pip2,
-	$Pips/Pip3,
+	$Screen/Pips/Pip1,
+	$Screen/Pips/Pip2,
+	$Screen/Pips/Pip3,
 ]
 
 
@@ -23,4 +24,13 @@ func _ready() -> void:
 
 func _on_health_changed(current: int, _max_hp: int) -> void:
 	for i in range(pips.size()):
-		pips[i].modulate.a = PIP_ACTIVE_ALPHA if i < current else PIP_INACTIVE_ALPHA
+		var full: bool = i < current
+		if pips[i].texture == pip_full and not full:
+			_pop(pips[i])                  # a small "lost one" blink
+		pips[i].texture = pip_full if full else pip_empty
+
+
+func _pop(pip: Control) -> void:
+	pip.modulate = Color(3, 3, 3)
+	var t := pip.create_tween()
+	t.tween_property(pip, "modulate", Color.WHITE, 0.25)

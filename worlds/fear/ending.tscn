@@ -1,4 +1,6 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://ui/pixel_screen.gd" id="90_screen"]
 
 [ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
 
@@ -87,12 +89,14 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.98, 0.97, 1, 1)
 
-[node name="Credits" type="Label" parent="Overlay"]
-offset_left = 276.0
-offset_right = 876.0
-offset_bottom = 900.0
+[node name="Screen" type="Control" parent="Overlay"]
+mouse_filter = 2
+script = ExtResource("90_screen")
+
+[node name="Credits" type="Label" parent="Overlay/Screen"]
+offset_right = 320.0
+offset_bottom = 300.0
 theme_override_colors/font_color = Color(0.26, 0.19, 0.37, 1)
-theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 
 [node name="EndingDirector" type="Node2D" parent="." node_paths=PackedStringArray("dreamer", "hint", "white", "credits")]
@@ -100,4 +104,4 @@ script = ExtResource("8_ending")
 dreamer = NodePath("../Dreamer")
 hint = NodePath("../Hint")
 white = NodePath("../Overlay/White")
-credits = NodePath("../Overlay/Credits")
+credits = NodePath("../Overlay/Screen/Credits")

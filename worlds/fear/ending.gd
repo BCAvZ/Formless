@@ -12,7 +12,7 @@ extends Node2D
 
 const HINT_AFTER = 6.0
 const NEAR = 220.0
-const CREDITS_SCROLL = 45.0       # pixels per second
+const CREDITS_SCROLL = 12.5       # art pixels per second (the credits sit on the 320x180 pixel canvas)
 const CREDITS = """FORMLESS
 
 
@@ -53,6 +53,8 @@ thank you for playing
 @export var white: ColorRect
 @export var credits: Label
 
+var _credits_y := 0.0
+
 var player: CharacterBody2D = null
 var _near_time := 0.0
 var _done := false
@@ -63,6 +65,8 @@ func _ready() -> void:
 	add_to_group("voice_listener")
 	global_position = dreamer.global_position     # Voice hears by distance to us
 	player = get_tree().get_first_node_in_group("player")
+	PixelText.world(hint, 40.0)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.modulate.a = 0.0
 	white.modulate.a = 0.0
 	credits.text = CREDITS
@@ -75,8 +79,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _rolling:
-		credits.position.y -= CREDITS_SCROLL * delta
-		if credits.position.y + credits.size.y < -40.0 or Input.is_action_just_pressed("pause"):
+		_credits_y -= CREDITS_SCROLL * delta
+		credits.position.y = round(_credits_y)    # whole art pixels: no shimmer
+		if credits.position.y + credits.size.y < -10.0 or Input.is_action_just_pressed("pause"):
 			_rolling = false
 			_finish()
 		return
@@ -114,7 +119,8 @@ func heard(_word: String, from: Node) -> void:
 
 func _roll_credits() -> void:
 	credits.visible = true
-	credits.position.y = get_viewport_rect().size.y + 20.0
+	_credits_y = PixelScreen.ART_SIZE.y + 6.0
+	credits.position.y = _credits_y
 	_rolling = true
 
 
