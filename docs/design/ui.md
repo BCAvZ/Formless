@@ -109,7 +109,7 @@ Menu rules that apply everywhere:
 - **Focus** is always on something when a menu opens (first item, or the last tab you used). Mouse hover moves focus; clicking confirms.
 - **Hints bar** bottom-right shows the two or three actions that work on this screen, as glyphs of the **last device used** (keyboard caps or pad buttons). It switches the moment the player touches the other device.
 - **Sounds:** `ui_move` on focus change, `ui_select` on confirm, a new soft `ui_back` on back.
-- **No play-test tuning in player menus.** The zoom/Unmake sliders move to a debug overlay on F1, only in debug builds.
+- **No play-test tuning in player menus.** The zoom/Unmake sliders (PR #18) move to a debug overlay on F1, only in debug builds.
 
 ### Title
 
@@ -161,11 +161,11 @@ Proposed default layout (Phase 1 changes only the pad):
 | Strike | Z | Y | Y |
 | Linger | V | RB | RB |
 | Unmake | F | LB | LB |
-| Voice | E | **L3** | **RT** |
+| Voice | E | **L3** (+ RT in PR #18) | **RT only** |
 | Pause | Esc | Start | Start |
 | Back (menus) | Esc / Backspace | — | **B** |
 
-Moving Voice to the right trigger takes it off a button you press by accident while steering. Triggers are analog axes in Godot, so the input map uses a joypad *motion* event on the right-trigger axis instead of a button event.
+PR #18 (play-test tuning) already adds RT for Voice next to L3. The spec goes one step further and drops L3, which takes Voice off a button you press by accident while steering. Triggers are analog axes in Godot, so the input map uses a joypad *motion* event on the right-trigger axis instead of a button event.
 
 Phase 2 (backlog): rebinding from the controls page, saved alongside audio settings.
 
@@ -190,6 +190,7 @@ Phase 2 (backlog): rebinding from the controls page, saved alongside audio setti
 | Title menu + new-dream confirm, quit game | Spec |
 | Pause tabs, self page, settings (screen shake), controls page | Spec |
 | Rest-pool prompt, input glyphs | Spec |
-| Voice on RT, Back on B | Spec |
+| Voice on RT | Added next to L3 in PR #18; dropping L3 is spec |
+| Back on B | Spec |
 | Map | Waiting on Bart |
 | Rebinding, debug F1 overlay | Backlog |
