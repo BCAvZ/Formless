@@ -13,7 +13,7 @@ func _spawn(path: String, pos: Vector2) -> Node2D:
 
 
 func _verbs() -> void:
-	for a in ["swipe", "legs", "slam", "strike", "linger", "remember", "unmake"]:
+	for a in ["swipe", "legs", "slam", "strike", "unmake"]:
 		AbilityManager.unlock(a)
 
 

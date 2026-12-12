@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
 
@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" path="res://hud/hud.tscn" id="6_hud"]
 [ext_resource type="PackedScene" path="res://worlds/fear/fear_backdrop.tscn" id="7_fear_bac"]
 [ext_resource type="PackedScene" path="res://worlds/fear/platform_fear.tscn" id="8_platform"]
-[ext_resource type="PackedScene" path="res://worlds/common/memory_platform.tscn" id="9_memory_p"]
 [ext_resource type="PackedScene" path="res://enemies/lurker/lurker.tscn" id="10_lurker"]
 [ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="11_pickup"]
 
@@ -55,17 +54,20 @@ position = Vector2(-32, -200)
 size = Vector2(32, 900)
 one_way = false
 
-[node name="Memory1" parent="Level" instance=ExtResource("9_memory_p")]
+[node name="Ledge1" parent="Level" instance=ExtResource("8_platform")]
 position = Vector2(1040, 500)
 size = Vector2(96, 12)
+one_way = false
 
-[node name="Memory2" parent="Level" instance=ExtResource("9_memory_p")]
+[node name="Ledge2" parent="Level" instance=ExtResource("8_platform")]
 position = Vector2(1190, 450)
 size = Vector2(96, 12)
+one_way = false
 
-[node name="Memory3" parent="Level" instance=ExtResource("9_memory_p")]
+[node name="Ledge3" parent="Level" instance=ExtResource("8_platform")]
 position = Vector2(1320, 500)
 size = Vector2(64, 12)
+one_way = false
 
 [node name="KillZone" type="Area2D" parent="."]
 position = Vector2(1210, 730)

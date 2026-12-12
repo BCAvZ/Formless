@@ -1,13 +1,14 @@
 # tests/suites/test_07_sadness.gd
-# World 03 — Sadness: the Mirror, plates, the Party, the Procession,
-# the Drowning One.
+# World 04 — Sadness (the last world): the Mirror, plates, the Party, the
+# Procession, the Drowning One, and the ending.
 extends TestBase
 
 const S = "res://worlds/sadness/"
 
 
-func _anger_done() -> void:
-	for a in ["swipe", "legs", "slam", "strike"]:
+# Arriving from Fear: everything up to the head.
+func _fear_done() -> void:
+	for a in ["swipe", "legs", "slam", "strike", "unmake", "remember"]:
 		AbilityManager.unlock(a)
 
 
@@ -15,21 +16,21 @@ func _in_scene(suffix: String) -> bool:
 	return scene() != null and scene().scene_file_path.ends_with(suffix)
 
 
-func test_anger_world_end_leads_to_sadness() -> void:
-	_anger_done()
-	await load_scene("res://worlds/anger/arena_furnace.tscn", "from_west")
+func test_fear_world_end_leads_to_sadness() -> void:
+	_fear_done()
+	await load_scene("res://worlds/fear/arena_unspoken.tscn", "from_west")
 	var sp = node("StillPoint")
 	sp.reveal(0.1)
 	sp.activate()
 	await walk_to_x(sp.global_position.x, 10.0)
 	var ok := await wait_until(func(): return _in_scene("room_s1_shore.tscn"), 8.0)
-	check(ok, "resting after the Furnace carries the dream into Sadness")
+	check(ok, "resting after the Unspoken carries the dream into Sadness")
 	await seconds(1.2)
 	await shot("sadness_s1")
 
 
 func test_s1_shore_route() -> void:
-	_anger_done()
+	_fear_done()
 	await load_scene(S + "room_s1_shore.tscn")
 	await seconds(0.2)
 	var t := 0.0
@@ -63,7 +64,7 @@ func test_s1_shore_route() -> void:
 
 
 func test_mirror_teaches_linger() -> void:
-	_anger_done()
+	_fear_done()
 	await load_scene(S + "room_s2_chamber.tscn", "from_west")
 	await seconds(0.3)
 	var m = node("Enemies/Mirror")
@@ -99,7 +100,7 @@ func test_mirror_teaches_linger() -> void:
 
 
 func test_s3_plates_and_climb() -> void:
-	_anger_done()
+	_fear_done()
 	AbilityManager.unlock("linger")
 	await load_scene(S + "room_s3_scales.tscn", "from_west")
 	await seconds(0.2)
@@ -124,7 +125,7 @@ func test_s3_plates_and_climb() -> void:
 
 
 func _go_party() -> void:
-	_anger_done()
+	_fear_done()
 	AbilityManager.unlock("linger")
 	await load_scene(S + "room_s3p_party.tscn", "from_west")
 	await seconds(0.2)
@@ -152,7 +153,7 @@ func test_party_leave() -> void:
 
 
 func test_procession_crossing() -> void:
-	_anger_done()
+	_fear_done()
 	AbilityManager.unlock("linger")
 	await load_scene(S + "room_s4_procession.tscn", "from_west")
 	await seconds(0.5)
@@ -188,7 +189,7 @@ func test_procession_crossing() -> void:
 
 
 func test_drowning_one() -> void:
-	_anger_done()
+	_fear_done()
 	AbilityManager.unlock("linger")
 	await load_scene(S + "arena_drowning.tscn", "from_west")
 	var b = node("DrowningOne")
@@ -231,6 +232,37 @@ func test_drowning_one() -> void:
 		await frames(1)
 	check(b.state == b.State.DEFEATED, "three echo-held windows end the fight (phase %d)" % b.phase)
 	await seconds(8.0)
-	check(AbilityManager.has("remember"), "the Drowning One gives Remember")
-	check(player().get_node("HeadModel").modulate.a > 0.9, "the head is visible")
-	await shot("drowning_reward_head")
+	check(AbilityManager.has("voice"), "the Drowning One gives Voice")
+	check(player().get_node("MouthModel").modulate.a > 0.9, "the blob has a mouth and open eyes")
+	await shot("drowning_reward_voice")
+
+
+func test_sadness_world_end_leads_to_ending() -> void:
+	_fear_done()
+	AbilityManager.unlock("linger")
+	AbilityManager.unlock("voice")
+	await load_scene(S + "arena_drowning.tscn", "from_west")
+	var sp = node("StillPoint")
+	sp.reveal(0.1)
+	sp.activate()
+	await walk_to_x(sp.global_position.x, 10.0)
+	var ok := await wait_until(func(): return _in_scene("ending.tscn"), 8.0)
+	check(ok, "resting after the Drowning One leads to the dreamer")
+
+
+func test_ending() -> void:
+	_fear_done()
+	AbilityManager.unlock("linger")
+	AbilityManager.unlock("voice")
+	await load_scene("res://worlds/fear/" + "ending.tscn")
+	await seconds(0.5)
+	await shot("ending_start")
+	await walk_to_x(820, 6.0)
+	print("    ending: blob %s listeners %d has voice %s" % [str(player().global_position), get_tree().get_nodes_in_group("voice_listener").size(), AbilityManager.has("voice")])
+	await tap("voice")
+	await seconds(1.0)
+	check(WorldState.has_flag("game_complete"), "'...I'm here.' — the dreamer hears it")
+	await seconds(9.0)
+	await shot("ending_white")
+	var ok := await wait_until(func(): return _in_scene("title_screen.tscn"), 60.0)
+	check(ok, "credits roll, then the title")

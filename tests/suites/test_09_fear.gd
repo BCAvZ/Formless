@@ -1,13 +1,13 @@
 # tests/suites/test_09_fear.gd
-# World 04 — Fear: the way in, the Watcher, the Stair, the Tantrum, the
-# Audience, the Unspoken, and the ending.
+# World 03 — Fear (the guardian in front of grief): the way in, the Watcher,
+# the Stair, the Tantrum, the Audience, the Unspoken.
 extends TestBase
 
 const F = "res://worlds/fear/"
 
 
-func _sadness_done() -> void:
-	for a in ["swipe", "legs", "slam", "strike", "linger", "remember"]:
+func _anger_done() -> void:
+	for a in ["swipe", "legs", "slam", "strike"]:
 		AbilityManager.unlock(a)
 
 
@@ -40,21 +40,21 @@ func _walk_right_until(x: float, timeout: float, danger: Callable) -> bool:
 var _start_scene := ""
 
 
-func test_sadness_world_end_leads_to_fear() -> void:
-	_sadness_done()
-	await load_scene("res://worlds/sadness/arena_drowning.tscn", "from_west")
+func test_anger_world_end_leads_to_fear() -> void:
+	_anger_done()
+	await load_scene("res://worlds/anger/arena_furnace.tscn", "from_west")
 	var sp = node("StillPoint")
 	sp.reveal(0.1)
 	sp.activate()
 	await walk_to_x(sp.global_position.x, 10.0)
 	var ok := await wait_until(func(): return _in_scene("room_f1_threshold.tscn"), 8.0)
-	check(ok, "resting after the Drowning One carries the dream into Fear")
+	check(ok, "resting after the Furnace carries the dream into Fear")
 	await seconds(1.2)
 	await shot("fear_f1")
 
 
-func test_f1_memory_crossing() -> void:
-	_sadness_done()
+func test_f1_ledge_crossing() -> void:
+	_anger_done()
 	await load_scene(F + "room_f1_threshold.tscn")
 	await seconds(0.3)
 	# Kill the Lurkers first so the route bot only has to deal with jumping.
@@ -64,14 +64,14 @@ func test_f1_memory_crossing() -> void:
 	await walk_to_x(960, 6.0)
 	var fail := await hop_route([Vector3(1040, 1136, 500), Vector3(1190, 1286, 450), Vector3(1320, 1384, 500),
 		Vector3(1420, 1600, 560)])
-	check(fail == -1, "the remembered platforms carry the blob across the dark")
+	check(fail == -1, "three narrow ledges carry the blob across the dark (no Remember needed)")
 	await walk_to_x(1990, 8.0)
 	var ok := await wait_until(func(): return _in_scene("room_f2_watcher.tscn"), 4.0)
 	check(ok, "on to the Watcher")
 
 
 func test_watcher_teaches_unmake() -> void:
-	_sadness_done()
+	_anger_done()
 	await load_scene(F + "room_f2_watcher.tscn", "from_west")
 	await seconds(0.3)
 	await walk_to_x(820, 6.0)
@@ -93,7 +93,7 @@ func test_watcher_teaches_unmake() -> void:
 
 
 func test_f3_stair_and_stillness() -> void:
-	_sadness_done()
+	_anger_done()
 	AbilityManager.unlock("unmake")
 	await load_scene(F + "room_f3_stair.tscn", "from_west")
 	await seconds(0.3)
@@ -130,7 +130,7 @@ func test_f3_stair_and_stillness() -> void:
 
 
 func test_tantrum_hidden_behind_eyes() -> void:
-	_sadness_done()
+	_anger_done()
 	AbilityManager.unlock("unmake")
 	await load_scene(F + "room_f3_stair.tscn", "from_tantrum")
 	await seconds(0.3)
@@ -170,7 +170,7 @@ func test_tantrum_hidden_behind_eyes() -> void:
 
 
 func test_f4_audience_crossing() -> void:
-	_sadness_done()
+	_anger_done()
 	AbilityManager.unlock("unmake")
 	await load_scene(F + "room_f4_audience.tscn", "from_west")
 	await seconds(0.3)
@@ -194,7 +194,7 @@ func test_f4_audience_crossing() -> void:
 
 
 func test_audience_respawn_is_shade() -> void:
-	_sadness_done()
+	_anger_done()
 	await load_scene(F + "room_f4_audience.tscn", "from_west")
 	await seconds(0.3)
 	var e = node("Level/Eye2")
@@ -207,7 +207,7 @@ func test_audience_respawn_is_shade() -> void:
 
 
 func test_f5_last_eyes() -> void:
-	_sadness_done()
+	_anger_done()
 	AbilityManager.unlock("unmake")
 	await load_scene(F + "room_f5_approach.tscn", "from_west")
 	await seconds(0.3)
@@ -221,7 +221,7 @@ func test_f5_last_eyes() -> void:
 
 
 func test_unspoken() -> void:
-	_sadness_done()
+	_anger_done()
 	AbilityManager.unlock("unmake")
 	await load_scene(F + "arena_unspoken.tscn", "from_west")
 	var b = node("Unspoken")
@@ -256,13 +256,25 @@ func test_unspoken() -> void:
 	check(b.state == b.State.DEFEATED, "three phases of charged Strikes close all its eyes (phase %d)" % b.phase)
 	check(Health.incoming_multiplier == 1, "double damage ends with the fight")
 	await seconds(8.0)
-	check(AbilityManager.has("voice"), "the Unspoken gives Voice")
-	check(player().get_node("MouthModel").modulate.a > 0.9, "the blob has a mouth and open eyes")
-	await shot("unspoken_reward_voice")
+	check(AbilityManager.has("remember"), "the Unspoken gives Remember (the head)")
+	check(player().get_node("HeadModel").modulate.a > 0.9, "the head is visible")
+	check(not AbilityManager.has("voice"), "Voice is still to come (Sadness)")
+	await shot("unspoken_reward_head")
+
+
+func test_reach_afterimage_without_remember() -> void:
+	_anger_done()
+	AbilityManager.unlock("unmake")
+	await load_scene(F + "arena_unspoken.tscn", "from_west")
+	var b = node("Unspoken")
+	await walk_to_x(300, 3.0)
+	await wait_until(func(): return b.state == b.State.REACH, 10.0)
+	check(not AbilityManager.has("remember"), "first visit: no head yet")
+	check(b.afterimage.visible, "the Reach's afterimage still shows its path")
 
 
 func test_unspoken_reach_is_seen() -> void:
-	_sadness_done()
+	_anger_done()
 	AbilityManager.unlock("unmake")
 	await load_scene(F + "arena_unspoken.tscn", "from_west")
 	var b = node("Unspoken")
@@ -274,20 +286,3 @@ func test_unspoken_reach_is_seen() -> void:
 	await wait_until(func(): return b.state != b.State.REACH, 8.0)
 	release("unmake")
 	check(Health.current >= hp - 1, "Unmade, the Reach passes through (only Unmake's own cost)")
-
-
-func test_ending() -> void:
-	_sadness_done()
-	AbilityManager.unlock("voice")
-	await load_scene(F + "ending.tscn")
-	await seconds(0.5)
-	await shot("ending_start")
-	await walk_to_x(820, 6.0)
-	print("    ending: blob %s listeners %d has voice %s" % [str(player().global_position), get_tree().get_nodes_in_group("voice_listener").size(), AbilityManager.has("voice")])
-	await tap("voice")
-	await seconds(1.0)
-	check(WorldState.has_flag("game_complete"), "'...I'm here.' — the dreamer hears it")
-	await seconds(9.0)
-	await shot("ending_white")
-	var ok := await wait_until(func(): return _in_scene("title_screen.tscn"), 60.0)
-	check(ok, "credits roll, then the title")

@@ -31,6 +31,7 @@ const T_CONTROL_RETURN_AT = 7.0
 
 # What this boss gives. Joy: "legs" grown by the Legs component.
 # Anger: "strike" with the Arms component revealing the arms.
+# Fear: "remember" with the Head. Sadness (last): "voice" with the mouth.
 @export var reward_ability := "legs"
 @export var reveal_component := "Legs"
 
