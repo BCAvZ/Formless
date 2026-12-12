@@ -60,6 +60,7 @@ func _start_drift() -> void:
 
 
 func _process(delta: float) -> void:
+	super._process(delta)      # PixelScreen moves the menu cursor
 	_t += delta
 	# Prompt blinks gently; the blob bobs like it's barely there. Pixel art
 	# moves in whole pixels (round), never fractional scale, so it stays crisp.

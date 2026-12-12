@@ -25,11 +25,14 @@ func test_hud_pips_follow_health() -> void:
 	Health.take_damage(1)
 	await frames(1)
 	var pips: Array = hud.pips
-	check(pips[0].texture == hud.pip_full and pips[1].texture == hud.pip_full, "two pips stay full")
-	check(pips[2].texture == hud.pip_empty, "the lost pip turns into an empty ring")
+	check(pips[0].value == 1.0 and pips[1].value == 1.0, "two pips stay full")
+	check(pips[2].value == 0.0, "the lost pip empties")
 	Health.heal_full()
 	await frames(1)
-	check(pips[2].texture == hud.pip_full, "healing fills it again")
+	check(pips[2].value == 1.0, "healing fills it again")
+	hud.set_pip_fill(1, 0.5)
+	check_near(pips[1].value * 9.0, roundf(pips[1].value * 9.0), 0.001, "partial fill snaps to whole pixel rows")
+	check(pips[1].value > 0.4 and pips[1].value < 0.6, "a pip can be half full")
 
 
 func test_title_and_pause_use_pixel_theme() -> void:
@@ -38,6 +41,12 @@ func test_title_and_pause_use_pixel_theme() -> void:
 	var title := get_tree().current_scene
 	check(title is PixelScreen, "the title screen is a PixelScreen")
 	check(title.get_theme_font("font", "Label").resource_path.ends_with("font.fnt"), "the title uses the pixel font")
+	title.menu.visible = true
+	title.continue_button.grab_focus()
+	await frames(2)
+	var cur: TextureRect = title._cursor
+	check(cur.visible, "a focused button gets the blob cursor")
+	check(cur.position.x < title.continue_button.position.x + title.menu.position.x, "the cursor sits left of the item")
 	var pm = get_tree().root.get_node("PauseMenu")
 	check(pm._root is PixelScreen, "the pause menu is a PixelScreen")
 

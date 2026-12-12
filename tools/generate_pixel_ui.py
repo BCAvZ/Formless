@@ -7,6 +7,7 @@ Writes art/ui/pixel/:
   font_outline.png + .fnt      same glyphs with a baked 1 px dark outline,
                                for text floating over the world
   pip_full.png, pip_empty.png  health pips (9x9)
+  cursor.png                   7x5 menu cursor
   button*.png, panel.png       9-slice boxes (12x12, 4 px corners)
   slider_*.png, toggle_*.png   settings widgets
   vignette.png                 320x180 dithered dark edge for the title
@@ -177,7 +178,11 @@ def build_font(name, outline):
 
 
 def pip(full):
-    """A little drop of the blob: full = lilac with a shine, empty = hollow ring."""
+    """A little drop of the blob. Full = lilac with a shine. Empty = dark glass
+    (#3A305C) with a 1 px lilac rim (#8570C4) inside the dark outline, so an
+    empty pip still reads on Joy's bright sky (UI spec, docs/design/ui.md).
+    The HUD shows partial fill by drawing the full drop over the empty one,
+    cropped from the bottom up."""
     shape = ["..###..", ".#####.", "#######", "#######", "#######", ".#####.", "..###.."]
     im = Image.new("RGBA", (9, 9), (0, 0, 0, 0))
     px = im.load()
@@ -190,12 +195,11 @@ def pip(full):
             if full:
                 col = (150, 128, 214, 255) if x + y > 7 else (198, 182, 246, 255)
             else:
-                col = (110, 96, 150, 255) if edge else None
-            if col:
-                px[x + 1, y + 1] = col
+                col = (0x85, 0x70, 0xC4, 255) if edge else (0x3A, 0x30, 0x5C, 255)
+            px[x + 1, y + 1] = col
     if full:
         px[3, 3] = (250, 246, 255, 255)
-    # dark outline around whatever was drawn
+    # dark outline around the drop
     out = im.copy()
     opx = out.load()
     for y in range(9):
@@ -204,6 +208,19 @@ def pip(full):
                                         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 opx[x, y] = OUTLINE
     return out
+
+
+def cursor():
+    """7x5 lilac blob that sits left of the focused menu item (UI spec)."""
+    rows = [".###...", "#####..", "######.", "#####..", ".###..."]
+    im = Image.new("RGBA", (7, 5), (0, 0, 0, 0))
+    for y, r in enumerate(rows):
+        for x, c in enumerate(r):
+            if c == "#":
+                edge = y in (0, 4) or x == 0 or r[min(x + 1, 6)] != "#"
+                im.putpixel((x, y), (120, 96, 190, 255) if edge else (214, 200, 250, 255))
+    im.putpixel((2, 1), (250, 246, 255, 255))
+    return im
 
 
 def box(fill, border, light, shadow):
@@ -282,6 +299,7 @@ def main():
     build_font("font_outline", True)
     pip(True).save(f"{OUT}/pip_full.png")
     pip(False).save(f"{OUT}/pip_empty.png")
+    cursor().save(f"{OUT}/cursor.png")
     box((44, 34, 66, 255), OUTLINE, (66, 52, 96, 255), (34, 26, 52, 255)).save(f"{OUT}/button.png")
     box((96, 76, 150, 255), (250, 246, 255, 255), (136, 114, 196, 255), (74, 58, 118, 255)).save(f"{OUT}/button_focus.png")
     box((34, 26, 52, 255), (250, 246, 255, 255), (34, 26, 52, 255), (44, 34, 66, 255)).save(f"{OUT}/button_pressed.png")

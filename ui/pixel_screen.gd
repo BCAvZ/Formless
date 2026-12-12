@@ -13,6 +13,12 @@ extends Control
 
 const ART_SIZE := Vector2(320, 180)
 const THEME := preload("res://ui/pixel_theme.tres")
+const CURSOR := preload("res://art/ui/pixel/cursor.png")
+const CURSOR_GAP := 2.0        # art px between the cursor and the item
+
+# The menu cursor: a small lilac blob left of whichever item has focus,
+# instead of a highlight box (UI spec, docs/design/ui.md).
+var _cursor: TextureRect
 
 
 func _init() -> void:
@@ -25,6 +31,25 @@ func _ready() -> void:
 	position = Vector2.ZERO
 	size = ART_SIZE
 	scale = Vector2.ONE * art_scale()
+	_cursor = TextureRect.new()
+	_cursor.texture = CURSOR
+	_cursor.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cursor.visible = false
+	_cursor.z_index = 10
+	add_child(_cursor, false, Node.INTERNAL_MODE_BACK)
+
+
+func _process(_delta: float) -> void:
+	var item := get_viewport().gui_get_focus_owner()
+	if item == null or not is_ancestor_of(item) or not item.is_visible_in_tree():
+		_cursor.visible = false
+		return
+	# A slider sits in a row with its label: point at the row, not the bar.
+	var target: Control = item.get_parent() if item is Range and item.get_parent() is HBoxContainer else item
+	var r := get_global_transform().affine_inverse() * target.get_global_rect()
+	_cursor.position = Vector2(r.position.x - CURSOR.get_width() - CURSOR_GAP,
+			r.position.y + (r.size.y - CURSOR.get_height()) / 2.0).round()
+	_cursor.visible = true
 
 
 static func art_scale() -> float:
