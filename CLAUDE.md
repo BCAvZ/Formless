@@ -23,6 +23,7 @@ What that means for every thread:
 - **Report in plain language.** What changed for the *player*, then (briefly) how. Bart wants to learn, so add one or two sentences on the *why* when there's a genuinely useful game-dev idea behind a choice (e.g. "coyote time = a few frames of grace after leaving a ledge, so jumps feel fair"). Teach, don't lecture.
 - **Decide small things yourself.** Bart gives wide latitude on design ("you decide, surprise me"). Make the call, list it under "Decisions made (confirm or change)" in the PR. Only stop and ask for things that are expensive to undo or change the game's tone/story.
 - **Decisions first, then build.** For anything design-heavy: state the decision and reasoning in a few lines, then implement.
+- **Judge every gameplay feature against the golden rules** (`docs/design/golden-rules.md`). Feature PRs include a short "Golden rules check" (pass / tension / fail per rule touched). A fail on feel or fairness (rules 6–7) blocks the PR; any other fail must be a deliberate, listed decision.
 - **Defer explicitly.** Polish that isn't needed now goes into `docs/design/backlog.md` with one line — "deferred", not "forgotten".
 - **Keep docs true.** Docs describe what's *shipped*, not what's planned. Update `docs/STATUS.md` (and the relevant design doc) in the same PR as the change. Move resolved questions into the body text instead of leaving them as open questions.
 
@@ -71,6 +72,8 @@ Full vision: `docs/design/vision.md`.
 |---|---|
 | `docs/STATUS.md` | Current state, PR stack, next steps |
 | `docs/DECISIONS.md` | Locked decisions + technical lessons |
+| `docs/design/golden-rules.md` | The 12 rules every gameplay feature is judged against, with the why |
+| `docs/design/golden-rules-scorecard.md` | First scoring of the built game against those rules (Dec 2026) |
 | `docs/design/vision.md` | Premise, transformation arc, inspirations, design principles |
 | `docs/design/bosses.md` | All bosses and mid-bosses: concept, feel, attacks, defeat geometry |
 | `docs/design/world-02-anger.md`, `world-03-sadness.md`, `world-04-fear.md` | Each world as built |
