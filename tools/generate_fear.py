@@ -89,16 +89,16 @@ def write(r, player_pos, body, extra=None):
     r.write([], player_pos, wrapped, extra)
 
 # ------------------------------------------------------------------ F1 The Threshold
-# Arrived from the Drowning One's still point. Remember is fresh: the way
-# across the dark is made of platforms that are only there if you remember.
+# Arrived from the Furnace's still point. Fear is the guardian in front of
+# grief; the way in is three narrow ledges over the dark, watched by Lurkers.
 def f1(r):
     F = 560
     r.ground("Floor", -32, F, 1032, 120, parent="Level")
     r.ground("FloorEast", 1400, F, 632, 120, parent="Level")
     r.ground("WallLeft", -32, -200, 32, 900, parent="Level")
-    memory(r, "Memory1", 1040, 500, 96)
-    memory(r, "Memory2", 1190, 450, 96)
-    memory(r, "Memory3", 1320, 500, 64)
+    r.ground("Ledge1", 1040, 500, 96, 12, parent="Level")
+    r.ground("Ledge2", 1190, 450, 96, 12, parent="Level")
+    r.ground("Ledge3", 1320, 500, 64, 12, parent="Level")
     r.killzone(1000, 700, 420, 60)
     lurker(r, "Lurker1", 700, 420)
     lurker(r, "Lurker2", 1700, 400)
@@ -250,7 +250,7 @@ tail = [
     f'[node name="Unspoken" parent="." node_paths=PackedStringArray("darkness") instance=ExtResource("{un}")]\nposition = Vector2(700, 340)\n'
     'arena_left = 40.0\narena_right = 1360.0\nfloor_y = 600.0\ndarkness = NodePath("../Darkness")\n',
     f'[node name="StillPoint" parent="." instance=ExtResource("{still}")]\nposition = Vector2(700, 600)\n'
-    f'mode = 1\nstart_hidden = true\nnext_scene = "{F_}ending.tscn"\ncolor = Color(0.95, 0.93, 1, 1)\n',
+    f'mode = 1\nstart_hidden = true\nnext_scene = "res://worlds/sadness/room_s1_shore.tscn"\ncolor = Color(0.95, 0.93, 1, 1)\n',
     f'[node name="Door" type="StaticBody2D" parent="."]\nposition = Vector2(12, 520)\nscript = ExtResource("{door}")\n',
     '[node name="Visual" type="Polygon2D" parent="Door"]\ncolor = Color(0.17, 0.13, 0.25, 1)\npolygon = PackedVector2Array(-12, -80, 12, -80, 12, 80, -12, 80)\n',
     f'[node name="Shape" type="CollisionShape2D" parent="Door"]\nshape = SubResource("{door_shape}")\n',
@@ -258,7 +258,7 @@ tail = [
     f'position = Vector2(220, 450)\nscript = ExtResource("{trig}")\nboss = NodePath("../Unspoken")\ndoor = NodePath("../Door")\n',
     f'[node name="Shape" type="CollisionShape2D" parent="EntryTrigger"]\nshape = SubResource("{trig_shape}")\n',
     f'[node name="RewardSequence" type="Node" parent="." node_paths=PackedStringArray("boss", "player", "still_point", "post_boss_music")]\n'
-    f'script = ExtResource("{rs}")\nreward_ability = "voice"\nreveal_component = "Voice"\nboss = NodePath("../Unspoken")\nplayer = NodePath("../Player")\n'
+    f'script = ExtResource("{rs}")\nreward_ability = "remember"\nreveal_component = "Head"\nboss = NodePath("../Unspoken")\nplayer = NodePath("../Player")\n'
     'still_point = NodePath("../StillPoint")\npost_boss_music = NodePath("../PostBossMusic")\n',
     '[node name="PostBossMusic" type="AudioStreamPlayer" parent="."]\n',
 ]

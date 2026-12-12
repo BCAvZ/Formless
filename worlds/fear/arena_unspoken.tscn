@@ -89,7 +89,7 @@ darkness = NodePath("../Darkness")
 position = Vector2(700, 600)
 mode = 1
 start_hidden = true
-next_scene = "res://worlds/fear/ending.tscn"
+next_scene = "res://worlds/sadness/room_s1_shore.tscn"
 color = Color(0.95, 0.93, 1, 1)
 
 [node name="Door" type="StaticBody2D" parent="."]
@@ -114,8 +114,8 @@ shape = SubResource("RectangleShape2D_2")
 
 [node name="RewardSequence" type="Node" parent="." node_paths=PackedStringArray("boss", "player", "still_point", "post_boss_music")]
 script = ExtResource("9_reward_s")
-reward_ability = "voice"
-reveal_component = "Voice"
+reward_ability = "remember"
+reveal_component = "Head"
 boss = NodePath("../Unspoken")
 player = NodePath("../Player")
 still_point = NodePath("../StillPoint")

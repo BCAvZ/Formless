@@ -94,7 +94,7 @@ water = NodePath("../Water")
 position = Vector2(640, 600)
 mode = 1
 start_hidden = true
-next_scene = "res://worlds/fear/room_f1_threshold.tscn"
+next_scene = "res://worlds/fear/ending.tscn"
 color = Color(0.75, 0.85, 1, 1)
 
 [node name="Door" type="StaticBody2D" parent="."]
@@ -119,8 +119,8 @@ shape = SubResource("RectangleShape2D_2")
 
 [node name="RewardSequence" type="Node" parent="." node_paths=PackedStringArray("boss", "player", "still_point", "post_boss_music")]
 script = ExtResource("9_reward_s")
-reward_ability = "remember"
-reveal_component = "Head"
+reward_ability = "voice"
+reveal_component = "Voice"
 boss = NodePath("../DrowningOne")
 player = NodePath("../Player")
 still_point = NodePath("../StillPoint")

@@ -5,8 +5,8 @@
 #
 #   REACH   — a hand sweeps across the arena, low or high. It only exists
 #             because it's looking at you: jump it, duck it, or Unmake
-#             through it. (With Remember, a pale afterimage of the hand shows
-#             its whole path before it moves.)
+#             through it. A pale afterimage of the hand shows its whole
+#             path before it moves.
 #   WHISPER — unsaid words fall from the dark. These are heard, not seen:
 #             Unmake doesn't help. Dodge them.
 #   WITNESS — the great eye comes down to the floor and opens. While it's
@@ -33,7 +33,9 @@ const WHISPER_FALL = 260.0
 const WITNESS_TIME = 7.0
 const HITS_PER_PHASE = 2
 const DARKNESS = [Color(0.9, 0.88, 1.0), Color(0.62, 0.58, 0.75), Color(0.42, 0.38, 0.55)]
-const WORDS = ["sorry", "help", "stay", "no", "I can't", "wait", "please", "I'm scared", "look"]
+# Fear is the guardian in front of grief: everything it whispers means
+# "turn back".
+const WORDS = ["go back", "don't", "not yet", "stay", "turn around", "wait", "please", "don't look", "I'm scared"]
 
 @export var arena_left := 40.0
 @export var arena_right := 1360.0
@@ -135,15 +137,16 @@ func _begin_reach() -> void:
 	hand.visible = true
 	hand.modulate.a = 0.35
 	_reach_telegraph = REACH_TELEGRAPH[phase]
-	# Remember: see where it will go before it goes.
-	if AbilityManager.has("remember"):
-		afterimage.visible = true
-		afterimage.position = to_local(Vector2((arena_left + arena_right) / 2.0, y))
-		afterimage.scale = Vector2(_reach_dir * 1.0, 1.0)
-		afterimage.modulate = Color(0.8, 0.85, 1.0, 0.0)
-		var t := create_tween()
-		t.tween_property(afterimage, "modulate:a", 0.35, 0.3)
-		t.tween_property(afterimage, "modulate:a", 0.0, _reach_telegraph)
+	# A pale afterimage shows where the hand will go before it goes. (This
+	# used to need Remember; now Fear comes before Sadness, so the blob has no
+	# head yet. It is part of the telegraph for everyone.)
+	afterimage.visible = true
+	afterimage.position = to_local(Vector2((arena_left + arena_right) / 2.0, y))
+	afterimage.scale = Vector2(_reach_dir * 1.0, 1.0)
+	afterimage.modulate = Color(0.8, 0.85, 1.0, 0.0)
+	var t := create_tween()
+	t.tween_property(afterimage, "modulate:a", 0.35, 0.3)
+	t.tween_property(afterimage, "modulate:a", 0.0, _reach_telegraph)
 	queue_redraw()
 
 

@@ -23,7 +23,7 @@ func test_music_follows_the_world() -> void:
 
 
 func test_arena_silent_until_the_boss_wakes() -> void:
-	for a in ["swipe", "legs", "slam", "strike", "linger", "remember", "unmake"]:
+	for a in ["swipe", "legs", "slam", "strike", "unmake"]:
 		AbilityManager.unlock(a)
 	await load_scene("res://worlds/fear/arena_unspoken.tscn", "from_west")
 	await frames(3)
