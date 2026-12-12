@@ -124,6 +124,18 @@ func unlock_movement() -> void:
 	hop.was_on_floor = false  # reset so hop re-syncs next frame
 
 
+# A heartbeat you can see: called when a Pulse shard is absorbed. The body
+# flushes warm and fades back; `strong` (a new health pip) beats twice.
+# Only colour changes, never scale, so the pixel sprite stays crisp.
+func pulse(strong: bool) -> void:
+	var sprite := $PixelBody as CanvasItem
+	var warm := Color(1.6, 1.1, 1.0) if strong else Color(1.3, 1.05, 1.0)
+	var t := create_tween()
+	for i in (2 if strong else 1):
+		t.tween_property(sprite, "modulate", warm, 0.08)
+		t.tween_property(sprite, "modulate", Color.WHITE, 0.22)
+
+
 func _on_died() -> void:
 	# Some encounters (the Specter) treat death differently — they join the
 	# "death_interceptor" group and handle Health.died themselves.

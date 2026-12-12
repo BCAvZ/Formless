@@ -1,5 +1,6 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="drop_pickup"]
 [ext_resource type="Script" path="res://enemies/weeper/weeper.gd" id="1_w"]
 [ext_resource type="Texture2D" path="res://art/enemies/weeper.svg" id="2_tex"]
 
@@ -12,6 +13,7 @@ collision_mask = 0
 script = ExtResource("1_w")
 max_hp = 2
 burst_color = Color(0.5, 0.62, 0.78, 1)
+drop_scene = ExtResource("drop_pickup")
 
 [node name="Model" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")

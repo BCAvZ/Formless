@@ -75,6 +75,7 @@ Full vision: `docs/design/vision.md`.
 | `docs/design/bosses.md` | All bosses and mid-bosses: concept, feel, attacks, defeat geometry |
 | `docs/design/world-02-anger.md`, `world-03-fear.md`, `world-04-sadness.md` | Each world as built |
 | `docs/design/spec-build-s8-s10.md` | Joy world / Reveler / Legs build notes + play-test checklist |
+| `docs/design/collectibles.md` | Fragments, Pulse shards, keepsakes, glyphs, the Hoarder: what each is for and where |
 | `docs/design/art-style.md` | Art rules and palettes |
 | `docs/design/roadmap.md` | The 10-PR roadmap and the Silksong movement mapping |
 | `docs/design/backlog.md` | Everything deferred, open questions |

@@ -27,6 +27,10 @@ Each PR targets the previous one's branch; GitHub re-targets the next one after 
 
 The worlds now run **Joy → Anger → Fear → Sadness → ending**. Fear guards the way to grief; the Unspoken gives the head (Remember) and the Drowning One gives Voice. Built on top of the art stack (on `claude/pixel-ui`, PR #21) in branch `claude/project-thread-b031r9`. Suite on that branch: **96 tests, 293 checks, 0 failures**. The PR table below is the original build; the art PRs #13–#17 and #21 sit on top of #10.
 
+## Collectibles (2026-12-12)
+
+Pulse shards (3 = one more health pip, up to 6), a fragment counter and enemy fragment drops, twelve keepsakes (the dreamer's life in objects, on the pause shelf and in the ending room) and the Hoarder (a silent merchant: Lantern seed, a Pulse shard, the Last gift). First-visit items are placed in every world; return-trip items wait for the connected map. Branch `claude/project-thread-k99ffw`, stacked on the world reorder (PR #22). Suite on that branch: **106 tests, 341 checks, 0 failures**. See `docs/design/collectibles.md`.
+
 ## Next up
 
 1. **Play-test PR #1** with the checklist in `docs/design/spec-build-s8-s10.md`. Log anything off as a GitHub issue or in the project chat.

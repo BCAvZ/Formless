@@ -1,5 +1,6 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
+[ext_resource type="PackedScene" path="res://npcs/hoarder/hoarder.tscn" id="30_hoarder"]
 [ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
@@ -213,3 +214,8 @@ script = ExtResource("2_room_cam")
 room_size = Vector2(1152, 1296)
 
 [node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="Hoarder" parent="Pickups" instance=ExtResource("30_hoarder")]
+position = Vector2(880, 1240)
+stock = Array[String](["lantern", "shard"])
+last_gift = false

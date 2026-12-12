@@ -1,5 +1,6 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="40_pickup"]
 [ext_resource type="Material" path="res://worlds/common/pixel_group_sadness.tres" id="90_pixgrp"]
 
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
@@ -102,3 +103,9 @@ trigger = NodePath("../Triggers/Trigger")
 approach_zone = NodePath("../Triggers/Approach")
 leave_zone = NodePath("../Triggers/Leave")
 glow = NodePath("../Glow")
+
+[node name="KeepsakeTornPhoto" parent="Pickups" instance=ExtResource("40_pickup")]
+position = Vector2(1000, 546)
+kind = 6
+pickup_id = "s3p_keepsake_torn_photo"
+keepsake_id = "torn_photo"

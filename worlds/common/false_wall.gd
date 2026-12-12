@@ -24,6 +24,10 @@ func _ready() -> void:
 		return
 	AbilityManager.ability_unlocked.connect(func(_a): _refresh())
 	_refresh()
+	# With the Lantern seed, a false wall sparkles faintly.
+	var shimmer := LanternShimmer.new()
+	shimmer.area = Rect2(Vector2.ZERO, size)
+	add_child(shimmer)
 
 
 func _refresh() -> void:

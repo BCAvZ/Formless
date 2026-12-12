@@ -2,9 +2,10 @@
 # Autoload "SaveGame". Writes the run to disk at still points, reads it back
 # for "Continue" on the title screen.
 #
-# What's saved: unlocked abilities, WorldState (pickups, flags, score, cave
-# seal) and the checkpoint — which room to load and which RoomEntry to spawn
-# at. Health isn't saved: resting at a still point always heals you.
+# What's saved: unlocked abilities, WorldState (pickups, flags, fragments,
+# keepsakes, cave seal), Pulse shards (max health) and the checkpoint: which
+# room to load and which RoomEntry to spawn
+# at. Current health isn't saved: resting at a still point always heals you.
 #
 # File: user://save.json (on Windows that's %APPDATA%/Godot/app_userdata/Formless).
 extends Node
@@ -27,6 +28,7 @@ func save_checkpoint(scene_path: String, entry: String) -> void:
 		"checkpoint_entry": entry,
 		"abilities": AbilityManager.to_save(),
 		"world": WorldState.to_save(),
+		"health": Health.to_save(),
 	}
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f == null:
@@ -48,7 +50,7 @@ func load_save() -> Dictionary:
 		return {}
 	AbilityManager.from_save(data.get("abilities", []))
 	WorldState.from_save(data.get("world", {}))
-	Health.heal_full()
+	Health.from_save(data.get("health", {}))     # old saves: no shards, 3 pips
 	return {
 		"scene": String(data.get("checkpoint_scene", "")),
 		"entry": String(data.get("checkpoint_entry", "")),

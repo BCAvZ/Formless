@@ -2,6 +2,9 @@
 # Autoload "PauseMenu". Esc (or Start on a gamepad) pauses gameplay and shows
 # three choices: Resume, Restart room, Quit to title — plus settings:
 # music volume, sound volume, fullscreen (kept by the Audio autoload).
+# Below them: the fragment count and the keepsake shelf (twelve slots in the
+# order of the dreamer's life; found ones in colour, missing ones as faint
+# shadows, so the gaps show without saying what they are).
 # Built in code so there's no scene to keep in sync.
 extends CanvasLayer
 
@@ -9,6 +12,8 @@ const TITLE_SCENE = "res://ui/title_screen.tscn"
 
 var _root: PixelScreen
 var _buttons: Array[Button] = []
+var _fragments_label: Label
+var _slots: Array[Control] = []
 
 
 func _ready() -> void:
@@ -62,6 +67,28 @@ func _build() -> void:
 	fs.toggled.connect(Audio.set_fullscreen)
 	box.add_child(fs)
 
+	# --- What the blob has absorbed ---
+	var frag_row := HBoxContainer.new()
+	frag_row.add_theme_constant_override("separation", 3)
+	frag_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	frag_row.add_child(FragmentIcon.new())
+	_fragments_label = Label.new()
+	_fragments_label.add_theme_color_override("font_color", Color("#FBF8FF"))
+	frag_row.add_child(_fragments_label)
+	box.add_child(frag_row)
+	var shelf := GridContainer.new()
+	shelf.columns = 6
+	shelf.add_theme_constant_override("h_separation", 1)
+	shelf.add_theme_constant_override("v_separation", 1)
+	for id in Keepsakes.ORDER:
+		var slot := KeepsakeSlot.new()
+		slot.keepsake_id = id
+		shelf.add_child(slot)
+		_slots.append(slot)
+	var shelf_center := CenterContainer.new()
+	shelf_center.add_child(shelf)
+	box.add_child(shelf_center)
+
 	# Centre the panel on whole art pixels once its size is known.
 	var size_now := panel.get_combined_minimum_size()
 	panel.position = ((PixelScreen.ART_SIZE - size_now) / 2.0).floor()
@@ -106,8 +133,15 @@ func _can_pause() -> bool:
 
 func _open() -> void:
 	get_tree().paused = true
+	_refresh()
 	_root.visible = true
 	_buttons[0].grab_focus()
+
+
+func _refresh() -> void:
+	_fragments_label.text = str(WorldState.score)
+	for slot in _slots:
+		slot.queue_redraw()
 
 
 func _resume() -> void:
@@ -126,3 +160,19 @@ func _restart_room() -> void:
 func _quit_to_title() -> void:
 	_resume()
 	Transition.go_to(TITLE_SCENE)
+
+
+# One shelf slot: the keepsake at half size (one art pixel per world unit).
+# Found: in full colour. Missing: a faint dark shadow of its shape.
+class KeepsakeSlot extends Control:
+	var keepsake_id := ""
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(13, 13)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, 0.06))
+		var found := WorldState.has_keepsake(keepsake_id)
+		modulate = Color.WHITE if found else Color(0.0, 0.0, 0.05, 0.35)
+		Keepsakes.draw(self, keepsake_id, size / 2.0, 0.5)

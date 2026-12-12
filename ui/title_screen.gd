@@ -85,7 +85,7 @@ func _new_game() -> void:
 	SaveGame.delete_save()
 	AbilityManager.reset()
 	WorldState.reset()
-	Health.heal_full()
+	Health.reset()
 	Transition.go_to(start_scene, "", 0.8, 0.6)
 
 

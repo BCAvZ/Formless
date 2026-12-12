@@ -1,5 +1,6 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
+[ext_resource type="Script" path="res://worlds/fear/ending_keepsakes.gd" id="20_keepsakes"]
 [ext_resource type="Script" path="res://ui/pixel_screen.gd" id="90_screen"]
 
 [ext_resource type="Material" path="res://worlds/common/pixel_group_fear.tres" id="90_pixgrp"]
@@ -75,6 +76,10 @@ polygon = PackedVector2Array(780, 560, 900, 330, 1020, 560)
 [node name="Dreamer" type="Sprite2D" parent="."]
 position = Vector2(900, 522)
 texture = ExtResource("7_dreamer")
+
+[node name="Keepsakes" type="Node2D" parent="Pickups"]
+position = Vector2(900, 548)
+script = ExtResource("20_keepsakes")
 
 [node name="Hint" type="Label" parent="."]
 text = "[E]"
