@@ -10,7 +10,7 @@ Formless is strong where it's most *Formless*: the verbs feel like their emotion
 
 Where it's weakest is the *metroidvania* part. Three findings matter most:
 
-1. **The world doesn't remember you (rule 2: fail).** Each world is a one-way chain of rooms, and a world's last still point carries you forward for good. You can never return to Joy with Legs, Slam or Unmake. Inside a world there's barely any return either (the one real example: the A1 cache that needs Slam from A2). Today Formless plays more like Celeste's chapter structure than like Hollow Knight. The backlog already wants "Joy as the most-revisited world"; this is the evidence for it. **This is a structural, tone-level choice, so it's Bart's to make.**
+1. **The world doesn't remember you (rule 2: fail).** Each world is a one-way chain of rooms, and a world's last still point carries you forward for good. You can never return to Joy with Legs, Slam or Unmake. Inside a world there's barely any return either (the one real example: the A1 cache that needs Slam from A2). Today Formless plays more like Celeste's chapter structure than like Hollow Knight. The backlog already wants "Joy as the most-revisited world"; this is the evidence for it. **Bart's call (2026-12-12): full metroidvania.** The worlds will connect into one map with a map screen and fast travel. Not built yet.
 2. **Some verbs are keys, not ways to play (rule 1: tension).** Slam, Linger and Unmake are excellent: each one moves you, fights for you and means something. Stillness, Remember and Voice each do one or two narrow jobs. Voice is fine as the final word (it *is* the thesis), but Remember deserves more places to matter.
 3. **Death costs almost nothing, so resting means little (rule 5: pass, with a side effect).** Dying reloads the room at full health. That's the Celeste model, and it makes the runback rule an easy pass. The side effect: heal pickups and mid-world still points barely matter, because death already heals you. That's coherent, but it should be a decision, not an accident.
 
@@ -46,6 +46,6 @@ Where it's weakest is the *metroidvania* part. Three findings matter most:
 
 Each is in `backlog.md`; none is built.
 
-1. **Decide how much "return" Formless has** (Bart's call). Lightest version: each world's last still point becomes a door back to earlier worlds, and each earlier world hides 1–2 things only reachable with later verbs (Legs ledges in Joy, Remember's memory platforms in Joy and Anger).
+1. **Connect the worlds into one map** (decided: full metroidvania). Design the connections, a map screen and fast travel, and give each earlier world things only later verbs reach (Legs ledges in Joy, Remember's memory platforms in Joy and Anger).
 2. **Give Remember a past.** Memory anchors in Joy and Anger: places where Remember shows what was there before. Fixes rule 1 for Remember and rule 2 at the same time.
 3. **Show the fragments**, or turn them into something (the merchant idea), so detours have a visible payoff.

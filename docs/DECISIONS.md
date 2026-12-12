@@ -16,6 +16,8 @@ Locked calls. Don't re-open these unless Bart asks. Per-world build decisions ar
 - **Art and audio are original**, generated as code for this project (no third-party assets). Repo is "all rights reserved".
 - **No voice acting, minimal text.** One short line per story beat at most.
 
+- **Full metroidvania structure** (Bart, 2026-12-12). The four worlds will connect into one map, with a map screen and fast travel, so earlier worlds reward return visits with later verbs (golden rule 2). Not built yet: today's worlds are still one-way. Chosen over "light return" and "stay one-way".
+
 ## Process — locked
 
 - **Docs reflect reality, not intent.** Update docs *after* shipping. (Docs once described a HUD that didn't exist, which cost a debugging session.)

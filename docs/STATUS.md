@@ -32,7 +32,7 @@ Each PR targets the previous one's branch; GitHub re-targets the next one after 
 
 ## Design rules
 
-Gameplay features are now judged against `docs/design/golden-rules.md`. The first scoring of the built game (`docs/design/golden-rules-scorecard.md`) finds the emotion-verbs and bosses strong, and the metroidvania structure weak: worlds are one-way, so nothing rewards going back. Whether to change that is open for Bart.
+Gameplay features are now judged against `docs/design/golden-rules.md`. The first scoring of the built game (`docs/design/golden-rules-scorecard.md`) finds the emotion-verbs and bosses strong, and the metroidvania structure weak: worlds are one-way, so nothing rewards going back. Bart chose to make it a full metroidvania (connected map, map screen, fast travel); that work hasn't started.
 
 ## Working mode
 

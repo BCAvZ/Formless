@@ -12,7 +12,7 @@ Deferred, not forgotten. Distilled from the original Backlog, Skills, Enemies an
 
 ## From the golden-rules scorecard (Dec 2026)
 
-- **How much "return" does Formless have?** Bart's call. Today worlds are one-way, so rule 2 ("the world remembers") fails. Lightest fix: world-end still points double as doors back, plus 1–2 later-verb secrets per earlier world. Needs a map once routes multiply.
+- **Connect the worlds into one map** (decided 2026-12-12: full metroidvania). Today worlds are one-way, so rule 2 fails. Needs: world connections, a map screen, fast travel, later-verb secrets in earlier worlds.
 - **Give Remember a past:** memory anchors in Joy and Anger (see "Memory anchors" below).
 - **Make fragments visible or spendable** so detours have a payoff you can see.
 - **Corner correction** on jumps and dashes, if play-testing shows head-bonks.
