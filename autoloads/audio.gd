@@ -212,6 +212,10 @@ func load_settings() -> void:
 		music_volume = c.get_value("audio", "music", music_volume)
 		sfx_volume = c.get_value("audio", "sfx", sfx_volume)
 		fullscreen = c.get_value("video", "fullscreen", fullscreen)
+	elif OS.has_environment("SteamDeck"):
+		# First launch on a Steam Deck (Steam sets SteamDeck=1): start
+		# fullscreen, since a handheld has no use for a window.
+		fullscreen = true
 	_apply()
 
 
