@@ -28,3 +28,4 @@ re-generating it.
 
 Requires Python 3 (no extra packages). Run from the repo root, e.g.
 `python3 tools/generate_art.py`.
+- `steamdeck/package.sh` — builds the Steam Deck zip (Linux export + `install.sh` + icon). See `docs/steamdeck.md`.
