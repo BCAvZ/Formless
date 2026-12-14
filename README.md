@@ -6,29 +6,37 @@ The player controls a formless blob, a dream trying to become real. To exist, it
 
 ## Status
 
-**Sessions 1–5 complete.** World 01 (Joy) groundwork in place:
-- Blob movement (gravity, jump with coyote time + jump buffer)
-- Squash & stretch visual deformation
-- Squeeze ability (charged shockwave, directional)
-- Hugger enemy with lock-and-teach tutorial pattern
-- AbilityManager autoload — ability state persists across scene reloads
+**Sessions 1–7 complete** (on `main`): blob movement, squash & stretch, Hop (A) + Swipe (X), Hugger lock-and-teach, AbilityManager + Health autoloads, death/respawn, fall damage, HUD.
 
-**Session 5.5 — done.** File restructure into feature-grouped folders, project under version control.
+**Branch `claude/spec-build-s8-s10` — Sessions 8–10 built from the spec docs, not yet tested in the editor.**
+- Session 8: shockwave HitArea (`player_attack`), the Reveler (`enemies/joy_boss/`) — 3 HP, 3 phases, Bounce Slam / Confetti Burst / Embrace, pant window, boss arena
+- Session 9: Legs (`player/legs.gd`) — tap A variable jump, Down + A charged jump; reward sequence; still point; title screen (now the main scene)
+- Session 10: seven-room Joy world (`worlds/joy/`), WorldState autoload, room transitions, pickups, breakable blocks. The Hollow's Specter encounter is a stub (Session 11)
 
-**Session 6 — next.** Joy boss, death/respawn, Legs ability, blob's first visible transformation, title screen.
+The old `worlds/world.tscn` sandbox is untouched and no longer the main scene.
 
 ## Project structure
 
 ```
 res://
-├── player/         Player scene + components (movement, squeeze, squash_stretch, shockwave)
-├── enemies/        Enemy scenes, one folder per enemy
-│   └── hugger/
-├── worlds/         World scenes
-└── autoloads/      Global singletons (AbilityManager)
+├── player/          Player scene + components (hop, swipe, legs, squash_stretch, hurtbox, shockwave)
+├── enemies/
+│   ├── hugger/
+│   └── joy_boss/    The Reveler, confetti, slam shockwave, reward sequence
+├── worlds/
+│   ├── common/      Reusable room parts: platform, camera, transitions, entries, pickups, tint triggers
+│   ├── joy/         The six Joy rooms + breakable block + cave entrance
+│   ├── joy_boss_arena.tscn, still_point.*, arena_door.gd, boss_entry_trigger.gd
+├── hud/             Health pips
+├── ui/              Title screen
+└── autoloads/       AbilityManager, Health, WorldState
 ```
 
 Files are grouped by feature, not by type. See `MetriodDreamiaArchitecture.html` for full architectural notes.
+
+## Controls
+
+Arrows move · A = Hop (Legs: jump, hold for height) · Down + A = charged Legs jump · X = Swipe · Esc = restart room
 
 ## Tech
 

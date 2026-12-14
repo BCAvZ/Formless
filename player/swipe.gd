@@ -36,18 +36,23 @@ func _fire() -> void:
 	shockwave.global_position = body.global_position
 	shockwave.direction = direction
 
-	# Listen for the first HitArea hit to apply recoil.
-	# shockwave.tscn needs an Area2D child named HitArea in the player_attack group.
+	# Listen for HitArea overlaps to apply recoil.
+	# Session 8 fix: the HitArea spawns on top of the blob, so the very first
+	# thing it touches is the blob's OWN Hurtbox. We only recoil off things in the
+	# "enemy_hurtbox" group (boss hurtbox, breakable blocks). No CONNECT_ONE_SHOT
+	# any more — a one-shot connection would be used up by the blob's own Hurtbox.
 	var hit_area = shockwave.get_node_or_null("HitArea")
 	if hit_area:
-		hit_area.area_entered.connect(_on_shockwave_hit.bind(direction), CONNECT_ONE_SHOT)
+		hit_area.area_entered.connect(_on_shockwave_hit.bind(direction))
 
 	squash_stretch.on_swipe()
 	emit_signal("fired")
 
 
-func _on_shockwave_hit(_area: Area2D, direction: int) -> void:
+func _on_shockwave_hit(area: Area2D, direction: int) -> void:
 	if _recoil_applied:
+		return
+	if not area.is_in_group("enemy_hurtbox"):
 		return
 	_recoil_applied = true
 	body.velocity.x = -direction * SWIPE_RECOIL

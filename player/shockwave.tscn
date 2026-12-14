@@ -2,5 +2,13 @@
 
 [ext_resource type="Script" uid="uid://c52wkijq57vfk" path="res://player/shockwave.gd" id="1_pkgyo"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 20.0
+
 [node name="Shockwave" type="Node2D" unique_id=1232155526]
 script = ExtResource("1_pkgyo")
+
+[node name="HitArea" type="Area2D" parent="." groups=["player_attack"]]
+
+[node name="HitShape" type="CollisionShape2D" parent="HitArea"]
+shape = SubResource("CircleShape2D_hit")

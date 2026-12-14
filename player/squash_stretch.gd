@@ -9,6 +9,7 @@ const SQUASH_SCALE  = Vector2(1.4, 0.6)   # wide and flat on landing
 const STRETCH_SCALE = Vector2(0.7, 1.3)   # tall and thin on jump
 const SWIPE_DOWN_SCALE = Vector2(1.5, 0.5)  # downward swipe pose
 const SWIPE_LATERAL_SCALE = Vector2(0.5, 1.5)  # lateral swipe pose
+const CHARGE_SCALE  = Vector2(1.35, 0.65)  # fully charged Legs crouch
 const SQUASH_SPEED  = 15.0  # how fast scale snaps to target
 const RECOVER_SPEED = 10.0  # how fast scale returns to normal
 const SWIPE_RECOVER_TIME = 0.15
@@ -38,6 +39,10 @@ func on_swipe_lateral() -> void:
 func on_swipe() -> void:
 	target_scale = SWIPE_LATERAL_SCALE
 	_swipe_timer = SWIPE_RECOVER_TIME
+
+func on_charge(amount: float) -> void:
+	# Legs charged jump: crouch lower the longer A is held (amount 0 → 1).
+	target_scale = NORMAL_SCALE.lerp(CHARGE_SCALE, amount)
 
 # --- Per-frame update: called by player.gd ---
 

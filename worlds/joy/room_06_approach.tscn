@@ -1,0 +1,159 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://worlds/common/platform.tscn" id="2_platform"]
+[ext_resource type="Script" path="res://worlds/common/room_camera.gd" id="3_room_cam"]
+[ext_resource type="Script" path="res://worlds/common/room_transition.gd" id="4_room_tra"]
+[ext_resource type="Script" path="res://worlds/common/room_entry.gd" id="5_room_ent"]
+[ext_resource type="Script" path="res://worlds/kill_zone.gd" id="6_kill_zon"]
+[ext_resource type="PackedScene" path="res://hud/hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://worlds/common/pickup.tscn" id="8_pickup"]
+[ext_resource type="Script" path="res://worlds/common/tint_trigger.gd" id="9_tint_tri"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(40, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(20, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(60, 160)
+
+[node name="Room06Approach" type="Node2D"]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_right = 1728
+offset_bottom = 648
+color = Color(1, 0.85, 0.55, 1)
+
+[node name="Glare" type="CanvasModulate" parent="."]
+
+[node name="Triggers" type="Node2D" parent="."]
+
+[node name="Level" type="Node2D" parent="."]
+
+[node name="Pickups" type="Node2D" parent="."]
+
+[node name="Breakables" type="Node2D" parent="."]
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Entries" type="Node2D" parent="."]
+
+[node name="Floor" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, 560)
+size = Vector2(1792, 120)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="WallLeft" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(-32, -200)
+size = Vector2(32, 900)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="WallRight" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1728, -200)
+size = Vector2(32, 900)
+one_way = false
+color = Color(0.91, 0.635, 0.2, 1)
+
+[node name="Deco1" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(380, 515)
+size = Vector2(100, 12)
+
+[node name="Deco2" parent="Level" instance=ExtResource("2_platform")]
+position = Vector2(1100, 515)
+size = Vector2(100, 12)
+
+[node name="CeilingSlope" type="Polygon2D" parent="Level"]
+color = Color(0.95, 0.72, 0.36, 1)
+polygon = PackedVector2Array(0, 0, 1728, 0, 1728, 400, 1200, 330, 600, 250, 0, 200)
+
+[node name="Glow1" type="Polygon2D" parent="Level"]
+z_index = -5
+color = Color(1, 0.95, 0.75, 0.05)
+polygon = PackedVector2Array(300, 200, 500, 200, 500, 560, 300, 560)
+
+[node name="Glow2" type="Polygon2D" parent="Level"]
+z_index = -5
+color = Color(1, 0.95, 0.75, 0.1)
+polygon = PackedVector2Array(580, 200, 780, 200, 780, 560, 580, 560)
+
+[node name="Glow3" type="Polygon2D" parent="Level"]
+z_index = -5
+color = Color(1, 0.95, 0.75, 0.15)
+polygon = PackedVector2Array(860, 200, 1060, 200, 1060, 560, 860, 560)
+
+[node name="Glow4" type="Polygon2D" parent="Level"]
+z_index = -5
+color = Color(1, 0.95, 0.75, 0.2)
+polygon = PackedVector2Array(1140, 200, 1340, 200, 1340, 560, 1140, 560)
+
+[node name="Glow5" type="Polygon2D" parent="Level"]
+z_index = -5
+color = Color(1, 0.95, 0.75, 0.25)
+polygon = PackedVector2Array(1420, 200, 1620, 200, 1620, 560, 1420, 560)
+
+[node name="Door" type="Polygon2D" parent="Level"]
+color = Color(0.96, 0.69, 0.18, 1)
+polygon = PackedVector2Array(1650, 560, 1650, 400, 1689, 380, 1728, 400, 1728, 560)
+
+[node name="DoorGlow" type="Polygon2D" parent="Level"]
+z_index = -1
+color = Color(1, 0.9, 0.6, 0.3)
+polygon = PackedVector2Array(1630, 560, 1630, 380, 1689, 355, 1748, 380, 1748, 560)
+
+[node name="Bigheal1" parent="Pickups" instance=ExtResource("8_pickup")]
+position = Vector2(860, 546)
+kind = 4
+pickup_id = "r06_bigheal_1"
+
+[node name="Frag1" parent="Pickups" instance=ExtResource("8_pickup")]
+position = Vector2(1550, 540)
+kind = 0
+pickup_id = "r06_frag_1"
+
+[node name="Oversweet" type="Area2D" parent="Triggers" node_paths=PackedStringArray("canvas_modulate")]
+position = Vector2(700, 410)
+script = ExtResource("9_tint_tri")
+canvas_modulate = NodePath("../../Glare")
+target_color = Color(1.08, 1.02, 0.86, 1)
+fade_time = 4.0
+
+[node name="Shape" type="CollisionShape2D" parent="Triggers/Oversweet"]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ToLongStretch" type="Area2D" parent="Transitions"]
+position = Vector2(10, 480)
+script = ExtResource("4_room_tra")
+target_scene = "res://worlds/joy/room_05_long_stretch.tscn"
+target_entry = "from_east"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToLongStretch"]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="ToArena" type="Area2D" parent="Transitions"]
+position = Vector2(1690, 480)
+script = ExtResource("4_room_tra")
+target_scene = "res://worlds/joy_boss_arena.tscn"
+target_entry = "from_west"
+
+[node name="Shape" type="CollisionShape2D" parent="Transitions/ToArena"]
+shape = SubResource("RectangleShape2D_3")
+
+[node name="From_West" type="Marker2D" parent="Entries"]
+position = Vector2(100, 540)
+script = ExtResource("5_room_ent")
+entry_name = "from_west"
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(100, 540)
+
+[node name="RoomCamera" type="Camera2D" parent="."]
+position = Vector2(100, 540)
+script = ExtResource("3_room_cam")
+room_size = Vector2(1728, 648)
+
+[node name="HUD" parent="." instance=ExtResource("7_hud")]

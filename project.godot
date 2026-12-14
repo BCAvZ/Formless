@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Formless"
-run/main_scene="uid://bdvlgarb1265y"
+run/main_scene="res://ui/title_screen.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 AbilityManager="*uid://d2pwuxfaxbh48"
 Health="*uid://d0vn7hl38ge8p"
+WorldState="*res://autoloads/world_state.gd"
 
 [input]
 
@@ -38,6 +39,11 @@ hop={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":97,"location":0,"echo":false,"script":null)
 ]
 }
+
+[layer_names]
+
+2d_physics/layer_1="world"
+2d_physics/layer_4="boss"
 
 [physics]
 
