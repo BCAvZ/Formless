@@ -4,7 +4,7 @@
 # the word Formless, and a choice. The background drifts slowly through
 # the four world colours: Joy's amber, Anger's red, Sadness's blue, Fear's violet.
 #
-# No save yet → "press any key" starts a new game.
+# No save yet → "press any button" (key or gamepad) starts a new game.
 # Save exists → Continue / New game (arrows + Enter/Space/A, or click).
 extends PixelScreen   # laid out on the 320x180 art canvas, scaled up as one
 

@@ -90,6 +90,13 @@ func _slider(label_text: String, value: float, on_change: Callable) -> Control:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Back (B on a gamepad, Esc on a keyboard) closes the menu too, the way
+	# every console menu works. It only closes; it never opens the menu,
+	# because B is also Slam during play.
+	if _root.visible and event.is_action_pressed("ui_cancel"):
+		_resume()
+		get_viewport().set_input_as_handled()
+		return
 	if not event.is_action_pressed("pause"):
 		return
 	if _root.visible:
